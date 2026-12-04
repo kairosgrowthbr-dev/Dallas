@@ -470,28 +470,11 @@ textarea.field { width: 100%; resize: vertical; min-height: 88px; line-height: 1
 .cor-op:hover { transform: scale(1.1); }
 .cor-op[aria-checked="true"] { box-shadow: 0 0 0 2px var(--fg); transform: scale(1.08); }
 
-/* tela de entrada */
-.entrada { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; background: var(--bg); padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; transition: opacity .45s ease, transform .45s var(--ease); }
-.entrada.saindo { opacity: 0; transform: scale(1.03); pointer-events: none; }
-.entrada .luz { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.entrada .luz i { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); animation: deriva 22s ease-in-out infinite alternate; }
-.entrada .luz i:nth-child(1) { background: radial-gradient(circle, var(--bg-glow-1), transparent 65%); top: -25vmax; left: -15vmax; }
-.entrada .luz i:nth-child(2) { background: radial-gradient(circle, var(--bg-glow-2), transparent 65%); bottom: -25vmax; right: -15vmax; animation-delay: -7s; }
-.entrada-card { position: relative; width: 380px; max-width: 100%; background: var(--glass); border: 1px solid var(--line-2); border-radius: 26px; box-shadow: var(--shadow-2); padding: 26px 24px 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: pop-e .6s var(--spring); }
 @keyframes pop-e { from { transform: translateY(18px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
-.entrada-card .marca b { font-size: 17px; }
 .anel-av { position: relative; padding: 5px; border-radius: 50%; margin-top: 4px; }
 .anel-av::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--gold-fill-1), var(--teal), var(--gold-fill-2), var(--gold-fill-1)); animation: gira 6s linear infinite; }
 .anel-av .avatar { box-shadow: 0 0 0 4px var(--surface); }
 @keyframes gira { to { transform: rotate(360deg); } }
-.entrada-card h2 { font-size: 21px; font-weight: 800; }
-.entrada-card p { color: var(--fg-2); }
-.entrada-card form { width: 100%; display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
-.entrada-card .field { width: 100%; text-align: center; font-size: 16px; letter-spacing: .08em; padding: 11px 12px; }
-.entrada-card .btn { width: 100%; padding: 11px 14px; }
-.entrada-card .erro { color: var(--danger); font-size: 12.5px; min-height: 1em; }
-.entrada-card .link { border: 0; background: none; color: var(--fg-3); cursor: pointer; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; }
-.entrada-card.treme { animation: treme .4s; }
 @keyframes treme { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
 
 @media (max-width: 1100px) { .radar-box { grid-template-columns: 1fr; } }
@@ -681,7 +664,6 @@ body { overflow-x: clip; }
 
 <div id="camada"></div>
 <div id="toasts"></div>
-<div class="entrada" id="entrada" hidden><div class="luz" aria-hidden="true"><i></i><i></i></div></div>
 
 <script>
 (() => {
@@ -913,7 +895,7 @@ function pintarAvatar(alvo, foto) {
   if (f && /^data:image\/(jpeg|png|webp);base64,/.test(f)) { alvo.replaceChildren(el('img', { src: f, alt: '' })); return; }
   const n = nomeDono(); alvo.replaceChildren(n ? n.split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase() : ico('usuario'));
 }
-function renderPerfil() { pintarAvatar($('#av-top')); pintarAvatar($('#av-hero')); if (!$('#entrada').hidden) mostrarEntrada(); }
+function renderPerfil() { pintarAvatar($('#av-top')); pintarAvatar($('#av-hero')); }
 function hashN(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967295; }
 
 function toast(msg, acao) {
@@ -956,7 +938,7 @@ function aplicarAparencia(a) {
   const f = FONTES[a.fonte]; if (f && f[1]) carregarFonte(f[1]);
   if (f) css += `html:root { --sans: '${f[0]}', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }`;
   const t = TITULOS[a.titulos]; if (t && t[1]) carregarFonte(t[1]);
-  if (t && t[0]) css += `.hero h1, .col-h h2, .card-t h3, .dr-h h2, .modal h2, .chat-h h2, .ola h3, .entrada-card h2, .radar-top h2, .top-urg b { font-family: '${t[0]}', var(--sans); letter-spacing: ${t[0] === 'Cinzel' ? '.02em' : 'normal'}; }`;
+  if (t && t[0]) css += `.hero h1, .col-h h2, .card-t h3, .dr-h h2, .modal h2, .chat-h h2, .ola h3, .radar-top h2, .top-urg b { font-family: '${t[0]}', var(--sans); letter-spacing: ${t[0] === 'Cinzel' ? '.02em' : 'normal'}; }`;
   if (a.tamanho === 'grande') css += `body { font-size: 15.5px; } .card-t h3, .top-urg b { font-size: 15px; } .meta, .chip, .card-f .tel { font-size: 13px; } .msg { font-size: 15px; }`;
   st.textContent = css;
 }
@@ -2225,7 +2207,7 @@ function reduzirFoto(file) {
   });
 }
 
-/* ---------- Menu do perfil e tela de entrada ---------- */
+/* ---------- Menu do perfil ---------- */
 function fecharMenu() { const m = $('#menu-perfil'); if (m) m.remove(); }
 function abrirMenu() {
   if ($('#menu-perfil')) { fecharMenu(); return; }
@@ -2234,58 +2216,10 @@ function abrirMenu() {
     el('div', { class: 'quem' }, av, el('div', null, el('b', { text: nomeDono() || 'Seu perfil' }), el('span', { text: S.config.perfil_cargo || S.config.empresa }))),
     el('button', { class: 'btn', type: 'button', onclick: () => { fecharMenu(); abrirConfig(); } }, ico('engrenagem'), 'Perfil e configurações'),
     el('button', { class: 'btn', type: 'button', onclick: () => { fecharMenu(); abrirCatalogo(); } }, ico('doc'), 'Serviços e preços'),
-    el('button', { class: 'btn', type: 'button', onclick: () => { fecharMenu(); abrirConfigWhats(); } }, ico('wa'), 'Configurar WhatsApp'),
-    el('button', { class: 'btn', type: 'button', onclick: bloquear }, ico('cadeado'), lerPin() ? 'Bloquear o painel' : 'Criar senha de acesso'));
+    el('button', { class: 'btn', type: 'button', onclick: () => { fecharMenu(); abrirConfigWhats(); } }, ico('wa'), 'Configurar WhatsApp'));
   document.body.append(m);
   setTimeout(() => document.addEventListener('click', function fora(e) { if (!m.contains(e.target) && !e.target.closest('#btn-perfil')) { fecharMenu(); document.removeEventListener('click', fora); } }), 0);
 }
-const SESSAO_H = 12;
-function lerPin() { try { return JSON.parse(mem('radar.pin') || 'null'); } catch (e) { return null; } }
-async function hashPin(pin, sal) { const b = new TextEncoder().encode(sal + ':' + pin); const h = await crypto.subtle.digest('SHA-256', b); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-const sessaoValida = () => Number(mem('radar.sessao') || 0) > Date.now();
-function entrar() { mem('radar.sessao', String(Date.now() + SESSAO_H * 3600e3)); const e = $('#entrada'); e.classList.add('saindo'); setTimeout(() => { e.hidden = true; e.classList.remove('saindo'); }, 450); }
-function bloquear() { fecharMenu(); mem('radar.sessao', '0'); if (S.chat.ctl) S.chat.ctl.abort(); S.chat.turns = []; renderChat(); mostrarEntrada(); }
-function mostrarEntrada(modo) {
-  const e = $('#entrada'), pin = lerPin();
-  modo = modo || (pin ? 'senha' : 'criar');
-  const nome = nomeDono(), primeiro = nome.split(' ')[0];
-  const av = el('span', { class: 'avatar xg' }); pintarAvatar(av);
-  const erro = el('p', { class: 'erro', role: 'alert' });
-  const cartao = el('div', { class: 'entrada-card' },
-    el('span', { class: 'marca' }, el('span', { class: 'asa' }, el('img', { src: $('.asa img').src, alt: '' })), el('b', { text: 'DALAS' })),
-    el('div', { class: 'anel-av' }, av),
-    el('h2', { text: primeiro ? `Bem-vindo de volta, ${primeiro}` : 'Bem-vindo ao Radar' }),
-    el('p', { text: S.config.perfil_cargo || 'Painel de clientes da Dalas Marketing' }));
-  const treme = () => { cartao.classList.remove('treme'); void cartao.offsetWidth; cartao.classList.add('treme'); };
-  if (modo === 'senha') {
-    const senha = el('input', { class: 'field', id: 'e-senha', type: 'password', placeholder: 'Sua senha', autocomplete: 'current-password' });
-    cartao.append(el('form', { onsubmit: async ev => { ev.preventDefault(); if (await hashPin(senha.value, pin.sal) === pin.hash) entrar(); else { erro.textContent = 'Senha incorreta. Tente de novo.'; senha.select(); treme(); } } },
-      senha, el('button', { class: 'btn gold', type: 'submit' }, ico('cadeado'), 'Entrar'), erro),
-      el('button', { class: 'link', type: 'button', text: 'Esqueci a senha', onclick: () => mostrarEntrada('esqueci') }));
-    setTimeout(() => senha.focus(), 80);
-  } else if (modo === 'esqueci') {
-    cartao.append(el('p', { text: 'Redefinir tira só a senha deste aparelho. As empresas, o funil e as anotações continuam salvos.' }),
-      el('button', { class: 'btn gold', type: 'button', onclick: () => { try { localStorage.removeItem('radar.pin'); } catch (x) {} mostrarEntrada('criar'); } }, 'Redefinir a senha'),
-      el('button', { class: 'link', type: 'button', text: 'Voltar', onclick: () => mostrarEntrada('senha') }));
-  } else {
-    const s1 = el('input', { class: 'field', id: 'e-nova', type: 'password', placeholder: 'Crie uma senha', autocomplete: 'new-password' });
-    const s2 = el('input', { class: 'field', id: 'e-conf', type: 'password', placeholder: 'Repita a senha', autocomplete: 'new-password' });
-    cartao.append(el('form', { onsubmit: async ev => { ev.preventDefault();
-      if (s1.value.length < 4) { erro.textContent = 'Use pelo menos 4 caracteres.'; treme(); return; }
-      if (s1.value !== s2.value) { erro.textContent = 'As duas senhas não são iguais.'; treme(); return; }
-      const sal = Math.random().toString(36).slice(2) + Date.now().toString(36);
-      mem('radar.pin', JSON.stringify({ sal, hash: await hashPin(s1.value, sal) }));
-      if (!lerPin()) { erro.textContent = 'Este navegador não deixou guardar a senha. Você pode entrar sem senha.'; return; }
-      entrar(); } },
-      s1, s2, el('button', { class: 'btn gold', type: 'submit' }, ico('cadeado'), 'Criar senha e entrar'), erro),
-      el('button', { class: 'link', type: 'button', text: 'Entrar sem senha', onclick: entrar }),
-      el('p', { class: 'hint', text: 'A senha fica guardada só neste aparelho e bloqueia a tela do painel.' }));
-    setTimeout(() => s1.focus(), 80);
-  }
-  e.replaceChildren(el('div', { class: 'luz', 'aria-hidden': 'true' }, el('i'), el('i')), cartao);
-  e.hidden = false;
-}
-
 function dadosBackup() {
   const c = S.config;
   return { app: 'radar-dalas', versao: 1, exportado_em: agora(), config: { empresa: c.empresa, remetente: c.remetente, meta_semana: c.meta_semana, perfil_nome: c.perfil_nome, perfil_cargo: c.perfil_cargo, foto: c.foto, cor: c.cor, fonte: c.fonte, titulos: c.titulos, tamanho: c.tamanho, assistente: c.assistente, servicos: c.servicos, instrucoes: c.instrucoes },
@@ -2557,7 +2491,7 @@ function criarLocal() {
 pintarIcones(document);
 aplicarTema(mem('radar.tema') || 'dark');
 renderPerfil();
-if (!sessaoValida()) mostrarEntrada();
+try { ['radar.pin', 'radar.sessao'].forEach(k => localStorage.removeItem(k)); } catch (e) {} // a tela de login foi removida
 irPara(location.hash.slice(1));
 mapaIniciar();
 renderChat();
