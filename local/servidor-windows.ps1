@@ -1,6 +1,6 @@
 ﻿# Servidor local do site da Dalas Marketing para Windows.
 # Usa só o PowerShell que já vem no Windows: nada para instalar.
-# Abre o site em http://localhost:8080 (ou a próxima porta livre) e fica rodando
+# Abre o site em http://localhost:8082 (ou a próxima porta livre) e fica rodando
 # enquanto esta janela estiver aberta.
 
 $ErrorActionPreference = 'Stop'
@@ -20,9 +20,9 @@ $types = @{
   '.webmanifest' = 'application/manifest+json'; '.txt' = 'text/plain; charset=utf-8'
 }
 
-# primeira porta livre entre 8080 e 8099
+# primeira porta livre entre 8082 e 8099
 $listener = $null
-foreach ($p in 8080..8099) {
+foreach ($p in 8082..8099) {
   try {
     $listener = [System.Net.Sockets.TcpListener]::new([System.Net.IPAddress]::Loopback, $p)
     $listener.Start()
@@ -31,7 +31,7 @@ foreach ($p in 8080..8099) {
   } catch { $listener = $null }
 }
 if (-not $listener) {
-  Write-Host 'Nenhuma porta livre entre 8080 e 8099.'
+  Write-Host 'Nenhuma porta livre entre 8082 e 8099.'
   Read-Host 'Aperte Enter para sair'
   exit 1
 }

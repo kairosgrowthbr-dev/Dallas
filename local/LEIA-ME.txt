@@ -7,13 +7,13 @@ WINDOWS
 2. Dê dois cliques em "Abrir-site-Windows.bat".
    Se aparecer "O Windows protegeu o computador", clique em "Mais informações"
    e depois em "Executar assim mesmo".
-3. O site abre sozinho no navegador em http://localhost:8080
-   Inglês: http://localhost:8080/en/   Espanhol: http://localhost:8080/es/
+3. O site abre sozinho no navegador em http://localhost:8082
+   Inglês: http://localhost:8082/en/   Espanhol: http://localhost:8082/es/
 4. Para parar, feche a janela preta.
 
 MAC (não precisa instalar nada: usa o Perl que já vem no Mac)
 2. Dê dois cliques em "Abrir-site-Mac.command".
-3. O site abre sozinho no navegador em http://localhost:8080
+3. O site abre sozinho no navegador em http://localhost:8082
 4. Para parar, feche a janela do Terminal.
 
    Se o Mac não deixar abrir ("não foi possível verificar"):

@@ -1,6 +1,6 @@
 #!/usr/bin/perl
 # Servidor local do site para Mac. Usa só o Perl que já vem em todo macOS:
-# nada para instalar. Abre em http://localhost:8080 (ou a próxima porta livre)
+# nada para instalar. Abre em http://localhost:8082 (ou a próxima porta livre)
 # e fica rodando enquanto a janela do Terminal estiver aberta.
 # Responde pedidos por partes (Range), que o Safari exige para tocar vídeos.
 #
@@ -30,9 +30,9 @@ my %TYPES = (
   mp3 => 'audio/mpeg', woff => 'font/woff', woff2 => 'font/woff2', txt => 'text/plain; charset=utf-8', xml => 'application/xml',
 );
 
-# primeira porta livre de 8080 a 8099 (confere também o IPv6, que o Mac usa para "localhost")
+# primeira porta livre de 8082 a 8099 (confere também o IPv6, que o Mac usa para "localhost")
 my ($server, $port);
-for my $p (8080 .. 8099) {
+for my $p (8082 .. 8099) {
   my $busy = 0;
   for my $host ('127.0.0.1', '::1') {
     my $probe = IO::Socket::IP->new(PeerHost => $host, PeerPort => $p, Proto => 'tcp', Timeout => 1);
@@ -43,7 +43,7 @@ for my $p (8080 .. 8099) {
   if ($server) { $port = $p; last; }
 }
 unless ($server) {
-  print "Nenhuma porta livre entre 8080 e 8099. Feche outros servidores e tente de novo.\n";
+  print "Nenhuma porta livre entre 8082 e 8099. Feche outros servidores e tente de novo.\n";
   exit 1;
 }
 # o Safari e o Chrome tentam primeiro o IPv6 em "localhost": escuta lá também, se der

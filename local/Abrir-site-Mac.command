@@ -1,5 +1,5 @@
 #!/bin/bash
-# Abre o site no navegador, em http://localhost:8080 (ou a próxima porta livre).
+# Abre o site no navegador, em http://localhost:8082 (ou a próxima porta livre).
 # Para parar, feche esta janela.
 cd "$(dirname "$0")" || exit 1
 if [ ! -f site/index.html ]; then
@@ -15,7 +15,7 @@ fi
 
 # 2) se não tiver Perl, tenta Python, Ruby ou Node
 cd site || exit 1
-PORT=8080
+PORT=8082
 while (echo >"/dev/tcp/127.0.0.1/$PORT") >/dev/null 2>&1; do PORT=$((PORT + 1)); done
 URL="http://localhost:$PORT/"
 echo ""
