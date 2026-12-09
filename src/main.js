@@ -8,9 +8,7 @@ import { runIntro } from './modules/intro.js';
 import { initNav } from './modules/nav.js';
 import { initHeroOrbit } from './modules/hero-orbit.js';
 import { initReveals } from './modules/reveals.js';
-import { initServices } from './modules/services.js';
 import { initMural } from './modules/mural.js';
-import { initCrmLive } from './modules/crm-live.js';
 import { initMethod } from './modules/method.js';
 import { initFaq } from './modules/faq.js';
 import { initFinal } from './modules/final.js';
@@ -55,9 +53,7 @@ runIntro(opts);
 
 document.fonts.ready.then(() => {
   initReveals(opts);
-  initServices(opts);
   initMural(opts);
-  initCrmLive(opts);
   initMethod(opts);
   initFaq(opts);
   initFinal(opts);

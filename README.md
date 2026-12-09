@@ -15,18 +15,18 @@ npm run preview  # testa a build
 
 ## Seções
 
+Cores: verde-escuro profundo no lugar do preto (tokens `--ink-*` no começo de `src/styles/main.css`), com o dourado e o verde da asa e o roxo da Kairos no cartão do grupo.
+
 1. **Abertura**: a asa da marca, DALAS letra por letra e um risco de luz (uma vez por visita).
-2. **Hero**: a asa da Dalas no centro de dois mostradores que giram, com sete chips em volta como um mapa mental (Sites, Funis, CRM, Automações, IA, Anúncios, WhatsApp). Cada chip acende na sua vez, junto com a palavra do título (sites, funis, CRMs, automações, assistentes, anúncios, conversas). A logo tem raios de luz, faíscas em órbita, um reflexo metálico e inclina com o mouse. Ao fundo, a fumaça sedosa da chamada final, estrelas piscando e estrelas cadentes.
+2. **Hero**: selo "Uma empresa do Grupo Kairos" no topo (leva ao cartão do grupo); a asa da Dalas no centro de dois mostradores que giram, com sete chips em volta como um mapa mental (Sites, Funis, CRM, Automações, IA, Anúncios, WhatsApp). Cada chip acende na sua vez, junto com a palavra do título (sites, funis, CRMs, automações, assistentes, anúncios, conversas). A logo tem raios de luz, faíscas em órbita, um reflexo metálico e inclina com o mouse. Ao fundo, a fumaça sedosa da chamada final, estrelas piscando e estrelas cadentes.
 3. **Faixa** com as mesmas sete palavras do mapa.
-4. **Serviços, "Quatro frentes. Um time só."**: quatro cartões lado a lado (sites e landing pages, funis de venda, CRM, automações e IA), cada um com ilustração animada e o que inclui; o cartão do funil mostra as etapas anúncio → página → WhatsApp → CRM → venda. No celular viram duas colunas e depois uma.
-5. **Mural de projetos**: três colunas inclinadas, cada uma rolando numa velocidade. Quatro cartões em vídeo (`public/media/mural/`, só tocam na tela): a Cento&Cinco Burger rolando pelo site (hamburgueria de Canela, cópia estática em `public/demos/cento-cinco/`), o site da Kairos com a águia, fixo no centro do mural, uma loja de moda e um site com partículas, os dois como referência; mais a Forja Box e o portfólio Elena Voss. Os cartões só apresentam (não abrem os sites); no celular o mural vira um carrossel que desliza com o dedo, começando pela Cento&Cinco e pela Kairos.
-6. **CRM, automações e IA ao vivo** ("Mais clientes chamando no seu WhatsApp"): um celular com a conversa acontecendo no WhatsApp e no Instagram (o cliente escreve, a automação responde em segundos, oferece opções, agenda), e ao lado o pipeline do Dalas CRM, onde o card da conversa entra em "Novo" e anda para "Em atendimento". As três regras (IA no atendimento, entrada no pipeline, follow-up em 24h) acendem quando disparam. Troca de canal sozinho ou pelas abas.
-7. **Como a Dalas trabalha**: linha do tempo central que se preenche com o scroll, com a fumaça sedosa do hero e raios girando ao fundo; cada etapa acende com a própria cor (ouro, ciano, verde, lilás, laranja, azul) e a ponta da linha muda de cor junto. Quando a ponta chega na asa, ela pula com clarão, ondas e faíscas. No celular a linha fica à esquerda.
-8. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (Kairos Growth), com mostradores girando em volta das fotos.
-9. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
-10. **Dúvidas**.
-11. **Grupo Kairos**: cartão apresentando o grupo (Kairos Growth e Dalas Marketing), com o monograma da Kairos entre dois mostradores girando, a asa da Dalas em contorno atrás do texto (mostradores girando, brilho e um raio de luz percorrendo as linhas), feixe de luz na borda e link para o site da Kairos.
-12. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
+4. **Mural de projetos**: três colunas inclinadas, cada uma rolando numa velocidade. Quatro cartões em vídeo (`public/media/mural/`, só tocam na tela): a Cento&Cinco Burger rolando pelo site (hamburgueria de Canela, cópia estática em `public/demos/cento-cinco/`), o site da Kairos com a águia, fixo no centro do mural, uma loja de moda e um site com partículas, os dois como referência; mais a Forja Box e o portfólio Elena Voss. Os cartões só apresentam (não abrem os sites); no celular o mural vira um carrossel que desliza com o dedo, começando pela Cento&Cinco e pela Kairos.
+5. **Grupo Kairos**: cartão apresentando o grupo (Kairos Growth e Dalas Marketing), com o monograma da Kairos entre dois mostradores girando, a asa da Dalas em contorno atrás do texto (mostradores girando, brilho e um raio de luz percorrendo as linhas), feixe de luz na borda e link para o site da Kairos.
+6. **Como a Dalas trabalha**: linha do tempo central que se preenche com o scroll, com a fumaça sedosa do hero e raios girando ao fundo; cada etapa acende com a própria cor (ouro, ciano, verde, lilás, laranja, azul) e a ponta da linha muda de cor junto. Quando a ponta chega na asa, ela pula com clarão, ondas e faíscas. No celular a linha fica à esquerda.
+7. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (Kairos Growth), com mostradores girando em volta das fotos.
+8. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
+9. **Dúvidas**.
+10. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
 
 ## Idiomas
 
