@@ -8,6 +8,9 @@ if [ ! -f site/index.html ]; then
   exit 1
 fi
 
+# fecha um servidor antigo deste site que tenha ficado aberto (ele mostraria a versão velha)
+pkill -f "servidor-mac.pl" >/dev/null 2>&1 && sleep 1
+
 # 1) o Perl que vem em todo Mac (com suporte aos vídeos no Safari)
 if command -v perl >/dev/null 2>&1 && perl -MIO::Socket::IP -e 1 >/dev/null 2>&1; then
   exec perl ./servidor-mac.pl site

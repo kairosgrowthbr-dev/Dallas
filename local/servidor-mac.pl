@@ -53,6 +53,7 @@ my $url = "http://localhost:$port/";
 print "\n";
 print "  Site da Dalas Marketing rodando em $url\n";
 print "  Inglês: ${url}en/   Espanhol: ${url}es/\n";
+print "  Pasta: $root\n";
 print "\n";
 print "  Para parar, feche esta janela.\n\n";
 
