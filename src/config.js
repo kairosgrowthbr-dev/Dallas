@@ -4,5 +4,5 @@ export const siteConfig = {
   whatsapp: '5554991654913',
   whatsappMessage: 'Olá, Ryan! Vim pelo site da Dalas Marketing e quero conversar sobre o meu negócio.',
   email: '',
-  instagram: '', // ex.: 'dalasmarketing'
+  instagram: 'dalasmarketing',
 };

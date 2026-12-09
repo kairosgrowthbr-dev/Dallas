@@ -41,7 +41,7 @@ const RAW_STEPS = [
       'Mais clientes chamando no WhatsApp',
       'Vender mais para quem já chega',
       'Um site que passe confiança',
-      'Organizar o atendimento num CRM',
+      'Responder rápido e não perder nenhum cliente',
       'Parar de perder venda à noite e no fim de semana',
       'Tirar a empresa do boca a boca',
     ],
@@ -50,7 +50,7 @@ const RAW_STEPS = [
     key: 'precisa',
     type: 'choice',
     q: 'O que você mais precisa agora?',
-    options: ['Site ou landing page', 'Anúncios no Instagram e no Google', 'CRM e automações no WhatsApp', 'Funil completo, do anúncio à venda', 'Ainda não sei, quero uma orientação'],
+    options: ['Site ou landing page', 'Anúncios no Instagram e no Google', 'Automações e IA no WhatsApp', 'Funil completo, do anúncio à venda', 'Ainda não sei, quero uma orientação'],
   },
   { key: 'anuncia', type: 'choice', q: 'Você já anuncia hoje?', options: ['Sim, todo mês', 'Já anunciei e parei', 'Nunca anunciei'] },
   {
