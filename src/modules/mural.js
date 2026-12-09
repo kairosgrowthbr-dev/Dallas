@@ -1,7 +1,7 @@
-/** Vitrine de projetos: os cartões em vídeo só tocam enquanto estão na tela. */
+/** Vídeos de projetos e dos sites do grupo: só tocam enquanto estão na tela. */
 export function initMural({ reduceMotion = false } = {}) {
-  const stage = document.getElementById('mural');
-  if (!stage || reduceMotion) return;
+  const videos = document.querySelectorAll('#mural video, .gk__shot video');
+  if (!videos.length || reduceMotion) return;
   const io = new IntersectionObserver(
     (entries) =>
       entries.forEach((e) => {
@@ -11,5 +11,5 @@ export function initMural({ reduceMotion = false } = {}) {
       }),
     { threshold: 0.2 }
   );
-  stage.querySelectorAll('video').forEach((v) => io.observe(v));
+  videos.forEach((v) => io.observe(v));
 }
