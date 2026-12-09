@@ -11,11 +11,16 @@ WINDOWS
    Inglês: http://localhost:8080/en/   Espanhol: http://localhost:8080/es/
 4. Para parar, feche a janela preta.
 
-MAC
-2. Clique com o botão direito em "Abrir-site-Mac.command" e escolha "Abrir"
-   (na primeira vez o Mac pede essa confirmação).
+MAC (não precisa instalar nada: usa o Perl que já vem no Mac)
+2. Dê dois cliques em "Abrir-site-Mac.command".
 3. O site abre sozinho no navegador em http://localhost:8080
 4. Para parar, feche a janela do Terminal.
+
+   Se o Mac não deixar abrir ("não foi possível verificar"):
+   - Ajustes do Sistema > Privacidade e Segurança, role até o fim e clique
+     em "Abrir Mesmo Assim"; depois dê dois cliques de novo. Ou:
+   - Abra o Terminal, digite bash e um espaço, arraste o arquivo .command
+     para dentro da janela e aperte Enter.
 
 Não abra o index.html com dois cliques direto: o site precisa desse
 "servidorzinho" para carregar os efeitos, os vídeos e os idiomas.
