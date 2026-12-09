@@ -41,7 +41,7 @@ void main() {
   float vig = smoothstep(1.25, 0.15, length(p * vec2(0.85, 1.05)));
   // o centro, atrás do texto, fica mais escuro; a seda aparece nas bordas
   float center = 0.32 + 0.68 * smoothstep(0.12, 0.85, length(p * vec2(0.62, 1.0)));
-  vec3 base = vec3(0.047, 0.084, 0.072);
+  vec3 base = vec3(0.026, 0.026, 0.03);
   vec3 col = base + vec3(0.5, 0.51, 0.55) * (silk + sheen) * vig * center;
   gl_FragColor = vec4(col, 1.0);
 }`;

@@ -216,7 +216,7 @@ export function initDiag(config, { reduceMotion = false } = {}) {
         answers[step.key] = 'não tem';
         next();
       });
-      setTimeout(() => input.focus(), 60);
+      setTimeout(() => input.focus({ preventScroll: true }), 60);
     } else if (step.type === 'choice') {
       body.querySelectorAll('[data-opt]').forEach((b) =>
         b.addEventListener('click', () => {
@@ -225,7 +225,7 @@ export function initDiag(config, { reduceMotion = false } = {}) {
           setTimeout(next, 260);
         })
       );
-      setTimeout(() => body.querySelector('[data-opt]').focus(), 60);
+      setTimeout(() => body.querySelector('[data-opt]').focus({ preventScroll: true }), 60);
     } else {
       const send = document.getElementById('diag-send');
       const ready = () => answers.nome.length >= 2;
@@ -245,14 +245,14 @@ export function initDiag(config, { reduceMotion = false } = {}) {
       send.addEventListener('click', (e) => {
         if (!ready()) {
           e.preventDefault();
-          input.focus();
+          input.focus({ preventScroll: true });
           if (!reduceMotion) gsap.fromTo(input.parentElement, { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
           return;
         }
         // o WhatsApp abre em outra aba; aqui fica a confirmação
         setTimeout(() => done(send.href), 250);
       });
-      setTimeout(() => input.focus(), 60);
+      setTimeout(() => input.focus({ preventScroll: true }), 60);
     }
   }
 
@@ -291,7 +291,7 @@ export function initDiag(config, { reduceMotion = false } = {}) {
     const done = () => {
       modal.hidden = true;
       document.documentElement.style.overflow = '';
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
     };
     if (reduceMotion) return done();
     gsap.to(modal.querySelector('.diag__box'), { opacity: 0, y: 16, duration: 0.3 });
