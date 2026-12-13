@@ -1,0 +1,31 @@
+DALAS SITE
+==========
+
+Esta pasta é o projeto inteiro do site da Dalas Marketing (código, imagens,
+vídeos, a página do Grupo Kairos, os projetos e o histórico do git).
+
+COMO ABRIR O SITE (localhost)
+- Dê dois cliques em "ABRIR SITE.command".
+  O site abre em http://localhost:8082
+    Projetos:      http://localhost:8082/projetos/
+    Grupo Kairos:  http://localhost:8082/grupo/
+    Inglês /en/    Espanhol /es/
+- Para parar, feche a janela do Terminal.
+- Se o Mac bloquear: Ajustes do Sistema > Privacidade e Segurança, role até
+  o fim e clique em "Abrir Mesmo Assim".
+
+DEPOIS DE MUDAR ALGO NO SITE
+- Dê dois cliques em "ATUALIZAR E ABRIR.command" (precisa do Node.js).
+  Ele monta o site de novo e abre o localhost já com a mudança.
+
+PARA EDITAR COM O CLAUDE NO MAC
+- No app do Claude, abra uma sessão NO COMPUTADOR e escolha esta pasta
+  (DALAS SITE). Peça as mudanças e depois use "ATUALIZAR E ABRIR.command".
+- O repositório é kairosgrowthbr-dev/Dallas (já vem configurado no git).
+
+Pastas principais
+  index.html e src/   o site da Dalas
+  grupo/              a página do Grupo Kairos
+  public/             imagens, vídeos, fontes, projetos/ e termos/
+  local/              os servidores do localhost
+  site-pronto/        o site já montado (o que o "ABRIR SITE" mostra)
