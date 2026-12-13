@@ -1,7 +1,6 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { t } from '../i18n.js';
 
-/** Barra que ganha fundo ao rolar, link ativo conforme a seção na tela e o menu do celular. */
+/** Barra que ganha fundo ao rolar, link ativo conforme a seção na tela e o painel do menu. */
 export function initNav() {
   const nav = document.getElementById('nav');
   if (nav) {
@@ -25,16 +24,22 @@ export function initNav() {
   const menu = document.getElementById('menu');
   if (!burger || !menu) return;
   const icon = burger.querySelector('use');
+  const small = window.matchMedia('(max-width: 900px)');
   const set = (open) => {
     menu.hidden = !open;
     burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? t('Fechar menu') : t('Abrir menu'));
     icon.setAttribute('href', open ? '#i-x' : '#i-menu');
-    document.body.style.overflow = open ? 'hidden' : '';
+    // no celular o menu cobre a tela, então a página para de rolar
+    document.body.style.overflow = open && small.matches ? 'hidden' : '';
   };
   burger.addEventListener('click', () => set(menu.hidden));
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu.hidden) set(false);
+    if (e.key !== 'Escape' || menu.hidden) return;
+    set(false);
+    burger.focus();
+  });
+  document.addEventListener('click', (e) => {
+    if (!menu.hidden && !menu.contains(e.target) && !burger.contains(e.target)) set(false);
   });
 }
