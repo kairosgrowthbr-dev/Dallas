@@ -5584,3 +5584,328 @@ svg use {
   justify-content: center;
   margin: -10px 0 26px;
 }
+
+/* ==========================================================================
+   Provas sociais e o botão "O que é o Grupo Kairos?"
+   ========================================================================== */
+.proof {
+  background:
+    radial-gradient(50% 40% at 15% 10%, rgba(214, 180, 106, 0.1), transparent 70%),
+    radial-gradient(50% 45% at 90% 60%, rgba(63, 191, 110, 0.12), transparent 70%);
+}
+.proof__head {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  text-align: center;
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+.proof__head .eyebrow {
+  justify-content: center;
+}
+.proof__head .p-lead {
+  max-width: 52ch;
+}
+.proof__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 24px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.proof__card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+  padding: clamp(22px, 2.6vw, 32px);
+  border-radius: var(--radius);
+  border: 1px solid var(--line-2);
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgba(214, 180, 106, 0.1), transparent 70%),
+    linear-gradient(180deg, #14201c, #0f1815);
+  transition: transform 0.6s var(--ease), border-color 0.4s;
+}
+.proof__card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(214, 180, 106, 0.4);
+}
+.proof__quote {
+  width: 34px;
+  height: 34px;
+  color: var(--gold);
+  opacity: 0.9;
+}
+.proof__card blockquote {
+  margin: 0;
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
+  line-height: 1.65;
+  color: var(--fog-100);
+}
+.proof__who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--fog-400);
+  line-height: 1.35;
+}
+.proof__who b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fog-50);
+}
+.proof__av {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--gold-2);
+  background: radial-gradient(circle at 50% 35%, #2a3a33, #121c19 70%);
+  box-shadow: 0 0 0 2px rgba(214, 180, 106, 0.5);
+}
+.proof__av img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* cartão ainda sem depoimento */
+.proof__card.is-empty blockquote {
+  color: var(--fog-400);
+  font-style: italic;
+}
+.proof__soon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  border: 1px solid rgba(214, 180, 106, 0.4);
+  background: rgba(214, 180, 106, 0.08);
+}
+@media (max-width: 900px) {
+  .proof__grid {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .proof__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .proof__card {
+    flex: 0 0 min(84vw, 400px);
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- alguém pensando, em 3D ---------- */
+.think {
+  display: grid;
+  justify-items: center;
+  margin-top: clamp(50px, 7vw, 90px);
+  perspective: 1100px;
+}
+.think__scene {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s var(--ease);
+}
+.think__stage {
+  position: relative;
+  display: block;
+  width: min(560px, 90vw);
+  height: clamp(250px, 34vw, 320px);
+  transform-style: preserve-3d;
+}
+.think__glow {
+  position: absolute;
+  left: 4%;
+  top: 22%;
+  width: 46%;
+  height: 74%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(142, 230, 168, 0.28), rgba(214, 180, 106, 0.12) 45%, transparent 70%);
+  filter: blur(8px);
+  transform: translateZ(-40px);
+  animation: think-glow 4s ease-in-out infinite alternate;
+}
+.think__head {
+  position: absolute;
+  left: 6%;
+  bottom: 0;
+  width: 36%;
+  height: auto;
+  overflow: visible;
+  transform: translateZ(10px);
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, 0.6));
+  animation: think-nod 5s ease-in-out infinite;
+}
+.think__net {
+  animation: think-net 2.4s ease-in-out infinite alternate;
+}
+.think__nodes circle {
+  animation: think-node 1.8s ease-in-out infinite alternate;
+}
+.think__nodes circle:nth-child(2n) { animation-delay: 0.4s; }
+.think__nodes circle:nth-child(3n) { animation-delay: 0.9s; }
+.think__dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #f1dca6 45%, #8ee6a8);
+  box-shadow: 0 0 18px rgba(241, 220, 166, 0.6);
+  animation: think-float 3.2s ease-in-out infinite;
+}
+.think__dot--1 { left: 40%; top: 34%; width: 12px; height: 12px; transform: translateZ(40px); }
+.think__dot--2 { left: 46%; top: 22%; width: 20px; height: 20px; transform: translateZ(70px); animation-delay: 0.35s; }
+.think__dot--3 { left: 52%; top: 9%; width: 30px; height: 30px; transform: translateZ(100px); animation-delay: 0.7s; }
+.think__bubble {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 54%;
+  min-height: 46%;
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 22px 26px;
+  text-align: center;
+  color: #fff;
+  border-radius: 46% 54% 52% 48% / 56% 46% 54% 44%;
+  border: 1px solid rgba(241, 220, 166, 0.55);
+  background:
+    radial-gradient(80% 90% at 30% 0%, rgba(255, 255, 255, 0.2), transparent 60%),
+    linear-gradient(160deg, rgba(63, 191, 110, 0.38), rgba(214, 180, 106, 0.26));
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.8), 0 0 50px -10px rgba(142, 230, 168, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(10px);
+  transform: translateZ(130px);
+  animation: think-bubble 4.2s ease-in-out infinite;
+}
+.think__bubble small {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+.think__bubble b {
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.think__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 60px;
+  padding: 0 10px 0 30px;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  font-weight: 700;
+  font-size: 17px;
+  color: #1a1206;
+  background: linear-gradient(180deg, #fff3cf, #d6b46a);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 18px 50px -14px rgba(214, 180, 106, 0.75);
+  transform: translateZ(60px);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.think__btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.8) 50%, transparent 75%);
+  transform: translateX(-120%);
+  animation: think-shine 3.6s ease-in-out 1s infinite;
+}
+.think__btn i {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #0b1411;
+  color: #f1dca6;
+  transition: transform 0.4s var(--ease);
+}
+.think__btn svg {
+  width: 17px;
+  height: 17px;
+}
+.think__scene:hover .think__btn {
+  transform: translateZ(80px) scale(1.04);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7), 0 24px 60px -14px rgba(214, 180, 106, 0.95);
+}
+.think__scene:hover .think__btn i {
+  transform: rotate(45deg);
+}
+.think__scene:hover .think__bubble {
+  border-color: #f1dca6;
+}
+/* só anima com a seção na tela */
+.think:not(.is-live) * {
+  animation-play-state: paused !important;
+}
+@keyframes think-glow {
+  from { opacity: 0.6; transform: translateZ(-40px) scale(0.95); }
+  to { opacity: 1; transform: translateZ(-40px) scale(1.08); }
+}
+@keyframes think-nod {
+  0%, 100% { transform: translateZ(10px) rotate(0deg); }
+  50% { transform: translateZ(10px) rotate(2.2deg) translateY(-4px); }
+}
+@keyframes think-net {
+  from { opacity: 0.3; }
+  to { opacity: 0.9; }
+}
+@keyframes think-node {
+  from { opacity: 0.35; r: 3; }
+  to { opacity: 1; r: 4.8; }
+}
+@keyframes think-float {
+  0%, 100% { margin-top: 0; opacity: 0.85; }
+  50% { margin-top: -10px; opacity: 1; }
+}
+@keyframes think-bubble {
+  0%, 100% { margin-top: 0; border-radius: 46% 54% 52% 48% / 56% 46% 54% 44%; }
+  50% { margin-top: -8px; border-radius: 52% 48% 46% 54% / 46% 56% 44% 54%; }
+}
+@keyframes think-shine {
+  0%, 55% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@media (max-width: 640px) {
+  .think__bubble { width: 62%; padding: 16px 18px; }
+  .think__head { width: 40%; left: 2%; }
+  .think__btn { font-size: 15.5px; padding-left: 22px; height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .think__scene { transform: none; transition: none; }
+  .think *, .think__btn::before { animation: none !important; }
+}

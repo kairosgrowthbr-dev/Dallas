@@ -22,11 +22,12 @@ Cores: verde-escuro profundo no lugar do preto (tokens `--ink-*` no começo de `
 3. **Faixa** com as mesmas seis palavras do mapa.
 4. **Faixa "Feito pela Dalas"**: leva à página de projetos (`projetos/`), que tem a vitrine em grade, cada site numa moldura de navegador com nome e tipo (no celular, um carrossel). Os vídeos só tocam na tela.
 5. **Como a Dalas trabalha**: linha do tempo central que se preenche com o scroll, com a fumaça sedosa do hero e raios girando ao fundo; cada etapa acende com a própria cor (ouro, ciano, verde, lilás, laranja, azul) e a ponta da linha muda de cor junto. Quando a ponta chega na asa, ela pula com clarão, ondas e faíscas. No celular a linha fica à esquerda.
-6. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (fundador da Kairos Growth), cada um num cartão com foto, mostradores girando, função e contato.
-7. **Grupo Kairos**: as duas empresas lado a lado, cada uma com o próprio site rolando em vídeo, e um botão para a página própria do grupo (`grupo/`) (`public/media/grupo/`), o logo, o fundador e o link. Para atualizar os vídeos, grave de novo a página da Kairos (kairosgrowthbr.com/sites) e a da Dalas.
-8. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
-9. **Dúvidas**: cinco perguntas, com link para o WhatsApp.
-10. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
+6. **Provas sociais** (`#depoimentos`) e o botão "O que é o Grupo Kairos?", com uma cena 3D de alguém pensando que leva à página do grupo. Os três cartões de depoimento são espaços reservados ("Em breve"): troque o texto, o nome, a empresa e a foto em `index.html` (e a tradução em `src/i18n/`).
+7. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (fundador da Kairos Growth), cada um num cartão com foto, mostradores girando, função e contato.
+8. **Grupo Kairos**: as duas empresas lado a lado, cada uma com o próprio site rolando em vídeo, e um botão para a página própria do grupo (`grupo/`) (`public/media/grupo/`), o logo, o fundador e o link. Para atualizar os vídeos, grave de novo a página da Kairos (kairosgrowthbr.com/sites) e a da Dalas.
+9. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
+10. **Dúvidas**: cinco perguntas, com link para o WhatsApp.
+11. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
 
 ## Idiomas
 

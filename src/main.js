@@ -9,6 +9,7 @@ import { initNav } from './modules/nav.js';
 import { initHeroOrbit } from './modules/hero-orbit.js';
 import { initReveals } from './modules/reveals.js';
 import { initMural } from './modules/mural.js';
+import { initThinking } from './modules/thinking.js';
 import { initMethod } from './modules/method.js';
 import { initFaq } from './modules/faq.js';
 import { initFinal } from './modules/final.js';
@@ -54,6 +55,7 @@ runIntro(opts);
 document.fonts.ready.then(() => {
   initReveals(opts);
   initMural(opts);
+  initThinking(opts);
   initMethod(opts);
   initFaq(opts);
   initFinal(opts);
