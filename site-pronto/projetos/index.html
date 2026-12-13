@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Projetos | Dalas Marketing</title>
     <meta name="description" content="Sites que a Dalas Marketing colocou no ar, sites de demonstração com marcas fictícias e referências do padrão que a gente busca." />
-    <meta name="theme-color" content="#0b1411" />
+    <meta name="theme-color" content="#f7f8f7" />
     <link rel="icon" type="image/png" href="../favicon.png" />
     <link rel="canonical" href="https://kairosgrowthbr-dev.github.io/Dallas/projetos/" />
     <link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -72,6 +72,18 @@
         .show__card, .show__card--big { flex: 0 0 min(82vw, 420px); scroll-snap-align: start; }
       }
       @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .show__frame, .show__media img, .show__media video { transition: none; } }
+      /* fundo claro com verde */
+      :root { --bg: #f7f8f7; --panel: #fff; --line: rgba(11,26,19,.1); --line-2: rgba(11,26,19,.16); --fg: #0f1916; --muted: #55625d; --gold: #8d6b2c; --gold-2: #7a5b20; --green: #1d6b3a; --green-2: #1d6b3a; color-scheme: light; }
+      body { background: radial-gradient(55% 40% at 90% 0%, rgba(63,191,110,.18), transparent 70%), radial-gradient(45% 35% at 0% 30%, rgba(214,180,106,.14), transparent 70%), var(--bg); }
+      h1 { color: var(--green); }
+      h1 b { background: linear-gradient(100deg, #1d6b3a, #2b9150); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .pill:hover { background: rgba(29,107,58,.06); }
+      .show__frame { background: #fff; box-shadow: 0 30px 60px -38px rgba(11,26,19,.55); }
+      .show__card:hover .show__frame { box-shadow: 0 40px 70px -38px rgba(29,107,58,.6); }
+      .show__bar { background: #eef2ef; }
+      .show__bar i { background: rgba(11,26,19,.2); }
+      .show__tag--ref { color: var(--muted); }
+      .cta { --muted: #d5e4da; --line-2: rgba(255,255,255,.3); --gold-2: #f1dca6; color: #fff; background: linear-gradient(130deg, #1d6b3a, #0f1916); }
     </style>
   </head>
   <body>
@@ -101,15 +113,11 @@
               <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="../images/work/kairos-cover.jpg" width="1200" height="748" aria-label="Site da Kairos"><source src="../media/mural/kairos.mp4" type="video/mp4" /><source src="../media/mural/kairos.webm" type="video/webm" /></video></div></div>
               <p class="show__cap"><b>Kairos</b><span class="show__tag">Site</span></p>
             </article>
-          <article class="show__card">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><img src="../images/work/forja-box-cover.jpg" alt="Site da Forja Box" width="1440" height="900" loading="lazy" /></div></div>
-              <p class="show__cap"><b>Forja Box</b><span class="show__tag">Site</span></p>
-            </article>
-          <article class="show__card">
+          <article class="show__card show__card--big">
               <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><img src="../images/work/elena-voss-cover.jpg" alt="Portfólio Elena Voss" width="1600" height="1000" loading="lazy" /></div></div>
               <p class="show__cap"><b>Elena Voss</b><span class="show__tag">Portfólio</span></p>
             </article>
-          <article class="show__card">
+          <article class="show__card show__card--big">
               <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="../images/work/moda-cover.jpg" width="1000" height="711" aria-label="Loja de moda, referência"><source src="../media/mural/moda.mp4" type="video/mp4" /><source src="../media/mural/moda.webm" type="video/webm" /></video></div></div>
               <p class="show__cap"><b>Loja de moda</b><span class="show__tag show__tag--ref">Referência</span></p>
             </article>
