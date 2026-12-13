@@ -2196,7 +2196,8 @@ svg use {
 .live {
   margin-top: 64px;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: 270px minmax(0, 1fr);
+  align-items: center;
   gap: clamp(28px, 5vw, 70px);
   align-items: center;
 }
@@ -3678,7 +3679,8 @@ svg use {
   isolation: isolate;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: 270px minmax(0, 1fr);
+  align-items: center;
   gap: clamp(30px, 5vw, 70px);
   align-items: center;
   padding: clamp(28px, 4.5vw, 64px);
@@ -6062,7 +6064,8 @@ svg use {
 .casa__list {
   list-style: none;
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: 270px minmax(0, 1fr);
+  align-items: center;
   gap: clamp(20px, 2.6vw, 36px);
   margin: clamp(40px, 5vw, 64px) 0 0;
 }
@@ -6082,7 +6085,7 @@ svg use {
   color: #55625d;
 }
 .casa__stage {
-  height: 540px;
+  height: 560px;
   border-radius: 22px;
   box-shadow: 0 24px 50px -30px rgba(29, 107, 58, 0.7);
 }
@@ -6271,7 +6274,51 @@ svg use {
   transform: translateY(-3px) scale(1.12);
 }
 
-/* mapa */
+/* WhatsApp: telefone pequeno ao lado do mapa */
+.casa__list .wa {
+  font-size: 12px;
+}
+.casa__list .wa .wa__msg {
+  font-size: 12px;
+}
+.casa__list .wa__head {
+  padding: 8px 10px;
+}
+.casa__list .wa__chat {
+  padding: 8px;
+  gap: 5px;
+}
+.casa__list .wa__input {
+  min-height: 32px;
+  padding: 7px 11px;
+}
+.casa__list .wa__send {
+  width: 32px;
+  height: 32px;
+}
+.casa__list .wa__keys {
+  gap: 4px;
+  padding: 5px 3px 7px;
+}
+.casa__list .wa__row {
+  gap: 3px;
+}
+.casa__list .wa__row i {
+  height: 22px;
+  font-size: 11px;
+}
+.casa__list .wa__row i.wa__space {
+  height: 18px;
+}
+.casa__list .casa__item:first-child .casa__stage {
+  height: 420px;
+}
+
+/* mapa com o cartão da Central de Negócios */
+.casa__place {
+  position: relative;
+  height: 100%;
+}
 .casa__map {
   display: block;
   width: 100%;
@@ -6280,22 +6327,71 @@ svg use {
   border-radius: 18px;
   background: #e6ebe8;
 }
-.casa__item .casa__address {
+.casa__pin {
+  position: absolute;
+  left: 14px;
+  bottom: 30px;
+  width: min(270px, calc(100% - 28px));
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+  border-top: 4px solid var(--green-deep);
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 18px 40px -18px rgba(11, 26, 19, 0.55);
+}
+.casa__pin img {
+  display: block;
+  width: 130px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+.casa__item .casa__pin p {
+  margin: 2px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
   color: var(--ink-900);
 }
-.casa__link {
-  display: inline-block;
+.casa__go {
+  display: block;
   margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: var(--green-deep);
-  text-underline-offset: 4px;
+  color: #fff;
+  background: linear-gradient(100deg, var(--green-deep), #2b9150);
+  text-decoration: none;
 }
 
 @media (max-width: 900px) {
   .casa__list {
     grid-template-columns: minmax(0, 1fr);
-    max-width: 480px;
+    max-width: 520px;
     margin-inline: auto;
+  }
+  .casa__list .casa__item:first-child {
+    width: min(270px, 100%);
+    margin-inline: auto;
+  }
+}
+@media (max-width: 620px) {
+  .casa__list .casa__item:nth-child(2) .casa__stage {
+    height: auto;
+  }
+  .casa__place {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .casa__map {
+    height: 320px;
+    border-radius: 0;
+  }
+  .casa__pin {
+    position: static;
+    width: auto;
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 @media (max-width: 760px) {
