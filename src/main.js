@@ -15,7 +15,6 @@ import { initFaq } from './modules/faq.js';
 import { initFinal } from './modules/final.js';
 import { initFloating } from './modules/floating.js';
 import { initDiag } from './modules/diag.js';
-import { initCasaChat } from './modules/casa-chat.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,7 +59,6 @@ document.fonts.ready.then(() => {
   initMethod(opts);
   initFaq(opts);
   initFinal(opts);
-  initCasaChat(opts);
   ScrollTrigger.refresh();
 });
 window.addEventListener('load', () => ScrollTrigger.refresh());
