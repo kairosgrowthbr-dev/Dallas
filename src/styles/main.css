@@ -5909,3 +5909,311 @@ svg use {
   .think__scene { transform: none; transition: none; }
   .think *, .think__btn::before { animation: none !important; }
 }
+
+/* ---------- cena 3D de verdade (three.js); sem WebGL fica a versão simples acima ---------- */
+.think__stage {
+  width: min(760px, 94vw);
+  height: clamp(320px, 46vw, 470px);
+}
+.think__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  pointer-events: none;
+}
+.think.is-3d .think__canvas {
+  display: block;
+}
+.think.is-3d .think__head,
+.think.is-3d .think__dot,
+.think.is-3d .think__glow {
+  display: none;
+}
+/* o balão vira só o texto, no centro da nuvem em vidro */
+.think.is-3d .think__bubble {
+  left: 0;
+  top: 0;
+  right: auto;
+  min-height: 0;
+  padding: 0;
+  gap: 4px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  animation: none;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+.think.is-3d .think__bubble b {
+  font-size: clamp(0.95rem, 2.1vw, 1.45rem);
+}
+/* botão em relevo, como uma tecla */
+.think__btn {
+  height: auto;
+  min-height: 60px;
+  max-width: 100%;
+  padding-block: 8px;
+  text-align: left;
+  line-height: 1.2;
+  box-shadow: 0 6px 0 #8f6b25, 0 0 0 1px rgba(255, 255, 255, 0.5), 0 26px 50px -14px rgba(214, 180, 106, 0.8);
+}
+.think__scene:hover .think__btn {
+  transform: translateZ(80px) translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 0 #8f6b25, 0 0 0 1px rgba(255, 255, 255, 0.7), 0 32px 60px -14px rgba(214, 180, 106, 0.95);
+}
+.think__scene:active .think__btn {
+  transform: translateZ(40px) translateY(5px);
+  box-shadow: 0 1px 0 #8f6b25, 0 0 0 1px rgba(255, 255, 255, 0.5), 0 10px 24px -10px rgba(214, 180, 106, 0.7);
+}
+@media (max-width: 640px) {
+  .think__stage {
+    height: clamp(260px, 72vw, 340px);
+  }
+  .think.is-3d .think__bubble b {
+    font-size: 0.92rem;
+  }
+}
+
+/* ==========================================================================
+   Onde ficamos: globo 3D
+   ========================================================================== */
+.where {
+  background:
+    radial-gradient(45% 55% at 78% 50%, rgba(63, 191, 110, 0.18), transparent 70%),
+    radial-gradient(40% 40% at 10% 15%, rgba(214, 180, 106, 0.1), transparent 70%);
+  overflow: hidden;
+}
+.where__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(30px, 5vw, 70px);
+  align-items: center;
+}
+.where__text {
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.where__text .h2 {
+  margin: 0;
+}
+.where__cards {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  perspective: 1200px;
+}
+.where__card {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--line-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01)), #121c19;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.5s var(--ease), border-color 0.4s;
+  will-change: transform;
+}
+.where__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(142, 230, 168, 0.16), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.where__card:hover {
+  border-color: rgba(142, 230, 168, 0.45);
+}
+.where__card:hover::before {
+  opacity: 1;
+}
+.where__ic {
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--gold-2);
+  background: radial-gradient(circle at 30% 20%, rgba(214, 180, 106, 0.3), rgba(63, 191, 110, 0.12));
+  border: 1px solid rgba(214, 180, 106, 0.35);
+  transform: translateZ(26px);
+}
+.where__ic svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.where__card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--fog-50);
+}
+.where__card p {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--fog-400);
+}
+.where__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+.globe {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.globe__stage {
+  position: relative;
+  width: min(640px, 100%);
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.globe__stage.is-drag {
+  cursor: grabbing;
+}
+.globe__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+}
+.where.is-3d .globe__canvas {
+  display: block;
+}
+.globe__tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--fog-100);
+  background: rgba(8, 16, 13, 0.7);
+  border: 1px solid var(--line-2);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  will-change: transform;
+}
+.where.is-3d .globe__tag {
+  display: block;
+}
+.globe__tag--pin {
+  z-index: 3;
+  padding: 8px 14px;
+  text-align: center;
+  line-height: 1.25;
+  color: var(--gold-2);
+  border-color: rgba(214, 180, 106, 0.65);
+  background: rgba(30, 24, 10, 0.78);
+  box-shadow: 0 0 30px -4px rgba(214, 180, 106, 0.6);
+}
+.globe__tag--pin b {
+  display: block;
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: #fff;
+}
+/* sem WebGL: um mostrador simples no lugar do globo */
+.globe__fallback {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  border: 1px solid rgba(214, 180, 106, 0.4);
+  background: radial-gradient(circle at 50% 40%, rgba(63, 191, 110, 0.25), rgba(12, 20, 17, 0.9) 70%);
+  box-shadow: 0 0 80px -10px rgba(63, 191, 110, 0.5);
+}
+.globe__fallback b {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #fff;
+}
+.globe__fallback i {
+  display: none;
+}
+.where.is-3d .globe__fallback {
+  display: none;
+}
+.globe__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fog-400);
+}
+.globe__hint svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (max-width: 960px) {
+  .where__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .globe__stage {
+    width: min(520px, 100%);
+  }
+}
+@media (max-width: 560px) {
+  .globe__tag {
+    font-size: 9.5px;
+    padding: 4px 8px;
+  }
+  .where__actions .btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

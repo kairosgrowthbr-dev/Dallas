@@ -223,6 +223,47 @@
         </div>
       </section>
 
+      <!-- ================= ONDE FICAMOS (globo 3D) ================= -->
+      <section class="section where" id="onde-ficamos" aria-labelledby="where-title">
+        <div class="wrap where__grid">
+          <div class="where__text">
+            <p class="eyebrow eyebrow--dot">Onde ficamos</p>
+            <h2 class="h2 h2--lg" id="where-title" data-split>Base na Serra Gaúcha. <b>Clientes no Brasil e no mundo.</b></h2>
+            <p class="p-lead" data-rise>O Grupo Kairos tem base em Canela, no Rio Grande do Sul, e atende empresas do Brasil e do exterior.</p>
+            <ul class="where__cards" data-rise>
+              <li class="where__card" data-tilt>
+                <i class="where__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z" /><circle cx="12" cy="10" r="2.4" /></svg></i>
+                <div><h3>Serra Gaúcha como base</h3><p>Canela, RS: de onde o grupo pensa e coloca os projetos no ar.</p></div>
+              </li>
+              <li class="where__card" data-tilt>
+                <i class="where__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5s1.2-6 3.6-8.5Z" /></svg></i>
+                <div><h3>Brasil e exterior</h3><p>Atendimento em português, inglês e espanhol, e este site nos três idiomas.</p></div>
+              </li>
+              <li class="where__card" data-tilt>
+                <i class="where__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4A8 8 0 1 1 20 12Z" /></svg></i>
+                <div><h3>Tudo pelo WhatsApp</h3><p>O diagnóstico e a conversa acontecem no seu WhatsApp, onde você estiver.</p></div>
+              </li>
+            </ul>
+            <div class="where__actions" data-rise>
+              <a class="btn btn--paper" href="#contato" data-whatsapp>Falar no WhatsApp<span class="btn__dot"><svg><use href="#i-ur" /></svg></span></a>
+              <a class="btn btn--glass" href="https://www.google.com/maps/place/Canela,+RS" target="_blank" rel="noopener">Ver no mapa<span class="btn__dot btn__dot--line"><svg><use href="#i-ur" /></svg></span></a>
+            </div>
+          </div>
+          <div class="globe" data-rise>
+            <div class="globe__stage" aria-hidden="true">
+              <canvas class="globe__canvas"></canvas>
+              <span class="globe__tag globe__tag--pin" data-k="pin"><b>Canela</b>Serra Gaúcha · RS</span>
+              <span class="globe__tag" data-k="sp">São Paulo</span>
+              <span class="globe__tag" data-k="ba">Buenos Aires</span>
+              <span class="globe__tag" data-k="mi">Miami</span>
+              <span class="globe__tag" data-k="li">Lisboa</span>
+              <span class="globe__fallback"><i></i><b>Canela</b>Serra Gaúcha · RS</span>
+            </div>
+            <p class="globe__hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M8 8l-4 4 4 4M16 8l4 4-4 4" /></svg>Arraste para girar o globo</p>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= MÉTODO ================= -->
       <section class="section method" id="metodo">
         <canvas class="method__silk" id="method-silk" aria-hidden="true"></canvas>
@@ -324,8 +365,9 @@
 
           <!-- botão com o efeito de alguém pensando, leva para a página do Grupo Kairos -->
           <div class="think" id="think" data-rise>
-            <a class="think__scene" href="./grupo/" aria-label="O que é o Grupo Kairos? Conheça o Grupo Kairos agora mesmo">
+            <a class="think__scene" href="./grupo/" aria-label="O que é o Grupo Kairos? Conheça o Grupo Kairos agora mesmo!">
               <span class="think__stage" aria-hidden="true">
+                <canvas class="think__canvas"></canvas>
                 <span class="think__glow"></span>
                 <svg class="think__head" viewBox="0 0 200 230">
                   <defs>
@@ -345,10 +387,10 @@
                 <span class="think__dot think__dot--3"></span>
                 <span class="think__bubble">
                   <small>Grupo Kairos</small>
-                  <b>Conheça o Grupo Kairos agora mesmo!</b>
+                  <b>O que é o Grupo Kairos?</b>
                 </span>
               </span>
-              <span class="think__btn">O que é o Grupo Kairos?<i><svg><use href="#i-ur" /></svg></i></span>
+              <span class="think__btn">Conheça o Grupo Kairos agora mesmo!<i><svg><use href="#i-ur" /></svg></i></span>
             </a>
           </div>
         </div>
