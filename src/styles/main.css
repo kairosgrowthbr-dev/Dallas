@@ -6012,34 +6012,24 @@ svg use {
   }
 }
 
-/* ---------- Onde nós ficamos: foto, como funciona a Central e o mapa ---------- */
+/* ---------- Onde nós ficamos: foto de um lado, mapa do outro, numa tela só ---------- */
 .where {
-  padding: clamp(56px, 7vw, 88px) 0;
+  padding: clamp(48px, 5vw, 68px) 0;
   background: #fff;
   color: var(--ink-900);
 }
 .casa {
-  width: min(900px, 100% - 2 * clamp(16px, 4vw, 56px));
+  width: min(1120px, 100% - 2 * clamp(16px, 4vw, 56px));
   margin: 0 auto;
 }
 .where .casa__title {
-  margin: 0 0 clamp(24px, 3vw, 34px);
+  margin: 0 0 clamp(20px, 2.4vw, 28px);
   text-align: center;
-  font-family: var(--display);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
+  font-family: var(--titulo);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  font-weight: 800;
   line-height: 1.15;
-  letter-spacing: -0.035em;
-  color: var(--ink-900);
-}
-.where .casa__title::after {
-  content: '';
-  display: block;
-  width: 56px;
-  height: 4px;
-  margin: 14px auto 0;
-  border-radius: 4px;
-  background: var(--gold);
+  color: var(--green-deep);
 }
 /* LED: um facho verde e outro dourado dando a volta na moldura */
 .led {
@@ -6074,9 +6064,19 @@ svg use {
     transform: translate(-50%, -50%) rotate(1turn);
   }
 }
+.casa__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 32px);
+}
+.casa__left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
 .casa__shot {
-  border-radius: 22px;
-  box-shadow: 0 30px 60px -38px rgba(29, 107, 58, 0.7);
+  border-radius: 20px;
 }
 .casa__shot picture {
   display: block;
@@ -6085,140 +6085,95 @@ svg use {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 18px;
+  border-radius: 16px;
 }
-/* a parceria, em destaque logo abaixo da foto */
 .casa__partner {
-  margin: clamp(30px, 4vw, 46px) 0 0;
+  margin: 0;
   text-align: center;
-  font-family: var(--display);
-  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
+  font-family: var(--titulo);
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+  line-height: 1.35;
   text-wrap: balance;
-  color: var(--green-deep);
+  color: var(--ink-900);
 }
 
-/* a Central em poucas palavras */
-.casa__central {
-  margin-top: clamp(28px, 3.4vw, 40px);
-  padding: clamp(22px, 3vw, 34px);
-  border-radius: 22px;
-  text-align: center;
-  background: #f4f8f5;
-}
-.casa__central img {
-  display: block;
-  width: 150px;
-  height: auto;
-  margin: 0 auto;
-  mix-blend-mode: multiply;
-}
-.casa__central h3 {
-  margin: 14px 0 0;
-  font-family: var(--display);
-  font-size: clamp(1.15rem, 2vw, 1.4rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-.casa__central ul {
-  list-style: none;
+/* cartão do mapa: mapa em cima, endereço e botão embaixo */
+.casa__card {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 18px;
-}
-.casa__central li {
-  padding: 10px 18px;
-  border: 1px solid #cfe2d6;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--green-deep);
+  flex-direction: column;
+  padding: 10px 10px 14px;
+  border: 1px solid #e2e9e5;
+  border-radius: 24px;
   background: #fff;
-}
-
-/* mapa nas cores da marca, com o endereço ao lado e o botão embaixo */
-.casa__local {
-  display: grid;
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-  gap: clamp(22px, 3vw, 40px);
-  align-items: start;
-  margin-top: clamp(28px, 3.4vw, 40px);
-}
-.casa__mapbox {
-  text-align: center;
+  box-shadow: 0 28px 50px -34px rgba(11, 26, 19, 0.55);
 }
 .casa__stage {
-  aspect-ratio: 16 / 10;
-  border-radius: 20px;
+  flex: 1;
+  position: relative;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #e6ebe8;
 }
 .casa__map {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: 0;
-  border-radius: 16px;
-  background: #e6ebe8;
-  filter: grayscale(1) sepia(0.7) hue-rotate(65deg) saturate(1.9) contrast(1.05);
-}
-.casa__go {
-  display: inline-block;
-  margin-top: 18px;
-  padding: 14px 28px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-  color: #fff;
-  background: var(--green-deep);
-  text-decoration: none;
 }
 .casa__address {
-  align-self: center;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+  margin: 14px 6px 12px;
+  text-align: center;
   font-style: normal;
-  font-size: 17px;
-  color: #4a5651;
+  font-size: 14px;
+  color: #55625d;
 }
 .casa__address strong {
-  margin-bottom: 6px;
-  font-family: var(--display);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-size: 18px;
   color: var(--ink-900);
 }
-.casa__address em {
-  margin-top: 14px;
-  padding-left: 14px;
-  border-left: 4px solid var(--gold);
-  font-style: normal;
-  font-weight: 700;
-  color: var(--ink-900);
+.casa__go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  font-size: 15.5px;
+  font-weight: 800;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(100deg, var(--green-deep), #2b9150);
+  box-shadow: 0 5px 0 #10371f;
+  transition: translate 0.15s;
 }
-@media (max-width: 700px) {
-  .casa__local {
+.casa__go:hover {
+  translate: 0 -2px;
+}
+.casa__go svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: var(--gold-2);
+}
+@media (max-width: 860px) {
+  .casa__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .casa__address {
-    text-align: center;
-    align-items: center;
-  }
-  .casa__address em {
-    padding-left: 0;
-    border-left: 0;
   }
   .casa__shot {
     border-radius: 16px;
   }
   .casa__photo {
     border-radius: 12px;
+  }
+  .casa__stage {
+    flex: none;
+    height: 210px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
