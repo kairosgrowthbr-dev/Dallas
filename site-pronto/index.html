@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital,wght@1,700;1,800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -61,7 +61,7 @@
       }
     </script>
     <script type="module" crossorigin src="./assets/index-BiB2VeY4.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-bjIqDXcK.css">
+    <link rel="stylesheet" crossorigin href="./assets/style-Bkvb-0K7.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -229,15 +229,30 @@
       <section class="section where" id="onde-ficamos" aria-labelledby="where-title">
         <div class="casa">
           <h2 class="casa__title" id="where-title">Nossa Casa</h2>
-          <div class="casa__frame" data-rise>
-            <div class="led casa__shot">
-              <picture>
+          <ul class="casa__list" data-rise>
+            <li class="casa__item casa__item--foto">
+              <div class="led casa__stage">
+                <picture>
                 <source media="(max-width: 700px)" srcset="./images/casa/nossa-casa-800.webp" />
                 <img class="casa__photo" src="./images/casa/nossa-casa-1596.webp" width="1596" height="802" loading="lazy" decoding="async" alt="Fachada da Central de Negócios, em Canela, com vitrine de vidro e faixa dourada" />
               </picture>
-            </div>
-          </div>
-          <ul class="casa__list" data-rise>
+              </div>
+              <div class="casa__where">
+                <img src="./images/casa/central-de-negocios.webp" width="360" height="275" loading="lazy" alt="Logo da Central de Negócios" />
+                <div>
+                  <p><b>Em Canela, perto do Parque do Palácio.</b></p>
+                  <p>Av. Osvaldo Aranha, 570, sala 4</p>
+                  <a class="casa__go" href="https://www.google.com/maps/search/?api=1&amp;query=-29.3618891%2C-50.8200083" target="_blank" rel="noopener">Ver onde fica a Central</a>
+                </div>
+              </div>
+            </li>
+            <li class="casa__item">
+              <div class="led casa__stage">
+                <iframe class="casa__map" title="Mapa da Central de Negócios, em Canela" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=A+Central+de+Neg%C3%B3cios+%7C+Canela-RS,+Av.+Osvaldo+Aranha,+570&amp;z=18&amp;output=embed"></iframe>
+              </div>
+              <h3>Serra Gaúcha como base</h3>
+              <p>Canela, RS: de onde o grupo pensa e coloca os projetos no ar.</p>
+            </li>
             <li class="casa__item">
               <div class="led casa__stage" aria-hidden="true">
                 <div class="wa">
@@ -270,21 +285,6 @@
               </div>
               <h3>Tudo pelo WhatsApp</h3>
               <p>O diagnóstico e a conversa acontecem no seu WhatsApp, onde você estiver.</p>
-            </li>
-            <li class="casa__item">
-              <div class="led casa__stage">
-                <div class="casa__place">
-                  <iframe class="casa__map" title="Mapa da Central de Negócios, em Canela" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=A+Central+de+Neg%C3%B3cios+%7C+Canela-RS,+Av.+Osvaldo+Aranha,+570&amp;z=18&amp;output=embed"></iframe>
-                  <div class="casa__pin">
-                    <img src="./images/casa/central-de-negocios.webp" width="360" height="275" loading="lazy" alt="Logo da Central de Negócios" />
-                    <p><b>Em Canela, perto do Parque do Palácio.</b></p>
-                    <p>Av. Osvaldo Aranha, 570, sala 4</p>
-                    <a class="casa__go" href="https://www.google.com/maps/search/?api=1&amp;query=-29.3618891%2C-50.8200083" target="_blank" rel="noopener">Ver onde fica a Central</a>
-                  </div>
-                </div>
-              </div>
-              <h3>Serra Gaúcha como base</h3>
-              <p>Canela, RS: de onde o grupo pensa e coloca os projetos no ar.</p>
             </li>
           </ul>
         </div>
@@ -360,6 +360,7 @@
       <!-- ================= VÍDEOS DE CLIENTES + O QUE É O GRUPO KAIROS ================= -->
       <section class="section proof" id="depoimentos" aria-labelledby="proof-title">
         <div class="wrap">
+          <div class="proof__top">
           <div class="proof__head" data-rise>
             <h2 class="proof__title" id="proof-title">Quem já fechou com a gente</h2>
             <p class="proof__sub">Donos de empresa contam como foi.</p>
@@ -379,6 +380,7 @@
               <button class="case__btn" type="button" data-open="case-dialog">Ver o que criamos para eles</button>
             </div>
           </article>
+          </div>
 
           <!-- vitrine: em cada cartão, preencha data-video e troque o nome, a empresa e a foto (um <img> em .vcard__av) -->
           <ul class="vitrine">
