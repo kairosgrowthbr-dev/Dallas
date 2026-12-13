@@ -981,9 +981,7 @@ svg use {
   text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
 }
 
-.rot i.is-on {
-  filter: drop-shadow(0 0 22px rgba(241, 220, 166, 0.35));
-}
+
 
 /* a palavra que troca: só uma visível por vez (cada uma com o próprio degradê) */
 .rot {
