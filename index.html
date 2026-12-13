@@ -27,10 +27,12 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preload" href="./fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&family=Manrope:wght@300;400;500;600;700;800&family=Sora:wght@300;400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -125,7 +127,7 @@
           <span class="brand-word">Dalas<small>Marketing</small></span>
         </a>
         <nav class="nav__links" aria-label="Principal">
-          <a href="#projetos" data-spy="projetos"><small>01</small>Projetos</a>
+          <a href="./projetos/"><small>01</small>Projetos</a>
           <a href="#metodo" data-spy="metodo"><small>02</small>Método</a>
           <a href="#kairos" data-spy="kairos"><small>03</small>Grupo Kairos</a>
           <a href="#duvidas" data-spy="duvidas"><small>04</small>Dúvidas</a>
@@ -139,7 +141,7 @@
     </header>
     <div class="menu" id="menu" hidden>
       <nav class="menu__links" aria-label="Menu">
-        <a href="#projetos"><small>01</small>Projetos</a>
+        <a href="./projetos/"><small>01</small>Projetos</a>
         <a href="#metodo"><small>02</small>Método</a>
         <a href="#kairos"><small>03</small>Grupo Kairos</a>
         <a href="#duvidas"><small>04</small>Dúvidas</a>
@@ -154,7 +156,7 @@
         <canvas class="hero__stars" id="hero-stars" aria-hidden="true"></canvas>
         <div class="hero__veil" aria-hidden="true"></div>
         <div class="hero__content" id="hero-content">
-          <a class="group-pill hero-fade" href="#kairos" style="--d: 0.05s"><img src="./images/brand/kairos.svg" alt="" width="22" height="22" /><span>Uma empresa do Grupo Kairos</span></a>
+          <a class="group-pill hero-fade" href="./grupo/" style="--d: 0.05s"><img src="./images/brand/kairos.svg" alt="" width="22" height="22" /><span>Uma empresa do Grupo Kairos</span></a>
           <p class="eyebrow hero-fade" style="--d: 0.1s">Sites · Funis · Automações e IA · Anúncios · WhatsApp</p>
           <h1 class="hero__title">
             <span class="mask"><span class="hero-rise light">Criamos</span></span>
@@ -164,7 +166,7 @@
           <p class="hero__lede hero-fade" style="--d: 0.5s">Design, tecnologia e tráfego no mesmo time. Do primeiro clique à venda fechada, com tudo no nome da sua empresa.</p>
           <div class="hero__actions hero-fade" style="--d: 0.65s">
             <a class="btn btn--paper" href="#diagnostico" data-diag>Diagnóstico grátis<span class="btn__dot"><svg><use href="#i-ur" /></svg></span></a>
-            <a class="btn btn--glass" href="#projetos">Ver projetos<span class="btn__dot btn__dot--line"><svg><use href="#i-down" /></svg></span></a>
+            <a class="btn btn--glass" href="./projetos/">Ver projetos<span class="btn__dot btn__dot--line"><svg><use href="#i-ur" /></svg></span></a>
           </div>
           <p class="hero__note hero-fade" style="--d: 0.8s">9 perguntas rápidas · resposta no seu WhatsApp</p>
         </div>
@@ -221,39 +223,6 @@
         </div>
       </section>
 
-      <!-- ================= PROJETOS: MURAL ================= -->
-      <section class="section mural" id="projetos">
-        <div class="wrap mural__head">
-          <p class="eyebrow eyebrow--dot">Projetos</p>
-          <h2 class="h2 h2--lg" data-split>Feito pela Dalas, <b>pronto para navegar.</b></h2>
-          <p class="p-lead" data-rise>Sites que a Dalas colocou no ar, sites de demonstração com marcas fictícias e referências do padrão que a gente busca.</p>
-        </div>
-        <div class="wrap show" id="mural">
-          <div class="show__grid">
-            <article class="show__card show__card--big">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="./images/work/cento-cinco-cover.jpg" width="1200" height="750" aria-label="Site da Cento&amp;Cinco Burger"><source src="./media/mural/cento-cinco.mp4" type="video/mp4" /><source src="./media/mural/cento-cinco.webm" type="video/webm" /></video></div></div>
-              <p class="show__cap"><b>Cento&amp;Cinco Burger</b><span class="show__tag">Site e pedidos</span></p>
-            </article>
-            <article class="show__card show__card--big">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="./images/work/kairos-cover.jpg" width="1200" height="748" aria-label="Site da Kairos"><source src="./media/mural/kairos.mp4" type="video/mp4" /><source src="./media/mural/kairos.webm" type="video/webm" /></video></div></div>
-              <p class="show__cap"><b>Kairos</b><span class="show__tag">Site</span></p>
-            </article>
-            <article class="show__card">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><img src="./images/work/forja-box-cover.jpg" alt="Site da Forja Box" width="1440" height="900" loading="lazy" /></div></div>
-              <p class="show__cap"><b>Forja Box</b><span class="show__tag">Site</span></p>
-            </article>
-            <article class="show__card">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><img src="./images/work/elena-voss-cover.jpg" alt="Portfólio Elena Voss" width="1600" height="1000" loading="lazy" /></div></div>
-              <p class="show__cap"><b>Elena Voss</b><span class="show__tag">Portfólio</span></p>
-            </article>
-            <article class="show__card">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="./images/work/moda-cover.jpg" width="1000" height="711" aria-label="Loja de moda, referência"><source src="./media/mural/moda.mp4" type="video/mp4" /><source src="./media/mural/moda.webm" type="video/webm" /></video></div></div>
-              <p class="show__cap"><b>Loja de moda</b><span class="show__tag show__tag--ref">Referência</span></p>
-            </article>
-          </div>
-        </div>
-      </section>
-
       <!-- ================= MÉTODO ================= -->
       <section class="section method" id="metodo">
         <canvas class="method__silk" id="method-silk" aria-hidden="true"></canvas>
@@ -299,6 +268,25 @@
               <img src="./images/brand/wing-sm.webp" alt="" width="129" height="160" />
             </div>
             <a class="btn btn--paper" href="#diagnostico" data-diag>Diagnóstico grátis<span class="btn__dot"><svg><use href="#i-ur" /></svg></span></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CHAMADA PARA OS PROJETOS ================= -->
+      <section class="section pjcta" id="projetos-cta" aria-labelledby="pjcta-title">
+        <div class="wrap">
+          <div class="pjcta__card" data-rise>
+            <div class="pjcta__text">
+              <p class="eyebrow eyebrow--dot">Projetos</p>
+              <h2 class="h2 h2--md" id="pjcta-title" data-split>Feito pela Dalas, <b>pronto para navegar.</b></h2>
+              <p class="p-lead">Veja sites que a Dalas colocou no ar, demonstrações e referências do padrão que a gente busca.</p>
+              <a class="btn btn--paper" href="./projetos/">Ver projetos<span class="btn__dot"><svg><use href="#i-ur" /></svg></span></a>
+            </div>
+            <a class="pjcta__shots" href="./projetos/" aria-label="Ver os projetos">
+              <img class="pjcta__shot pjcta__shot--a" src="./images/work/cento-cinco-cover.jpg" alt="Site da Cento&amp;Cinco Burger" width="1200" height="750" loading="lazy" />
+              <img class="pjcta__shot pjcta__shot--b" src="./images/work/forja-box-cover.jpg" alt="Site da Forja Box" width="1440" height="900" loading="lazy" />
+              <img class="pjcta__shot pjcta__shot--c" src="./images/work/elena-voss-cover.jpg" alt="Portfólio Elena Voss" width="1600" height="1000" loading="lazy" />
+            </a>
           </div>
         </div>
       </section>
@@ -354,6 +342,7 @@
             </div>
             <p class="p-lead" data-rise>Kairos, em grego, é o momento certo. O grupo reúne duas empresas com o mesmo método e a mesma régua de qualidade, no Brasil e no exterior.</p>
           </div>
+          <div class="gk__page" data-rise><a class="btn btn--glass btn--sm" href="./grupo/">Conhecer a página do Grupo Kairos<span class="btn__dot btn__dot--line"><svg><use href="#i-ur" /></svg></span></a></div>
           <div class="gk__grid">
             <article class="gk__co gk__co--kairos" data-rise>
               <a class="gk__shot" href="https://kairosgrowthbr.com/sites" target="_blank" rel="noopener" aria-label="Abrir o site da Kairos Growth"><video muted loop playsinline preload="none" poster="./media/grupo/kairos-site.jpg" width="960" height="600" aria-label="Site da Kairos Growth rolando"><source src="./media/grupo/kairos-site.mp4" type="video/mp4" /><source src="./media/grupo/kairos-site.webm" type="video/webm" /></video><span class="gk__live"><i></i>Site no ar</span></a>
@@ -450,6 +439,8 @@
         </div>
         <div class="footer__col">
           <h4>Grupo Kairos</h4>
+          <a class="footer__link" href="./grupo/">Página do Grupo Kairos <svg><use href="#i-ur" /></svg></a>
+          <a class="footer__link" href="./projetos/">Projetos da Dalas <svg><use href="#i-ur" /></svg></a>
           <a class="footer__link" href="https://kairosgrowthbr.com/" target="_blank" rel="noopener">Kairos Growth <svg><use href="#i-ur" /></svg></a>
           <a class="footer__link" href="https://kairosgrowthbr.com/links" target="_blank" rel="noopener">Links da Kairos <svg><use href="#i-ur" /></svg></a>
         </div>

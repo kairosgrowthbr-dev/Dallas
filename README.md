@@ -20,10 +20,10 @@ Cores: verde-escuro profundo no lugar do preto (tokens `--ink-*` no começo de `
 1. **Abertura**: a asa da marca, DALAS letra por letra e um risco de luz (uma vez por visita).
 2. **Hero**: selo "Uma empresa do Grupo Kairos" no topo (leva ao cartão do grupo); a asa da Dalas no centro de dois mostradores que giram, com sete chips em volta como um mapa mental (Sites, Funis, CRM, Automações, IA, Anúncios, WhatsApp). Cada chip acende na sua vez, junto com a palavra do título (sites, funis, CRMs, automações, assistentes, anúncios, conversas). A logo tem raios de luz, faíscas em órbita, um reflexo metálico e inclina com o mouse. Ao fundo, a fumaça sedosa da chamada final, estrelas piscando e estrelas cadentes.
 3. **Faixa** com as mesmas seis palavras do mapa.
-4. **Projetos**: vitrine em grade, cada site numa moldura de navegador com nome e tipo (no celular, um carrossel). Os vídeos só tocam na tela.
+4. **Faixa "Feito pela Dalas"**: leva à página de projetos (`projetos/`), que tem a vitrine em grade, cada site numa moldura de navegador com nome e tipo (no celular, um carrossel). Os vídeos só tocam na tela.
 5. **Como a Dalas trabalha**: linha do tempo central que se preenche com o scroll, com a fumaça sedosa do hero e raios girando ao fundo; cada etapa acende com a própria cor (ouro, ciano, verde, lilás, laranja, azul) e a ponta da linha muda de cor junto. Quando a ponta chega na asa, ela pula com clarão, ondas e faíscas. No celular a linha fica à esquerda.
 6. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (fundador da Kairos Growth), cada um num cartão com foto, mostradores girando, função e contato.
-7. **Grupo Kairos**: as duas empresas lado a lado, cada uma com o próprio site rolando em vídeo (`public/media/grupo/`), o logo, o fundador e o link. Para atualizar os vídeos, grave de novo a página da Kairos (kairosgrowthbr.com/sites) e a da Dalas.
+7. **Grupo Kairos**: as duas empresas lado a lado, cada uma com o próprio site rolando em vídeo, e um botão para a página própria do grupo (`grupo/`) (`public/media/grupo/`), o logo, o fundador e o link. Para atualizar os vídeos, grave de novo a página da Kairos (kairosgrowthbr.com/sites) e a da Dalas.
 8. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
 9. **Dúvidas**: cinco perguntas, com link para o WhatsApp.
 10. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
@@ -63,6 +63,12 @@ Scroll nativo. No celular não há grão de filme, desfoque atrás do menu nem p
 A logo animada em vídeo (quadrado e vertical) está em `secoes-salvas/logo-animada/`.
 
 Para voltar a uma delas: `git checkout versao-lobo`, ou peça que ela seja restaurada na `main`.
+
+## Páginas próprias
+
+- **Projetos** (`public/projetos/index.html`): a vitrine em grade, com os vídeos. O botão "Ver projetos" do topo e o item do menu levam para ela. É uma página solta, sem build, pt-BR.
+- **Grupo Kairos** (`grupo/`): página renovada do grupo, com a esfera 3D que vira a marca, as duas empresas com os sites em vídeo, as frentes, os CEOs e o contato. Tem build própria (`npm run build` gera as duas e ela sai em `dist/grupo/`; `npm run dev:grupo` roda só ela).
+- Os vídeos dos sites ficam em `public/media/grupo/` e são gravações: grave de novo quando os sites mudarem.
 
 ## Rodar no computador (Windows ou Mac)
 

@@ -4,6 +4,40 @@
    Plus Jakarta Sans no texto, Cinzel na marca, JetBrains Mono nos rótulos.
    ========================================================================== */
 
+/* fontes locais: funcionam sem internet */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/fonts/manrope-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/fonts/manrope-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/fonts/sora-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url(/fonts/sora-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --ink-950: #0b1411;
   --ink-900: #0f1916;
@@ -900,7 +934,7 @@ svg use {
   isolation: isolate;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
   gap: 24px;
   width: 100%;
@@ -937,7 +971,7 @@ svg use {
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(90deg, rgba(8, 16, 13, 0.86) 0%, rgba(8, 16, 13, 0.5) 38%, rgba(8, 16, 13, 0.08) 62%, rgba(8, 16, 13, 0.3) 100%),
+    linear-gradient(270deg, rgba(8, 16, 13, 0.82) 0%, rgba(8, 16, 13, 0.46) 40%, rgba(8, 16, 13, 0.06) 64%, rgba(8, 16, 13, 0.28) 100%),
     linear-gradient(180deg, rgba(8, 16, 13, 0.6) 0%, rgba(8, 16, 13, 0) 25%, rgba(8, 16, 13, 0) 70%, rgba(8, 16, 13, 0.95) 100%);
 }
 
@@ -945,6 +979,9 @@ svg use {
   position: relative;
   z-index: 2;
   max-width: 640px;
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
 }
 
 .hero .eyebrow {
@@ -999,7 +1036,7 @@ svg use {
   opacity: 0;
   visibility: hidden;
   transform: translateY(55%);
-  background: linear-gradient(100deg, #fff8e6 0%, #f1dca6 28%, #d6b46a 50%, #f6e7bf 72%, #ffffff 100%);
+  background: linear-gradient(100deg, #fff3cf 0%, #f1dca6 22%, #d6b46a 42%, #8ee6a8 72%, #f1dca6 100%);
   background-size: 220% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
@@ -1123,6 +1160,8 @@ svg use {
   z-index: 1;
   width: var(--size);
   aspect-ratio: 1;
+  grid-column: 1;
+  grid-row: 1;
   justify-self: center;
   pointer-events: none;
 }
@@ -4585,6 +4624,20 @@ svg use {
     min-height: 0;
   }
 
+  .hero__content,
+  .orbit {
+    grid-column: 1;
+    justify-self: stretch;
+  }
+
+  .hero__content {
+    grid-row: 1;
+  }
+
+  .orbit {
+    grid-row: 2;
+  }
+
   .hero .eyebrow {
     font-size: 10px;
     letter-spacing: 0.1em;
@@ -5392,4 +5445,142 @@ svg use {
   background: #3fbf6e;
   box-shadow: 0 0 10px #3fbf6e;
   animation: glow 1.6s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   Renovação: topo invertido, mais cor e mais vida nas seções
+   ========================================================================== */
+
+/* brilho verde e dourado atrás do mapa, à esquerda */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -8%;
+  top: 18%;
+  width: 60%;
+  height: 70%;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(50% 50% at 50% 50%, rgba(63, 191, 110, 0.18), transparent 70%),
+    radial-gradient(30% 30% at 62% 40%, rgba(214, 180, 106, 0.14), transparent 70%);
+}
+
+/* seções com um clarão de cor em cantos diferentes, em vez de preto liso */
+.mural {
+  background:
+    radial-gradient(55% 40% at 90% 0%, rgba(63, 191, 110, 0.14), transparent 70%),
+    radial-gradient(40% 35% at 0% 45%, rgba(214, 180, 106, 0.09), transparent 70%);
+}
+.team {
+  background:
+    radial-gradient(50% 45% at 10% 20%, rgba(63, 191, 110, 0.12), transparent 70%),
+    radial-gradient(45% 40% at 95% 85%, rgba(214, 180, 106, 0.1), transparent 70%);
+}
+.faq {
+  background: radial-gradient(60% 50% at 50% 0%, rgba(63, 191, 110, 0.1), transparent 70%);
+}
+
+/* fio de luz entre as seções */
+.mural::before,
+.method::after,
+.team::before,
+.faq::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(720px, 70%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(241, 220, 166, 0.55), rgba(142, 230, 168, 0.4), transparent);
+  pointer-events: none;
+}
+.method::after {
+  top: auto;
+  bottom: 0;
+}
+
+/* botão principal com um toque dourado */
+.btn--paper {
+  background: linear-gradient(180deg, #ffffff, #f3efe2);
+  box-shadow: 0 0 0 1px rgba(241, 220, 166, 0.55), 0 14px 40px -14px rgba(214, 180, 106, 0.55);
+}
+
+/* títulos: palavra de destaque com o degradê da marca */
+.h2 b,
+.final__title b {
+  background: linear-gradient(180deg, #ffffff 0%, #f1ecdc 45%, #b9b39a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.h2 b .w,
+.final__title b .w {
+  background: linear-gradient(180deg, #ffffff 0%, #f1ecdc 45%, #b9b39a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* cartões com um brilho de borda mais vivo ao passar o mouse */
+.show__card:hover .show__frame,
+.gk__co:hover,
+.team__person:hover {
+  border-color: rgba(142, 230, 168, 0.5);
+}
+
+/* ---------- faixa que leva à página de projetos ---------- */
+.pjcta {
+  padding-top: clamp(40px, 6vw, 80px);
+  padding-bottom: clamp(40px, 6vw, 80px);
+}
+.pjcta__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(26px, 5vw, 70px);
+  align-items: center;
+  padding: clamp(26px, 4vw, 56px);
+  border-radius: var(--radius);
+  border: 1px solid rgba(214, 180, 106, 0.28);
+  background:
+    radial-gradient(60% 90% at 0% 0%, rgba(63, 191, 110, 0.16), transparent 70%),
+    linear-gradient(180deg, #14201c, #0f1815);
+  overflow: hidden;
+}
+.pjcta__text {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.pjcta__text .h2 {
+  margin: 0;
+}
+.pjcta__shots {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 11;
+  min-height: 240px;
+}
+.pjcta__shot {
+  position: absolute;
+  width: 62%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line-2);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  transition: transform 0.7s var(--ease);
+}
+.pjcta__shot--a { left: 0; top: 12%; z-index: 2; }
+.pjcta__shot--b { right: 0; top: 0; z-index: 1; }
+.pjcta__shot--c { right: 10%; bottom: 0; z-index: 3; width: 56%; }
+.pjcta__shots:hover .pjcta__shot--a { transform: translate(-6px, -8px) rotate(-1.5deg); }
+.pjcta__shots:hover .pjcta__shot--b { transform: translate(8px, -6px) rotate(1.5deg); }
+.pjcta__shots:hover .pjcta__shot--c { transform: translate(4px, 8px); }
+@media (max-width: 900px) {
+  .pjcta__card { grid-template-columns: minmax(0, 1fr); }
+  .pjcta__shots { min-height: 220px; }
+}
+.gk__page {
+  display: flex;
+  justify-content: center;
+  margin: -10px 0 26px;
 }
