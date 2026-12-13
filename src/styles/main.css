@@ -6012,24 +6012,39 @@ svg use {
   }
 }
 
-/* ---------- Onde nós ficamos: foto de um lado, mapa do outro, numa tela só ---------- */
+/* ---------- Onde nós ficamos: foto no centro, mapa e endereço embaixo ---------- */
+:root {
+  --destaque: 'Montserrat', var(--sans);
+}
 .where {
   padding: clamp(48px, 5vw, 68px) 0;
-  background: #fff;
+  background: linear-gradient(180deg, #fff, #f1f6f3);
   color: var(--ink-900);
 }
 .casa {
-  width: min(1120px, 100% - 2 * clamp(16px, 4vw, 56px));
+  width: min(880px, 100% - 2 * clamp(16px, 4vw, 56px));
   margin: 0 auto;
 }
 .where .casa__title {
-  margin: 0 0 clamp(20px, 2.4vw, 28px);
+  margin: 0 0 clamp(22px, 3vw, 32px);
   text-align: center;
-  font-family: var(--titulo);
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
-  font-weight: 800;
-  line-height: 1.15;
+  font-family: var(--destaque);
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
   color: var(--green-deep);
+}
+.where .casa__title::after {
+  content: '';
+  display: block;
+  width: 84px;
+  height: 5px;
+  margin: 14px auto 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
 }
 /* LED: um facho verde e outro dourado dando a volta na moldura */
 .led {
@@ -6064,19 +6079,9 @@ svg use {
     transform: translate(-50%, -50%) rotate(1turn);
   }
 }
-.casa__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: clamp(20px, 2.6vw, 32px);
-}
-.casa__left {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-}
 .casa__shot {
-  border-radius: 20px;
+  border-radius: 22px;
+  box-shadow: 0 34px 60px -38px rgba(11, 26, 19, 0.75);
 }
 .casa__shot picture {
   display: block;
@@ -6085,35 +6090,32 @@ svg use {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 16px;
+  border-radius: 18px;
 }
 .casa__partner {
-  margin: 0;
+  max-width: 720px;
+  margin: clamp(22px, 2.6vw, 30px) auto;
   text-align: center;
-  font-family: var(--titulo);
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-family: var(--destaque);
+  font-size: clamp(1.15rem, 2.1vw, 1.6rem);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.45;
   text-wrap: balance;
   color: var(--ink-900);
 }
 
-/* cartão do mapa: mapa em cima, endereço e botão embaixo */
-.casa__card {
-  display: flex;
-  flex-direction: column;
-  padding: 10px 10px 14px;
-  border: 1px solid #e2e9e5;
+/* mapa de um lado, rua e botão do outro */
+.casa__local {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  overflow: hidden;
   border-radius: 24px;
-  background: #fff;
-  box-shadow: 0 28px 50px -34px rgba(11, 26, 19, 0.55);
+  background: linear-gradient(150deg, var(--green-deep), #0b1a13 75%);
+  box-shadow: 0 30px 56px -36px rgba(11, 26, 19, 0.8);
 }
 .casa__stage {
-  flex: 1;
   position: relative;
-  min-height: 200px;
-  overflow: hidden;
-  border-radius: 16px;
+  min-height: 260px;
   background: #e6ebe8;
 }
 .casa__map {
@@ -6123,33 +6125,47 @@ svg use {
   height: 100%;
   border: 0;
 }
+.casa__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding: clamp(20px, 2.8vw, 32px);
+  text-align: center;
+  font-family: var(--destaque);
+  color: #fff;
+}
 .casa__address {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin: 14px 6px 12px;
-  text-align: center;
+  gap: 4px;
   font-style: normal;
-  font-size: 14px;
-  color: #55625d;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #cfe3d6;
 }
 .casa__address strong {
-  font-size: 18px;
-  color: var(--ink-900);
+  margin-bottom: 4px;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: #fff;
 }
 .casa__go {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 16px 22px;
-  border-radius: 14px;
-  font-size: 15.5px;
+  padding: 16px 18px;
+  border-radius: 999px;
+  font-size: 14.5px;
   font-weight: 800;
   text-decoration: none;
-  color: #fff;
-  background: linear-gradient(100deg, var(--green-deep), #2b9150);
-  box-shadow: 0 5px 0 #10371f;
+  color: #2b1f05;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  box-shadow: 0 5px 0 var(--gold-deep), 0 18px 28px -14px rgba(0, 0, 0, 0.7);
   transition: translate 0.15s;
 }
 .casa__go:hover {
@@ -6159,10 +6175,10 @@ svg use {
   flex: none;
   width: 20px;
   height: 20px;
-  fill: var(--gold-2);
+  fill: currentColor;
 }
-@media (max-width: 860px) {
-  .casa__grid {
+@media (max-width: 700px) {
+  .casa__local {
     grid-template-columns: minmax(0, 1fr);
   }
   .casa__shot {
@@ -6172,8 +6188,7 @@ svg use {
     border-radius: 12px;
   }
   .casa__stage {
-    flex: none;
-    height: 210px;
+    min-height: 210px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -6221,19 +6236,31 @@ svg use {
 
 /* faixa de logos dos clientes, passando sem parar */
 .clients {
-  padding: clamp(32px, 4vw, 52px) 0;
+  padding: clamp(44px, 5vw, 68px) 0;
   overflow: hidden;
-  background: #fff;
-  border-block: 1px solid #e3ebe6;
+  background:
+    radial-gradient(60% 90% at 50% 0%, rgba(63, 191, 110, 0.22), transparent 70%),
+    #0d2317;
 }
 .clients__title {
-  margin: 0 20px 24px;
+  margin: 0 20px clamp(28px, 3vw, 38px);
   text-align: center;
-  font-family: var(--display);
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink-900);
+  font-family: var(--destaque);
+  font-size: clamp(1.7rem, 3.8vw, 2.9rem);
+  font-weight: 900;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #fff;
+}
+.clients__title::after {
+  content: '';
+  display: block;
+  width: 84px;
+  height: 5px;
+  margin: 14px auto 0;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
 }
 .clients__view {
   -webkit-mask: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -6256,8 +6283,12 @@ svg use {
 .clients__group li {
   display: grid;
   place-items: center;
-  width: 200px;
-  height: 88px;
+  width: 230px;
+  height: 112px;
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.8);
 }
 .clients__group img {
   max-width: 100%;
@@ -6269,7 +6300,7 @@ svg use {
   place-items: center;
   width: 100%;
   height: 100%;
-  border-radius: 16px;
+  border-radius: 10px;
   border: 2px dashed #b9d3c3;
   font-size: 14px;
   font-weight: 700;
