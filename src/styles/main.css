@@ -58,7 +58,8 @@
   --gold: #d6b46a;
   --gold-2: #f1dca6;
   --gold-deep: #8d6b2c;
-  --impacto: 'Anton', 'Archivo', 'Arial Narrow', sans-serif;
+  --impacto: 'Montserrat', 'Archivo', sans-serif;
+  --assinatura: 'Great Vibes', cursive;
   --blue: #3f7dff;
   --blue-2: #9cc0ff;
   --blue-deep: #1b3f9c;
@@ -5553,14 +5554,26 @@ svg use {
 .proof__title {
   margin-inline: auto;
   font-family: var(--impacto);
-  font-size: clamp(3.3rem, 7vw, 6.4rem);
-  font-weight: 400;
-  line-height: 1.08;
-  letter-spacing: -0.005em;
+  font-size: clamp(1.9rem, 4.4vw, 3.9rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   text-wrap: balance;
   color: #0f2c9c;
 }
+.assinatura {
+  display: block;
+  margin-top: 0.02em;
+  font-family: var(--assinatura);
+  font-weight: 400;
+  font-size: 1.75em;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #a47a26;
+}
+
 .proof__sub {
   margin: 16px 0 0;
   font-size: 18px;
@@ -6810,10 +6823,10 @@ svg use {
   margin: 0 var(--gutter) clamp(18px, 2vw, 26px);
   text-align: center;
   font-family: var(--impacto);
-  font-size: clamp(2.3rem, 4.4vw, 4rem);
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0;
+  font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   text-wrap: balance;
   color: #0f2c9c;
