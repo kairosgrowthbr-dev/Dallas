@@ -6210,7 +6210,7 @@ svg use {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: clamp(340px, 29cqw, 390px);
+  height: clamp(380px, 37.2cqw, 500px);
   overflow: clip;
   isolation: isolate;
 }
@@ -6222,17 +6222,18 @@ svg use {
   height: 100%;
   object-fit: cover;
   object-position: 50% 0;
+  filter: brightness(1.16) contrast(1.05) saturate(1.15);
 }
-/* a placa de cima fica limpa; a vitrine escurece para o letreiro acender */
+/* a fachada fica clara; só o canto do letreiro escurece, para as letras acenderem */
 .casa__banner::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(180deg, transparent 30%, rgba(8, 16, 12, 0.66) 46%, rgba(8, 16, 12, 0.9) 100%);
+  background: radial-gradient(72% 78% at 12% 100%, rgba(6, 13, 10, 0.94) 30%, rgba(6, 13, 10, 0.78) 58%, transparent 100%);
 }
 .casa__text {
+  max-width: 66cqw;
   padding: 0 clamp(20px, 4cqw, 48px) clamp(26px, 3cqw, 38px);
   font-family: var(--destaque);
   font-stretch: 125%;
@@ -6248,7 +6249,7 @@ svg use {
 }
 .casa__sign {
   margin: 0.14em 0 0.2em;
-  font-size: clamp(2.2rem, 5.15cqw, 4.35rem);
+  font-size: clamp(2.2rem, 5.2cqw, 4.4rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -6497,10 +6498,13 @@ svg use {
 }
 @media (max-width: 700px) {
   .casa__banner {
-    height: min(124vw, 560px);
+    height: min(136vw, 600px);
+  }
+  .casa__text {
+    max-width: none;
   }
   .casa__banner::after {
-    background: linear-gradient(180deg, transparent 24%, rgba(8, 16, 12, 0.6) 46%, rgba(8, 16, 12, 0.94) 100%);
+    background: linear-gradient(180deg, transparent 46%, rgba(6, 13, 10, 0.8) 64%, rgba(6, 13, 10, 0.95) 100%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
