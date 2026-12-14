@@ -900,9 +900,7 @@ svg use {
   isolation: isolate;
   min-height: 100svh;
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: 24px;
   width: 100%;
   padding: 120px var(--gutter) 90px;
   overflow: hidden;
@@ -937,7 +935,7 @@ svg use {
   inset: 0;
   z-index: -2;
   background:
-    linear-gradient(270deg, rgba(8, 13, 28, 0.82) 0%, rgba(8, 13, 28, 0.46) 40%, rgba(8, 13, 28, 0.06) 64%, rgba(8, 13, 28, 0.28) 100%),
+    linear-gradient(90deg, rgba(8, 13, 28, 0.82) 0%, rgba(8, 13, 28, 0.46) 40%, rgba(8, 13, 28, 0.06) 64%, rgba(8, 13, 28, 0.28) 100%),
     linear-gradient(180deg, rgba(8, 13, 28, 0.6) 0%, rgba(8, 13, 28, 0) 25%, rgba(8, 13, 28, 0) 70%, rgba(8, 13, 28, 0.95) 100%);
 }
 
@@ -945,9 +943,7 @@ svg use {
   position: relative;
   z-index: 2;
   max-width: 640px;
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
+  justify-self: start;
 }
 
 .hero .eyebrow {
@@ -1126,10 +1122,28 @@ svg use {
   z-index: 1;
   width: var(--size);
   aspect-ratio: 1;
-  grid-column: 1;
-  grid-row: 1;
   justify-self: center;
   pointer-events: none;
+}
+
+/* vídeo de abertura (só aparece quando tiver um arquivo) */
+.hero__video {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tem-video .hero__video {
+  display: block;
+}
+
+.tem-video .hero__silk,
+.tem-video .hero__stars {
+  display: none;
 }
 
 .orbit__ring,
@@ -2852,14 +2866,20 @@ svg use {
 }
 
 /* ---------- método ---------- */
+/* título de um lado, a roda dos serviços do outro */
 .method__head {
-  text-align: center;
   display: grid;
-  justify-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
 }
 
 .method__head .p-lead {
   max-width: 46ch;
+}
+
+.method__head .orbit {
+  --size: min(540px, 40vw);
 }
 
 .mtl {
@@ -4567,24 +4587,22 @@ svg use {
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    gap: 40px;
     padding: 118px var(--gutter) 70px;
-    min-height: 0;
-  }
-
-  .hero__content,
-  .orbit {
-    grid-column: 1;
-    justify-self: stretch;
   }
 
   .hero__content {
-    grid-row: 1;
+    justify-self: stretch;
   }
 
-  .orbit {
-    grid-row: 2;
+  .method__head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .method__intro {
+    display: grid;
+    justify-items: center;
   }
 
   .hero .eyebrow {
@@ -4614,7 +4632,7 @@ svg use {
     background: linear-gradient(180deg, rgba(8, 13, 28, 0.7) 0%, rgba(8, 13, 28, 0.35) 40%, rgba(8, 13, 28, 0.2) 70%, rgba(8, 13, 28, 0.96) 100%);
   }
 
-  .orbit {
+  .method__head .orbit {
     --size: min(86vw, 420px);
     margin: 10px auto 0;
   }
@@ -5399,21 +5417,6 @@ svg use {
 /* ==========================================================================
    Renovação: topo invertido, mais cor e mais vida nas seções
    ========================================================================== */
-
-/* brilho verde e dourado atrás do mapa, à esquerda */
-.hero::after {
-  content: '';
-  position: absolute;
-  left: -8%;
-  top: 18%;
-  width: 60%;
-  height: 70%;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(50% 50% at 50% 50%, rgba(63, 125, 255, 0.18), transparent 70%),
-    radial-gradient(30% 30% at 62% 40%, rgba(214, 180, 106, 0.14), transparent 70%);
-}
 
 /* seções com um clarão de cor em cantos diferentes, em vez de preto liso */
 .mural {

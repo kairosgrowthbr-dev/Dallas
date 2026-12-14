@@ -8,7 +8,6 @@ import { gsap } from 'gsap';
  * final e um céu com estrelas piscando e estrelas cadentes. Tudo pausa fora da tela.
  */
 const NS = 'http://www.w3.org/2000/svg';
-const KEYS = ['sites', 'funis', 'automacoes', 'ia', 'anuncios', 'whatsapp'];
 
 const VERT = `
 attribute vec2 aPos;
@@ -45,8 +44,8 @@ void main() {
   float silk = pow(smoothstep(0.35, 1.0, folds), 2.2) * smoothstep(0.25, 0.75, f);
   float sheen = pow(smoothstep(0.85, 1.0, folds), 6.0) * 0.6;
   float vig = smoothstep(1.3, 0.2, length(p * vec2(0.8, 1.05)));
-  // a seda fica mais forte na direita, atrás da marca
-  float side = 0.35 + 0.65 * smoothstep(0.5, -0.5, p.x);
+  // a seda fica mais forte na direita, longe do texto
+  float side = 0.35 + 0.65 * smoothstep(-0.5, 0.5, p.x);
   vec3 base = vec3(0.039, 0.082, 0.212);
   // seda azul, com brilho dourado nas dobras e um fundo de verde
   vec3 pano = mix(vec3(0.16, 0.34, 0.95), vec3(0.1, 0.5, 0.36), smoothstep(0.45, 0.75, q.x));
@@ -368,6 +367,12 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
   const hero = document.querySelector('.hero');
   const orbit = document.getElementById('orbit');
   if (!hero || !orbit) return;
+  const head = orbit.parentElement;
+
+  // vídeo de abertura: só entra quando houver um <source> no HTML; aí a seda e as estrelas param
+  const video = document.getElementById('hero-video');
+  const temVideo = !!video?.querySelector('source');
+  if (temVideo) hero.classList.add('tem-video');
 
   ring(document.getElementById('orbit-a'), { r: 480, count: 120, long: 34, every: 5 });
   ring(document.getElementById('orbit-b'), { r: 480, count: 60, long: 22, every: 5, inner: 448 });
@@ -391,7 +396,7 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
 
   // fundo: seda e estrelas
   const silkCanvas = document.getElementById('hero-silk');
-  const draw = silkCanvas ? initSilk(silkCanvas, lowPower ? 0.3 : 0.42) : null;
+  const draw = !temVideo && silkCanvas ? initSilk(silkCanvas, lowPower ? 0.3 : 0.42) : null;
   let time = 11;
   let acc = 0;
   let visible = true;
@@ -407,13 +412,25 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
       draw(time);
     });
   }
-  const stars = initStars(document.getElementById('hero-stars'), { lowPower });
-  stars.setRunning(!reduceMotion);
+  const stars = temVideo ? null : initStars(document.getElementById('hero-stars'), { lowPower });
+  stars?.setRunning(!reduceMotion);
+  const toca = () => {
+    if (!temVideo || reduceMotion) return;
+    if (visible) video.play().catch(() => {});
+    else video.pause();
+  };
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    stars.setRunning(visible && !reduceMotion);
-    orbit.classList.toggle('is-paused', !visible);
+    stars?.setRunning(visible && !reduceMotion);
+    toca();
   }).observe(hero);
+
+  // a roda só gasta energia quando está na tela
+  let naTela = false;
+  new IntersectionObserver(([entry]) => {
+    naTela = entry.isIntersecting;
+    orbit.classList.toggle('is-paused', !naTela);
+  }).observe(orbit);
 
   // a logo: reflexo recortado no formato da asa, faíscas e inclinação com o mouse
   const fx = document.getElementById('logo-fx');
@@ -429,7 +446,7 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
   if (sparks) {
     let sAcc = 0;
     gsap.ticker.add((_t, dt) => {
-      if (!visible || document.hidden) return;
+      if (!naTela || document.hidden) return;
       sAcc += Math.min(dt || 16, 60) / 1000;
       if (sAcc < 1 / 30) return;
       sparks.draw(sAcc);
@@ -440,14 +457,14 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
     gsap.set(fx, { transformPerspective: 700 });
     const rx = gsap.quickTo(fx, 'rotationX', { duration: 0.9, ease: 'power3.out' });
     const ry = gsap.quickTo(fx, 'rotationY', { duration: 0.9, ease: 'power3.out' });
-    hero.addEventListener('pointermove', (e) => {
+    head.addEventListener('pointermove', (e) => {
       const r = fx.getBoundingClientRect();
       const dx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (window.innerWidth * 0.4)));
       const dy = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (window.innerHeight * 0.5)));
       ry(dx * 16);
       rx(-dy * 12);
     });
-    hero.addEventListener('pointerleave', () => {
+    head.addEventListener('pointerleave', () => {
       rx(0);
       ry(0);
     });
@@ -464,31 +481,35 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
     lines.forEach((l, i) => setTimeout(() => l.classList.add('is-on'), 500 + i * 90));
     gsap.fromTo(nodes, { opacity: 0 }, { opacity: 1, duration: 0.7, ease: 'power2.out', stagger: 0.09, delay: 0.7 });
   }
-  if (reduceMotion) {
-    gsap.set([rings, core, nodes], { opacity: 1 });
-    lines.forEach((l) => l.classList.add('is-on'));
-  } else if (document.documentElement.classList.contains('is-ready')) {
-    enter();
-  } else {
-    const mo = new MutationObserver(() => {
-      if (document.documentElement.classList.contains('is-ready')) {
-        mo.disconnect();
-        enter();
-      }
-    });
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-  }
-
-  // a palavra do título e o chip do mapa acendem juntos
-  const rot = document.getElementById('hero-rot');
-  const words = rot ? [...rot.children] : [];
-  let i = 0;
   const light = (k) => {
     nodes.forEach((n, j) => n.classList.toggle('is-lit', j === k));
     lines.forEach((l, j) => l.classList.toggle('is-lit', j === k));
   };
   light(0);
-  if (reduceMotion) return;
+  if (reduceMotion) {
+    gsap.set([rings, core, nodes], { opacity: 1 });
+    lines.forEach((l) => l.classList.add('is-on'));
+    return;
+  }
+  gsap.set([orbit, core, nodes], { opacity: 0 });
+  const chegou = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    chegou.disconnect();
+    enter();
+  }, { threshold: 0.25 });
+  chegou.observe(orbit);
+
+  let n = 0;
+  setInterval(() => {
+    if (document.hidden || !naTela) return;
+    n = (n + 1) % nodes.length;
+    light(n);
+  }, 2400);
+
+  // a palavra do título troca no início da página
+  const rot = document.getElementById('hero-rot');
+  const words = rot ? [...rot.children] : [];
+  let i = 0;
   setInterval(() => {
     if (document.hidden || !visible) return;
     const cur = words[i];
@@ -497,8 +518,7 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
       cur.classList.add('is-out');
       setTimeout(() => cur.classList.remove('is-out'), 650);
     }
-    i = (i + 1) % KEYS.length;
-    if (words[i]) words[i].classList.add('is-on');
-    light(i);
+    i = (i + 1) % words.length;
+    words[i]?.classList.add('is-on');
   }, 2400);
 }

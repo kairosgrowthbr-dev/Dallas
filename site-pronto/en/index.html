@@ -60,8 +60,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="../assets/index-BqfwjdHY.js"></script>
-    <link rel="stylesheet" crossorigin href="../assets/style-Co8SK4Su.css">
+    <script type="module" crossorigin src="../assets/index-Cda6FTa_.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/style-BUG4vCN4.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Skip to content</a>
@@ -148,6 +148,10 @@
     <main id="conteudo">
       <!-- ================= HERO: A MARCA E O MAPA ================= -->
       <section class="hero" id="top" aria-label="Opening">
+        <!-- VÍDEO DE ABERTURA: quando ficar pronto, salve em public/media/inicio/ e ponha aqui dentro
+             <source src="../media/inicio/abertura.mp4" type="video/mp4" />
+             Enquanto não houver vídeo, aparece a seda. -->
+        <video class="hero__video" id="hero-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
         <canvas class="hero__silk" id="hero-silk" aria-hidden="true"></canvas>
         <canvas class="hero__stars" id="hero-stars" aria-hidden="true"></canvas>
         <div class="hero__veil" aria-hidden="true"></div>
@@ -165,34 +169,6 @@
             <a class="btn btn--glass" href="../projetos/">See projects<span class="btn__dot btn__dot--line"><svg><use href="#i-ur" /></svg></span></a>
           </div>
           <p class="hero__note hero-fade" style="--d: 0.8s">9 quick questions · reply on your WhatsApp</p>
-        </div>
-        <div class="orbit" id="orbit" aria-hidden="true">
-          <svg class="orbit__ring orbit__ring--a" id="orbit-a" viewBox="0 0 1000 1000"></svg>
-          <svg class="orbit__ring orbit__ring--b" id="orbit-b" viewBox="0 0 1000 1000"></svg>
-          <div class="orbit__spin" id="orbit-spin">
-            <svg class="orbit__links" id="orbit-links" viewBox="0 0 1000 1000"></svg>
-            <div class="orbit__nodes" id="orbit-nodes">
-              <span class="onode" data-key="sites"><svg><use href="#i-site" /></svg>Websites</span>
-              <span class="onode" data-key="funis"><svg><use href="#i-funnel" /></svg>Funnels</span>
-              <span class="onode" data-key="automacoes"><svg><use href="#i-bolt" /></svg>Automation</span>
-              <span class="onode" data-key="ia"><svg><use href="#i-robot" /></svg>AI</span>
-              <span class="onode" data-key="anuncios"><svg><use href="#i-target" /></svg>Ads</span>
-              <span class="onode" data-key="whatsapp"><svg><use href="#i-wa" /></svg>WhatsApp</span>
-            </div>
-          </div>
-          <div class="orbit__core" id="orbit-core">
-            <i class="orbit__rays"></i>
-            <i class="orbit__glow"></i>
-            <i class="orbit__pulse"></i>
-            <i class="orbit__pulse orbit__pulse--b"></i>
-            <canvas class="orbit__sparks" id="orbit-sparks"></canvas>
-            <div class="logo-fx" id="logo-fx">
-              <div class="logo-fx__float">
-                <img src="../images/brand/wing.webp" alt="" width="516" height="640" />
-                <i class="logo-fx__shine" id="logo-shine"></i>
-              </div>
-            </div>
-          </div>
         </div>
         <div class="hero__cue hero-fade" style="--d: 0.9s" aria-hidden="true"><span>Scroll to see</span><i><b></b></i></div>
       </section>
@@ -309,8 +285,38 @@
         <canvas class="method__silk" id="method-silk" aria-hidden="true"></canvas>
         <div class="method__rays" id="method-rays" aria-hidden="true"><i></i><i></i></div>
         <div class="wrap method__head">
+          <div class="method__intro">
           <h2 class="h2 h2--xl" data-split>How Dalas <b>works.</b></h2>
           <p class="p-lead" data-rise>First the message, then the ad. From click to sale, every step exists so the customer understands why you and reaches the conversation.</p>
+          </div>
+        <div class="orbit" id="orbit" aria-hidden="true">
+          <svg class="orbit__ring orbit__ring--a" id="orbit-a" viewBox="0 0 1000 1000"></svg>
+          <svg class="orbit__ring orbit__ring--b" id="orbit-b" viewBox="0 0 1000 1000"></svg>
+          <div class="orbit__spin" id="orbit-spin">
+            <svg class="orbit__links" id="orbit-links" viewBox="0 0 1000 1000"></svg>
+            <div class="orbit__nodes" id="orbit-nodes">
+              <span class="onode" data-key="sites"><svg><use href="#i-site" /></svg>Websites</span>
+              <span class="onode" data-key="funis"><svg><use href="#i-funnel" /></svg>Funnels</span>
+              <span class="onode" data-key="automacoes"><svg><use href="#i-bolt" /></svg>Automation</span>
+              <span class="onode" data-key="ia"><svg><use href="#i-robot" /></svg>AI</span>
+              <span class="onode" data-key="anuncios"><svg><use href="#i-target" /></svg>Ads</span>
+              <span class="onode" data-key="whatsapp"><svg><use href="#i-wa" /></svg>WhatsApp</span>
+            </div>
+          </div>
+          <div class="orbit__core" id="orbit-core">
+            <i class="orbit__rays"></i>
+            <i class="orbit__glow"></i>
+            <i class="orbit__pulse"></i>
+            <i class="orbit__pulse orbit__pulse--b"></i>
+            <canvas class="orbit__sparks" id="orbit-sparks"></canvas>
+            <div class="logo-fx" id="logo-fx">
+              <div class="logo-fx__float">
+                <img src="../images/brand/wing.webp" alt="" width="516" height="640" />
+                <i class="logo-fx__shine" id="logo-shine"></i>
+              </div>
+            </div>
+          </div>
+        </div>
         </div>
         <div class="wrap mtl" id="mtl">
           <div class="mtl__line" aria-hidden="true"><i class="mtl__fill" id="mtl-fill"></i><b class="mtl__tip" id="mtl-tip"></b></div>
