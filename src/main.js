@@ -11,7 +11,6 @@ import { initContact } from './modules/contact.js';
 import { runIntro } from './modules/intro.js';
 import { initNav } from './modules/nav.js';
 import { initAbertura } from './modules/abertura.js';
-import { initAsa } from './modules/asa.js';
 import { initReveals } from './modules/reveals.js';
 import { initObras } from './modules/obras.js';
 import { initVitrine } from './modules/vitrine.js';
@@ -44,7 +43,6 @@ document.fonts.ready.then(() => {
   initReveals(opts);
   initObras(opts);
   initVitrine(opts);
-  initAsa(opts);
   initApps(opts);
   initMethod(opts);
   initFinal(opts);

@@ -3,7 +3,7 @@
  * flutuando em volta; os outros esperam dos lados, em perspectiva, e a fila passa sozinha.
  * Setas, nomes, teclado, arrastar ou tocar num site do lado também trocam.
  */
-const TEMPO = 6500;
+const TEMPO = 4000; // cada site fica 4 segundos na frente (o mesmo tempo da rolagem em claro.css)
 
 export function initObras({ reduceMotion = false } = {}) {
   const palco = document.getElementById('obras-palco');
@@ -74,19 +74,20 @@ export function initObras({ reduceMotion = false } = {}) {
     palco.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
     palco.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
   });
-  // com o mouse em cima ou o foco dentro, a fila espera
-  const espera = (sim) => () => {
-    parado = sim;
-  };
-  palco.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && espera(true)());
-  palco.addEventListener('pointerleave', espera(false));
-  palco.addEventListener('focusin', espera(true));
-  palco.addEventListener('focusout', espera(false));
+  // só espera com o mouse ou o foco no botão de abrir, para dar tempo de clicar
+  palco.querySelectorAll('.site__nome').forEach((el) => {
+    ['pointerenter', 'focusin'].forEach((tipo) => el.addEventListener(tipo, (e) => {
+      parado = e.pointerType !== 'touch';
+    }));
+    ['pointerleave', 'focusout'].forEach((tipo) => el.addEventListener(tipo, () => {
+      parado = false;
+    }));
+  });
 
   mostra(0);
   const quadro = (agora) => {
     if (!visto) return;
-    if (!parado) passou += Math.min(100, agora - antes);
+    if (!parado) passou += Math.min(1000, agora - antes); // pelo relógio: em aparelho lento também são 4 segundos
     antes = agora;
     secao.style.setProperty('--passou', (passou / TEMPO).toFixed(3));
     if (passou > TEMPO) mostra(atual + 1);

@@ -6,140 +6,73 @@
   isolation: isolate;
   overflow: hidden;
   padding: clamp(60px, 6vw, 92px) 0 clamp(70px, 7vw, 110px);
-  background: radial-gradient(80% 60% at 50% 100%, #3f7dff, transparent), linear-gradient(#0b1f6b, #1a45c6);
+  background: #fff;
 }
 .provas .impacto {
   text-align: center;
   font-size: clamp(2.1rem, 4.6vw, 4.1rem);
-  color: #fff;
+  color: var(--tinta);
 }
 .provas .assinatura {
   display: inline-block;
   font-size: 1.15em;
-  color: var(--gold-2);
+  color: #b07f1f;
 }
 .provas__sub {
   margin-top: 12px;
   text-align: center;
   font-size: 1.1rem;
-  color: #dbe4fb;
+  color: var(--texto);
 }
-/* o muro: duas filas de sites andando em sentidos contrários, inclinadas e tingidas de azul */
-.provas__muro {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  display: grid;
-  align-content: center;
-  gap: 26px;
-  opacity: 0.62;
-  rotate: -5deg;
-  scale: 1.12;
-}
-.provas__muro p {
-  display: flex;
-  gap: 26px;
-  width: max-content;
-  margin: 0;
-  animation: muro 90s linear infinite;
-}
-.provas__muro p + p {
-  animation-direction: reverse;
-}
-@keyframes muro {
-  to {
-    transform: translateX(calc(-50% - 13px));
-  }
-}
-.provas__muro img {
-  width: 560px;
-  height: 400px;
-  object-fit: cover;
-  object-position: 50% 0;
-  border-radius: 20px;
-}
-.provas__muro img[src*='celular'] {
-  width: 200px;
-}
-.provas::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(#0b1f6b 4%, rgba(11, 31, 107, 0.82) 20%, rgba(16, 44, 150, 0.5) 45%, rgba(20, 56, 180, 0.72) 70%, #1a45c6 96%);
-}
-.provas__luz,
-.provas__luz canvas {
+/* o fundo: três luzes suaves que passeiam, o nome gigante passando e os pontos */
+.provas__fundo,
+.provas__fundo canvas {
   position: absolute;
   inset: 0;
   z-index: -1;
   width: 100%;
   height: 100%;
 }
-/* fachos que saem do teto e balançam devagar, cada um no seu tempo */
-.provas__luz i {
+.provas__fundo i {
   position: absolute;
-  left: 18%;
-  top: -12%;
-  width: 46vw;
-  height: 125%;
-  margin-left: -23vw;
-  transform-origin: 50% 0;
-  background: linear-gradient(rgba(190, 212, 255, 0.5), transparent 82%);
-  /* borda macia, como luz de verdade */
-  -webkit-mask: conic-gradient(from 180deg at 50% -4%, #000, transparent 17deg 343deg, #000);
-  mask: conic-gradient(from 180deg at 50% -4%, #000, transparent 17deg 343deg, #000);
-  will-change: rotate;
-  rotate: 14deg;
-  animation: facho 9s ease-in-out infinite alternate;
+  left: -12%;
+  top: 4%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(closest-side, rgba(63, 125, 255, 0.26), transparent);
+  animation: passeia 15s ease-in-out infinite alternate;
 }
-.provas__luz i:nth-child(2) {
-  left: 50%;
-  background: linear-gradient(rgba(255, 224, 150, 0.5), transparent 80%);
-  animation-duration: 11s;
-  animation-delay: -4s;
+.provas__fundo i:nth-child(2) {
+  left: 52%;
+  top: 14%;
+  background: radial-gradient(closest-side, rgba(233, 195, 104, 0.34), transparent);
+  animation-duration: 19s;
+  animation-direction: alternate-reverse;
 }
-.provas__luz i:nth-child(3) {
-  left: 82%;
-  background: linear-gradient(rgba(120, 235, 165, 0.4), transparent 80%);
-  animation-delay: -7s;
-}
-.provas__luz i:nth-child(4) {
-  left: 50%;
-  width: 90vw;
-  margin-left: -45vw;
-  opacity: 0.5;
-  animation-duration: 17s;
-}
-@keyframes facho {
-  to {
-    rotate: -14deg;
-  }
-}
-/* a luz dourada atrás do cartão do meio */
-.provas__luz::after {
-  content: '';
-  position: absolute;
-  left: 50%;
+.provas__fundo i:nth-child(3) {
+  left: 22%;
   top: 56%;
-  width: 860px;
-  height: 860px;
-  translate: -50% -50%;
-  background: radial-gradient(closest-side, rgba(255, 214, 120, 0.6), rgba(120, 165, 255, 0.3) 60%, transparent);
-  animation: respira 5s ease-in-out infinite alternate;
+  background: radial-gradient(closest-side, rgba(76, 196, 124, 0.2), transparent);
+  animation-duration: 23s;
 }
-@keyframes respira {
+@keyframes passeia {
   to {
-    scale: 1.16;
+    translate: 16vw 5vw;
   }
+}
+/* os depoimentos, todos do mesmo tamanho, lado a lado */
+.provas__fila {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(28px, 3vw, 44px);
 }
 .empresa {
   --cor: 222, 168, 58;
   position: relative;
-  width: min(100%, 440px);
-  margin: clamp(24px, 2.6vw, 38px) auto 0;
+  height: 680px;
   overflow: hidden;
-  border-radius: 30px;
+  border-radius: 32px;
   color: #fff;
   background: #070d24;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24), 0 50px 70px -36px rgba(3, 8, 34, 0.95);
@@ -158,11 +91,22 @@
     --giro: 360deg;
   }
 }
-/* o destaque: maior, com a moldura dourada girando */
+/* os próximos depoimentos: a asa da Dalas no lugar da foto */
+.empresa--verde {
+  --cor: 38, 196, 108;
+}
+.empresa__marca {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 62%;
+  height: auto;
+  translate: -50% -50%;
+  opacity: 0.3;
+}
+/* o destaque: a moldura dourada girando */
 .empresa--sigemec {
   --cor: 70, 130, 255;
-  height: 720px;
-  border-radius: 36px;
   box-shadow: 0 0 90px -10px rgba(255, 205, 100, 0.75), 0 60px 80px -36px rgba(3, 8, 34, 0.95);
 }
 .empresa--sigemec::after {
@@ -337,88 +281,18 @@
   color: #fff;
 }
 
-/* os outros vídeos, menores, embaixo do principal */
-.outros__titulo {
-  margin: clamp(40px, 4vw, 60px) 0 18px;
-  text-align: center;
-  font: 700 1.5rem / 1.2 var(--impacto);
-  letter-spacing: -0.02em;
-  color: #fff;
+.provas__voce {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 40px;
+  margin-top: clamp(34px, 3.6vw, 54px);
 }
-.outros {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.outros li {
-  height: 230px;
-}
-.outros .vid {
-  height: 100%;
-  aspect-ratio: auto;
-  border-radius: 22px;
-  background: radial-gradient(circle at 50% 40%, #3f7dff, #0a1536 78%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 30px 40px -26px rgba(3, 8, 34, 0.95);
-}
-.outros .vid--ouro {
-  background: radial-gradient(circle at 50% 40%, #b98a2c, #0a1536 78%);
-}
-.outros .vid--verde {
-  background: radial-gradient(circle at 50% 40%, #2b9150, #0a1536 78%);
-}
-.outros .vid > img,
-.outros .vid::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.outros .vid::after {
-  background: linear-gradient(rgba(5, 9, 28, 0.1) 40%, rgba(5, 9, 28, 0.92));
-}
-.outros .vid.has-video > img {
-  display: none;
-}
-.outros .vid__play {
-  width: 54px;
-  height: 54px;
-  margin-bottom: 34px;
-  color: #2b1f05;
-  background: linear-gradient(180deg, #fff0c2, #d9ad4c);
-}
-.outros .vid b {
-  position: absolute;
-  z-index: 1;
-  inset: auto 12px 46px;
-  font-size: 1rem;
-}
-.outros .vid .vid__soon {
-  display: block;
-  bottom: 12px;
-  padding: 4px 12px;
-  font-size: 12.5px;
-  white-space: nowrap;
-}
-.outros__voce {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 20px;
-  padding: 16px;
-  text-align: center;
-  border: 2px dashed rgba(241, 220, 166, 0.75);
-  border-radius: 22px;
-  color: #fff;
-  background: rgba(8, 18, 60, 0.75);
-}
-.outros__voce b {
-  font: 700 1.35rem / 1.2 var(--impacto);
-  letter-spacing: -0.02em;
+.provas__voce p {
+  font: 800 clamp(1.6rem, 2.8vw, 2.4rem) / 1.15 var(--impacto);
+  letter-spacing: -0.035em;
+  color: var(--tinta);
 }
 
 /* ---------- quem cuida da sua conta: os retratos redondos com os anéis girando ---------- */
@@ -530,25 +404,25 @@
   background: #2b9150;
 }
 
-@media (max-width: 800px) {
+/* no celular a fila passa com o dedo, com a Sigemec primeiro */
+@media (max-width: 900px) {
+  .provas__fila {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 390px);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 24px var(--gutter) 60px;
+    margin-block: 0 -40px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .empresa {
+    height: 620px;
+    scroll-snap-align: center;
+  }
   .empresa--sigemec {
-    height: 640px;
-  }
-  .provas__luz i {
-    width: 110vw;
-    margin-left: -55vw;
-  }
-  .outros {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .outros li:first-child,
-  .outros .outros__voce {
-    grid-column: 1 / -1;
-  }
-  .outros .outros__voce {
-    height: auto;
-    padding: 32px 16px;
+    order: -1;
   }
 }
 @media (max-width: 1000px) {
@@ -568,10 +442,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .provas__muro p,
   .pessoa__orbe i,
-  .provas__luz i,
-  .provas__luz::after,
+  .provas__fundo i,
   .empresa::after,
   .empresa .vid__play::after {
     animation: none;

@@ -59,11 +59,11 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="../assets/inicio-D-Ea6ta3.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/claro-By_vB2xp.js">
-    <link rel="modulepreload" crossorigin href="../assets/apps-CtMZokzb.js">
-    <link rel="stylesheet" crossorigin href="../assets/claro-6zGqmHJr.css">
-    <link rel="stylesheet" crossorigin href="../assets/inicio-BIZRioAY.css">
+    <script type="module" crossorigin src="../assets/inicio-L7i4OAed.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/claro-CL7Zh5ba.js">
+    <link rel="modulepreload" crossorigin href="../assets/apps-Bm4r1Lb5.js">
+    <link rel="stylesheet" crossorigin href="../assets/claro-BnB9rDbE.css">
+    <link rel="stylesheet" crossorigin href="../assets/inicio-Oh6MQVGJ.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Skip to content</a>
@@ -130,6 +130,7 @@
           <span class="brand-word">Dalas<small>Marketing</small></span>
         </a>
         <div class="nav__right">
+          <button class="nav__video" type="button" data-ver-video><svg aria-hidden="true"><use href="#i-play" /></svg>Meet Dalas</button>
           <a class="nav__cta" href="#diagnostico" data-diag><i class="nav__dial" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 2.665" /></svg><b></b></i>Free diagnosis</a>
           <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-menu" /></svg><span>Menu</span></button>
         </div>
@@ -140,6 +141,7 @@
         <a href="../projetos/"><small>01</small>Projects</a>
         <a href="#metodo" data-spy="metodo"><small>02</small>Method</a>
         <a href="#duvidas" data-spy="duvidas"><small>03</small>FAQ</a>
+        <a href="#top" data-ver-video><small>04</small>Meet Dalas</a>
       </nav>
       <nav class="lang" aria-label="Language"><svg class="lang__globe" aria-hidden="true"><use href="#i-globe" /></svg><a href="../" data-lang="pt" hreflang="pt-BR" lang="pt-BR">PT</a><a href="../en/" data-lang="en" hreflang="en" lang="en" aria-current="true">EN</a><a href="../es/" data-lang="es" hreflang="es" lang="es">ES</a></nav>
       <a class="nav__cta" href="#diagnostico" data-diag><i class="nav__dial" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 2.665" /></svg><b></b></i>Free diagnosis</a>
@@ -211,42 +213,35 @@
         </div>
       </section>
 
-      <!-- ================= ONDE FICAMOS: A CENTRAL ================= -->
-      <section class="lar" id="onde-ficamos" aria-labelledby="lar-title">
-        <div class="wrap lar__in">
-          <div class="lar__texto">
-            <p class="lar__palavra" aria-hidden="true">Dalas</p>
-            <h2 id="lar-title" data-rise>Our home is in downtown Canela, in the Serra Gaúcha mountains.</h2>
-            <p class="lar__p" data-rise>We build websites, funnels and ads so your business gets seen and sought after, in the next town or across the country.</p>
-            <p class="lar__onde" data-rise><span>In partnership with Central de Negócios</span><a href="https://www.google.com/maps/search/?api=1&amp;query=-29.3618891%2C-50.8200083" target="_blank" rel="noopener">Rua Osvaldo Aranha, 570, Room 4</a><span>8 am to 12 pm and 1 pm to 5 pm</span></p>
-            <a class="btn btn--azul btn--lg" href="#diagnostico" data-diag data-rise>Request a diagnosis<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
-          </div>
-          <img class="lar__central" src="../images/casa/nossa-casa-celular.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Storefront of Central de Negócios in Canela, with a glass front and a golden stripe" data-rise />
-        </div>
-      </section>
-
       <!-- ================= MÉTODO ================= -->
       <section class="metodo" id="metodo">
-        <div class="wrap metodo__topo">
-          <div>
+        <!-- o mapa mental: a teia, o cérebro e a aranha são desenhados em 3D (src/modules/teia.js); a lista e os botões, em src/modules/method.js -->
+        <div class="mapa" id="mapa" data-escuro data-logo="../images/brand/wing.webp">
+          <div class="mapa__lado">
             <h2 class="h2" data-split>How Dalas <b>works.</b></h2>
-            <p class="p-lead" data-rise>It all comes from one place. Each service leads your customer to the next, from the first ad to the sale.</p>
-            <a class="btn btn--azul btn--lg" href="../como-trabalhamos/" data-rise>See it now<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+            <p class="p-lead" data-rise>Everything connects. Each service takes your customer to the next one, from the first ad to the sale.</p>
+            <h3>What is your goal?</h3>
+            <ul class="mapa__metas">
+              <li class="meta meta--ouro"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-target" /></svg><span><b>Ads</b><small>Get seen by buyers</small></span></button><button class="meta__ver" type="button" aria-label="See: Ads">See<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
+              <li class="meta meta--azul"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-site" /></svg><span><b>Websites</b><small>Earn trust at first sight</small></span></button><button class="meta__ver" type="button" aria-label="See: Websites">See<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
+              <li class="meta meta--ouro"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-funnel" /></svg><span><b>Funnels</b><small>Stop losing customers midway</small></span></button><button class="meta__ver" type="button" aria-label="See: Funnels">See<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
+              <li class="meta meta--verde"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-wa" /></svg><span><b>WhatsApp</b><small>Get more conversations</small></span></button><button class="meta__ver" type="button" aria-label="See: WhatsApp">See<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
+              <li class="meta meta--azul"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-robot" /></svg><span><b>AI</b><small>Always reply right away</small></span></button><button class="meta__ver" type="button" aria-label="See: AI">See<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
+              <li class="meta meta--verde"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-bolt" /></svg><span><b>Automation</b><small>Bring back those who left</small></span></button><button class="meta__ver" type="button" aria-label="See: Automation">See<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
+            </ul>
           </div>
-          <!-- a asa é desenhada com pontos de luz a partir desta logo (src/modules/asa.js) -->
-          <div class="ninho" id="ninho" data-escuro>
-            <img class="ninho__logo" src="../images/brand/wing.webp" alt="" width="516" height="640" />
-            <canvas class="ninho__asa" id="asa" aria-hidden="true"></canvas>
-              <button class="msg msg--ouro is-lit" type="button" style="--i: 0"><svg aria-hidden="true"><use href="#i-target" /></svg><span><b>Ads</b><small>The customer finds you</small></span></button>
-              <button class="msg msg--azul" type="button" style="--i: 1"><svg aria-hidden="true"><use href="#i-site" /></svg><span><b>Websites</b><small>They check who you are</small></span></button>
-              <button class="msg msg--ouro" type="button" style="--i: 2"><svg aria-hidden="true"><use href="#i-funnel" /></svg><span><b>Funnels</b><small>One step leads to the next</small></span></button>
-              <button class="msg msg--verde" type="button" style="--i: 3"><svg aria-hidden="true"><use href="#i-wa" /></svg><span><b>WhatsApp</b><small>The conversation starts</small></span></button>
-              <button class="msg msg--azul" type="button" style="--i: 4"><svg aria-hidden="true"><use href="#i-robot" /></svg><span><b>AI</b><small>No one is left waiting</small></span></button>
-              <button class="msg msg--verde" type="button" style="--i: 5"><svg aria-hidden="true"><use href="#i-bolt" /></svg><span><b>Automation</b><small>No follow-up is forgotten</small></span></button>
+          <div class="mapa__cena">
+            <canvas aria-hidden="true"></canvas>
+            <button class="mapa__no mapa__no--ouro" type="button"><i><svg aria-hidden="true"><use href="#i-target" /></svg></i><b>Ads</b></button>
+            <button class="mapa__no mapa__no--azul" type="button"><i><svg aria-hidden="true"><use href="#i-site" /></svg></i><b>Websites</b></button>
+            <button class="mapa__no mapa__no--ouro" type="button"><i><svg aria-hidden="true"><use href="#i-funnel" /></svg></i><b>Funnels</b></button>
+            <button class="mapa__no mapa__no--verde" type="button"><i><svg aria-hidden="true"><use href="#i-wa" /></svg></i><b>WhatsApp</b></button>
+            <button class="mapa__no mapa__no--azul" type="button"><i><svg aria-hidden="true"><use href="#i-robot" /></svg></i><b>AI</b></button>
+            <button class="mapa__no mapa__no--verde" type="button"><i><svg aria-hidden="true"><use href="#i-bolt" /></svg></i><b>Automation</b></button>
+            <p class="mapa__balao" aria-hidden="true"></p>
           </div>
         </div>
-        <!-- o caminho da venda: um celular por serviço, girando em 3D, na ordem das mensagens da asa (src/modules/method.js) -->
-        <div class="wrap">
+        <!-- o caminho da venda: um celular por serviço, girando em 3D, na mesma ordem (src/modules/method.js) -->
           <div class="palco" id="palco" data-escuro>
             <div class="palco__passos">
               <button type="button" class="is-on" aria-label="Ads"><svg aria-hidden="true"><use href="#i-target" /></svg><span>Ads</span></button>
@@ -258,12 +253,12 @@
             </div>
             <div class="palco__lado">
               <div class="palco__textos">
-              <div class="palco__texto is-on"><h3>The customer finds you</h3><p>We create the ads and run them on Instagram, Facebook and Google, in front of people already looking for what you sell.</p></div>
-              <div class="palco__texto"><h3>They check who you are</h3><p>The ad leads to a fast, beautiful website that shows, right on the first screen, why to choose your company.</p></div>
-              <div class="palco__texto"><h3>One step leads to the next</h3><p>We organize the path from interest to conversation, so customers do not get lost or give up halfway.</p></div>
-              <div class="palco__texto"><h3>The conversation starts</h3><p>With one tap they are talking to you, with the message ready to send.</p></div>
-              <div class="palco__texto"><h3>No one is left waiting</h3><p>An assistant answers the first questions right away, even after hours, and then hands the customer over to you.</p></div>
-              <div class="palco__texto"><h3>No follow-up is forgotten</h3><p>Reminders and messages go out on their own to those who have not closed yet. And you see what is bringing in sales.</p></div>
+              <div class="palco__texto is-on"><h3>The customer finds you</h3><p>We create the ads and run them on Instagram, Facebook and Google, in front of people already looking for what you sell.</p><a class="palco__mais" href="../como-trabalhamos/#anuncios">See it in full<svg aria-hidden="true"><use href="#i-ur" /></svg></a></div>
+              <div class="palco__texto"><h3>They check who you are</h3><p>The ad leads to a fast, beautiful website that shows, right on the first screen, why to choose your company.</p><a class="palco__mais" href="../como-trabalhamos/#sites">See it in full<svg aria-hidden="true"><use href="#i-ur" /></svg></a></div>
+              <div class="palco__texto"><h3>One step leads to the next</h3><p>We organize the path from interest to conversation, so customers do not get lost or give up halfway.</p><a class="palco__mais" href="../como-trabalhamos/#funis">See it in full<svg aria-hidden="true"><use href="#i-ur" /></svg></a></div>
+              <div class="palco__texto"><h3>The conversation starts</h3><p>With one tap they are talking to you, with the message ready to send.</p><a class="palco__mais" href="../como-trabalhamos/#whatsapp">See it in full<svg aria-hidden="true"><use href="#i-ur" /></svg></a></div>
+              <div class="palco__texto"><h3>No one is left waiting</h3><p>An assistant answers the first questions right away, even after hours, and then hands the customer over to you.</p><a class="palco__mais" href="../como-trabalhamos/#ia">See it in full<svg aria-hidden="true"><use href="#i-ur" /></svg></a></div>
+              <div class="palco__texto"><h3>No follow-up is forgotten</h3><p>Reminders and messages go out on their own to those who have not closed yet. And you see what is bringing in sales.</p><a class="palco__mais" href="../como-trabalhamos/#automacoes">See it in full<svg aria-hidden="true"><use href="#i-ur" /></svg></a></div>
               </div>
               <a class="btn btn--ouro btn--lg" href="#diagnostico" data-diag>Request a diagnosis<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
             </div>
@@ -275,8 +270,8 @@
               <div class="celular"><div data-app="ia"></div></div>
               <div class="celular"><div data-app="lembretes"></div></div>
             </div>
+            <i class="palco__chao" aria-hidden="true"></i>
           </div>
-        </div>
       </section>
 
       <!-- ================= CHAMADA PARA OS PROJETOS ================= -->
@@ -396,44 +391,68 @@
       </section>
 
       <!-- ================= VÍDEOS DE CLIENTES ================= -->
-      <section class="provas" id="depoimentos" aria-labelledby="provas-title" data-escuro>
-        <!-- o fundo: um muro com os sites que a Dalas fez, andando devagar, e as luzes por cima (src/modules/vitrine.js) -->
-        <div class="provas__muro" aria-hidden="true">
-          <p><img src="../images/vitrine/cento.webp" alt="" loading="lazy" /><img src="../images/vitrine/nordica-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/aurea.webp" alt="" loading="lazy" /><img src="../images/vitrine/elena-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/vertice.webp" alt="" loading="lazy" /><img src="../images/vitrine/cento-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/cento.webp" alt="" loading="lazy" /><img src="../images/vitrine/nordica-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/aurea.webp" alt="" loading="lazy" /><img src="../images/vitrine/elena-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/vertice.webp" alt="" loading="lazy" /><img src="../images/vitrine/cento-celular.webp" alt="" loading="lazy" /></p>
-          <p><img src="../images/vitrine/vertice-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/elena.webp" alt="" loading="lazy" /><img src="../images/vitrine/kairos-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/nordica.webp" alt="" loading="lazy" /><img src="../images/vitrine/aurea-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/kairos.webp" alt="" loading="lazy" /><img src="../images/vitrine/vertice-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/elena.webp" alt="" loading="lazy" /><img src="../images/vitrine/kairos-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/nordica.webp" alt="" loading="lazy" /><img src="../images/vitrine/aurea-celular.webp" alt="" loading="lazy" /><img src="../images/vitrine/kairos.webp" alt="" loading="lazy" /></p>
-        </div>
-        <div class="provas__luz" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas id="provas-pontos"></canvas></div>
+      <section class="provas" id="depoimentos" aria-labelledby="provas-title">
+        <!-- o fundo: branco, com luzes passeando e um mar de pontos que ondula e corre com a rolagem (src/modules/vitrine.js) -->
+        <div class="provas__fundo" aria-hidden="true"><i></i><i></i><i></i><canvas id="provas-pontos"></canvas></div>
         <div class="wrap">
           <h2 class="impacto" id="provas-title" data-rise>Who has signed <span class="assinatura">with us</span></h2>
           <p class="provas__sub">On video, the client tells how it went.</p>
           <!-- depoimento novo: coloque o caminho em data-video (ex.: ./media/clientes/sigemec.mp4), de preferência em pé (9:16).
                O "Vídeo em breve" vira "Assistir" com o tempo do vídeo, sozinho -->
-          <div class="empresa empresa--sigemec">
-            <button class="vid" type="button" data-video="" aria-label="Video: Sigemec Group">
-              <img class="empresa__foto" src="../images/clientes/sigemec-eder.webp" width="860" height="1291" alt="" loading="lazy" />
-              <img class="empresa__logo" src="../images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" />
-              <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
-              <span class="vid__soon">Video coming soon</span>
-            </button>
-            <div class="empresa__topo" aria-hidden="true">
-              <img src="../images/apps/perfil.webp" width="160" height="160" alt="" loading="lazy" />
-              <p><b>dalasmarketing</b><span>Sigemec Group</span></p>
-              <svg><use href="#i-ig" /></svg>
+          <div class="provas__fila">
+            <div class="empresa empresa--azul">
+              <button class="vid" type="button" data-video="" aria-label="Video: Next testimonial">
+                <img class="empresa__marca" src="../images/brand/wing.webp" width="516" height="640" alt="" loading="lazy" />
+                <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                <span class="vid__soon">Video coming soon</span>
+              </button>
+              <div class="empresa__topo" aria-hidden="true">
+                <img src="../images/apps/perfil.webp" width="160" height="160" alt="" loading="lazy" />
+                <p><b>dalasmarketing</b><span>Dalas client</span></p>
+                <svg><use href="#i-ig" /></svg>
+              </div>
+              <div class="empresa__fala">
+                <h3>Next testimonial</h3>
+                <p class="empresa__frase">Another client will tell their story here.</p>
+              </div>
             </div>
-            <div class="empresa__fala">
-              <h3>Sigemec Group</h3>
-              <p>Eder Carlos Dalberto</p>
-              <p class="empresa__frase">We've closed a deal with one of the largest companies in Brazil.</p>
-              <button class="btn btn--ouro" type="button" data-open="case-dialog">See what we built for them</button>
+            <div class="empresa empresa--sigemec">
+              <button class="vid" type="button" data-video="" aria-label="Video: Sigemec Group">
+                <img class="empresa__foto" src="../images/clientes/sigemec-eder.webp" width="860" height="1291" alt="" loading="lazy" />
+                <img class="empresa__logo" src="../images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" />
+                <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                <span class="vid__soon">Video coming soon</span>
+              </button>
+              <div class="empresa__topo" aria-hidden="true">
+                <img src="../images/apps/perfil.webp" width="160" height="160" alt="" loading="lazy" />
+                <p><b>dalasmarketing</b><span>Sigemec Group</span></p>
+                <svg><use href="#i-ig" /></svg>
+              </div>
+              <div class="empresa__fala">
+                <h3>Sigemec Group</h3>
+                <p>Eder Carlos Dalberto</p>
+                <p class="empresa__frase">We've closed a deal with one of the largest companies in Brazil.</p>
+                <button class="btn btn--ouro" type="button" data-open="case-dialog">See what we built for them</button>
+              </div>
+            </div>
+            <div class="empresa empresa--verde">
+              <button class="vid" type="button" data-video="" aria-label="Video: Next testimonial">
+                <img class="empresa__marca" src="../images/brand/wing.webp" width="516" height="640" alt="" loading="lazy" />
+                <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                <span class="vid__soon">Video coming soon</span>
+              </button>
+              <div class="empresa__topo" aria-hidden="true">
+                <img src="../images/apps/perfil.webp" width="160" height="160" alt="" loading="lazy" />
+                <p><b>dalasmarketing</b><span>Dalas client</span></p>
+                <svg><use href="#i-ig" /></svg>
+              </div>
+              <div class="empresa__fala">
+                <h3>Next testimonial</h3>
+                <p class="empresa__frase">Another client will tell their story here.</p>
+              </div>
             </div>
           </div>
-          <h3 class="outros__titulo">More videos</h3>
-          <ul class="outros">
-            <li><button class="vid" type="button" data-video="../media/inicio/abertura-celular.mp4" aria-label="Vídeo: Dalas Marketing"><img src="../media/inicio/abertura.webp" alt="" loading="lazy" /><span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span><span class="vid__soon">Video coming soon</span><b>Meet Dalas</b></button></li>
-            <li><button class="vid vid--ouro" type="button" data-video=""><span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span><span class="vid__soon">Video coming soon</span><b>Next testimonial</b></button></li>
-            <li><button class="vid vid--verde" type="button" data-video=""><span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span><span class="vid__soon">Video coming soon</span><b>Next testimonial</b></button></li>
-            <li class="outros__voce"><b>The next one could be yours.</b><a class="btn btn--ouro" href="#diagnostico" data-diag>Request a diagnosis<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a></li>
-          </ul>
+          <div class="provas__voce" data-rise><p>The next one could be yours.</p><a class="btn btn--ouro btn--lg" href="#diagnostico" data-diag>Request a diagnosis<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a></div>
 
           <dialog class="pop pop--video" id="video-dialog">
             <button class="pop__x" type="button" data-close aria-label="Close">×</button>
@@ -447,6 +466,19 @@
               <span>Dashboard screen coming soon</span>
             </div>
           </dialog>
+        </div>
+      </section>
+
+      <!-- ================= ONDE FICAMOS: A CENTRAL ================= -->
+      <section class="lar" id="onde-ficamos" aria-labelledby="lar-title" data-escuro>
+        <div class="wrap lar__par">
+          <div class="lar__texto">
+            <h2 id="lar-title" data-rise>Our home is in downtown Canela.</h2>
+            <p class="lar__sub" data-rise>In the Serra Gaúcha mountains, in partnership with Central de Negócios.</p>
+            <p class="lar__onde" data-rise><a href="https://www.google.com/maps/search/?api=1&amp;query=-29.3618891%2C-50.8200083" target="_blank" rel="noopener">Rua Osvaldo Aranha, 570, Room 4</a><span>8 am to 12 pm and 1 pm to 5 pm</span></p>
+            <a class="btn btn--ouro btn--lg" href="#diagnostico" data-diag data-rise>Request a diagnosis<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+          </div>
+          <div class="lar__foto" data-rise><img src="../images/casa/nossa-casa.webp" width="1596" height="802" loading="lazy" decoding="async" alt="Storefront of Central de Negócios in Canela, with a glass front and a golden stripe" /></div>
         </div>
       </section>
 

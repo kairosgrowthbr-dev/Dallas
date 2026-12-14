@@ -147,7 +147,8 @@ function initCine(fundo, aoFechar) {
   };
   filme.addEventListener('playing', brilha);
 
-  document.getElementById('hero-ver').addEventListener('click', () => {
+  const abre = (e) => {
+    e.preventDefault();
     fundo.pause();
     if (!filme.src) filme.src = fundo.currentSrc || fundo.querySelector('source:last-of-type').src;
     filme.currentTime = 0;
@@ -157,7 +158,9 @@ function initCine(fundo, aoFechar) {
     if (matchMedia('(max-width: 900px) and (pointer: coarse)').matches && filme.requestFullscreen) {
       filme.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
     }
-  });
+  };
+  // "Ver o vídeo" na abertura e "Conheça a Dalas" no cabeçalho e no menu
+  document.querySelectorAll('#hero-ver, [data-ver-video]').forEach((el) => el.addEventListener('click', abre));
   cine.addEventListener('click', (e) => {
     if (e.target === cine || e.target.closest('.cine__x')) cine.close();
   });
