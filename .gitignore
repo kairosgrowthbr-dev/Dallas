@@ -5,3 +5,5 @@ dist
 *.log
 
 public/demos/*/_shots
+# vídeo original da abertura (380 MB, grande demais para o GitHub)
+iniciosite.mp4

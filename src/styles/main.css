@@ -909,29 +909,6 @@ svg use {
   background: var(--ink-950);
 }
 
-.hero__silk,
-.hero__stars {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.hero__silk {
-  z-index: -3;
-  opacity: 0;
-  transition: opacity 1.6s;
-}
-
-.hero__silk.is-on {
-  opacity: 1;
-}
-
-.hero__stars {
-  z-index: -1;
-}
-
 .hero__veil {
   position: absolute;
   inset: 0;
@@ -1128,25 +1105,6 @@ svg use {
   pointer-events: none;
 }
 
-/* vídeo de abertura (só aparece quando tiver um arquivo) */
-.hero__video {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tem-video .hero__video {
-  display: block;
-}
-
-.tem-video .hero__silk,
-.tem-video .hero__stars {
-  display: none;
-}
 
 .orbit__ring,
 .orbit__spin,
@@ -6631,5 +6589,165 @@ svg use {
   .pecas__nav [aria-pressed='true'] i::after {
     animation: none;
     transform: none;
+  }
+}
+
+/* ---------- abertura: texto numa coluna à esquerda, vídeo grande à direita ----------
+   as mensagens do vídeo ocupam de 6% a 82% da largura dele: o texto do site termina
+   antes dos 6% e o que passa da borda da tela fica depois dos 82% */
+.hero__tela {
+  position: absolute;
+  z-index: 1;
+  top: calc(50% + 24px);
+  right: -6vw;
+  width: min(72vw, (100svh - 100px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+  translate: 0 -50%;
+  mix-blend-mode: lighten; /* as cenas pretas do vídeo viram o azul do site */
+}
+.hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* as bordas se dissolvem na luz do fundo */
+  -webkit-mask: linear-gradient(90deg, transparent, #000 6%), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask: linear-gradient(90deg, transparent, #000 6%) intersect, linear-gradient(transparent, #000 8%, #000 92%, transparent);
+}
+/* a luz do vídeo espalhada pela abertura inteira */
+.hero__luz {
+  position: absolute;
+  z-index: -2;
+  inset: -8%;
+  width: 116%;
+  height: 116%;
+  filter: blur(60px) saturate(1.3);
+  opacity: 0.6;
+}
+.hero__veil {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(8, 13, 28, 0.86), rgba(8, 13, 28, 0.6) 34%, transparent 60%),
+    linear-gradient(180deg, rgba(8, 13, 28, 0.55), transparent 22%, transparent 74%, var(--ink-950));
+}
+.hero__content {
+  max-width: none;
+  width: calc(37vw - var(--gutter));
+}
+.hero .eyebrow {
+  margin-bottom: 20px;
+  font-size: 11px;
+  line-height: 1.7;
+  letter-spacing: 0.06em;
+}
+.hero__title {
+  font-size: clamp(2.5rem, 4.5vw, 5.6rem);
+}
+.hero__lede {
+  margin-top: 22px;
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+}
+.hero__actions {
+  margin-top: 28px;
+}
+.hero__note {
+  color: var(--fog-200);
+}
+.hero .group-pill {
+  white-space: nowrap;
+}
+/* o botão que aparece desenhado no fim do vídeo também funciona */
+.hero__toque {
+  position: absolute;
+  left: 38%;
+  top: 78%;
+  width: 24%;
+  height: 9%;
+  border-radius: 99px;
+}
+.hero__som {
+  position: absolute;
+  right: calc(6vw + 28px);
+  bottom: 11%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(241, 220, 166, 0.6);
+  border-radius: 50%;
+  background: rgba(8, 13, 28, 0.66);
+  cursor: pointer;
+}
+.hero__som svg {
+  width: 24px;
+  fill: none;
+  stroke: var(--gold-2);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.hero__som[aria-pressed='false'] .onda,
+.hero__som[aria-pressed='true'] .mudo {
+  display: none;
+}
+@media (max-width: 900px) {
+  .hero {
+    align-content: start;
+    gap: 22px;
+    min-height: 0;
+    padding-top: 78px;
+    padding-bottom: 56px;
+  }
+  .hero__tela {
+    position: relative;
+    order: -1;
+    inset: auto;
+    width: auto;
+    margin: 0 calc(var(--gutter) * -1);
+    translate: none;
+  }
+  .hero__video {
+    -webkit-mask: linear-gradient(transparent, #000 6%, #000 90%, transparent);
+    mask: linear-gradient(transparent, #000 6%, #000 90%, transparent);
+  }
+  .hero__veil {
+    background: linear-gradient(180deg, rgba(8, 13, 28, 0.5), rgba(8, 13, 28, 0.72) 45%, var(--ink-950));
+  }
+  .hero__content {
+    width: auto;
+  }
+  .hero__title {
+    font-size: clamp(2.6rem, 12vw, 4.2rem);
+  }
+  .hero__som {
+    right: 16px;
+  }
+}
+/* celular: o quadro fecha um pouco para as mensagens ficarem maiores */
+@media (max-width: 600px) {
+  .hero {
+    gap: 12px;
+  }
+  .hero__tela {
+    aspect-ratio: 1.23;
+  }
+  .hero .eyebrow {
+    margin-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 0;
+  }
+  .hero__lede {
+    margin-top: 16px;
+  }
+  .hero__actions {
+    margin-top: 18px;
+  }
+  .hero__tela.is-esquerda .hero__video {
+    object-position: 0 50%;
+  }
+  .hero__toque {
+    left: 32%;
+    width: 36%;
   }
 }

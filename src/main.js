@@ -6,6 +6,7 @@ import { siteConfig } from './config.js';
 import { initContact } from './modules/contact.js';
 import { runIntro } from './modules/intro.js';
 import { initNav } from './modules/nav.js';
+import { initAbertura } from './modules/abertura.js';
 import { initHeroOrbit } from './modules/hero-orbit.js';
 import { initReveals } from './modules/reveals.js';
 import { initMural } from './modules/mural.js';
@@ -55,7 +56,8 @@ document.querySelectorAll('.team__photo img').forEach((img) => {
 });
 
 initHeroOrbit(opts);
-runIntro(opts);
+// o vídeo começa do zero quando a animação da logo termina
+runIntro(opts).then(() => initAbertura(opts));
 
 document.fonts.ready.then(() => {
   initReveals(opts);

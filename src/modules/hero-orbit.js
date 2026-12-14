@@ -131,105 +131,6 @@ function ring(svg, { r, count, long, every, inner }) {
   }
 }
 
-/* céu: estrelas piscando e estrelas cadentes */
-function initStars(canvas, { lowPower }) {
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return { setRunning() {} };
-  let W = 0;
-  let H = 0;
-  const stars = [];
-  const streaks = [];
-  let running = false;
-  let time = 0;
-  let acc = 0;
-  let nextStreak = 1.5;
-  function size() {
-    const dpr = Math.min(window.devicePixelRatio || 1, lowPower ? 1 : 1.5);
-    W = canvas.clientWidth;
-    H = canvas.clientHeight;
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    stars.length = 0;
-    const n = lowPower ? 70 : 140;
-    for (let i = 0; i < n; i += 1) {
-      stars.push({ x: Math.random() * W, y: Math.random() * H, r: 0.5 + Math.random() * 1.3, a: 0.2 + Math.random() * 0.6, ph: Math.random() * 6.28, sp: 0.4 + Math.random() * 1.6 });
-    }
-  }
-  size();
-  window.addEventListener('resize', size);
-  function spawn() {
-    const fromLeft = Math.random() < 0.65;
-    streaks.push({
-      x: fromLeft ? Math.random() * W * 0.5 : W * 0.4 + Math.random() * W * 0.6,
-      y: Math.random() * H * 0.45,
-      vx: (fromLeft ? 1 : -1) * (520 + Math.random() * 420),
-      vy: 180 + Math.random() * 160,
-      len: 90 + Math.random() * 150,
-      life: 0.7 + Math.random() * 0.5,
-      age: 0,
-    });
-  }
-  function draw(dt) {
-    time += dt;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#fff';
-    for (const s of stars) {
-      ctx.globalAlpha = s.a * (0.55 + 0.45 * Math.sin(time * s.sp + s.ph));
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    nextStreak -= dt;
-    if (nextStreak <= 0) {
-      spawn();
-      if (Math.random() < 0.3) spawn();
-      nextStreak = 2.2 + Math.random() * 4.5;
-    }
-    for (let i = streaks.length - 1; i >= 0; i -= 1) {
-      const s = streaks[i];
-      s.age += dt;
-      if (s.age >= s.life) {
-        streaks.splice(i, 1);
-        continue;
-      }
-      const t = s.age / s.life;
-      const x = s.x + s.vx * s.age;
-      const y = s.y + s.vy * s.age;
-      const mag = Math.hypot(s.vx, s.vy);
-      const a = Math.sin(Math.PI * t);
-      const tx = x - (s.vx / mag) * s.len * a;
-      const ty = y - (s.vy / mag) * s.len * a;
-      const g = ctx.createLinearGradient(tx, ty, x, y);
-      g.addColorStop(0, 'rgba(255,255,255,0)');
-      g.addColorStop(1, `rgba(255,255,255,${0.9 * a})`);
-      ctx.strokeStyle = g;
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-      ctx.fillStyle = `rgba(255,255,255,${a})`;
-      ctx.beginPath();
-      ctx.arc(x, y, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-  gsap.ticker.add((_t, deltaTime) => {
-    if (!running) return;
-    acc += Math.min(deltaTime || 16, 60) / 1000;
-    if (acc < 1 / 30) return;
-    draw(acc);
-    acc = 0;
-  });
-  return {
-    setRunning(v) {
-      running = v;
-    },
-  };
-}
-
 /* faíscas em volta da asa: umas em órbita, outras subindo, e uma explosão na entrada */
 const SPARK_COLORS = ['241,220,166', '255,255,255', '142,230,168', '214,180,106'];
 
@@ -364,15 +265,9 @@ function createSparks(canvas, { lowPower = false, dpr: maxDpr = 1.5 } = {}) {
 }
 
 export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
-  const hero = document.querySelector('.hero');
   const orbit = document.getElementById('orbit');
-  if (!hero || !orbit) return;
+  if (!orbit) return;
   const head = orbit.parentElement;
-
-  // vídeo de abertura: só entra quando houver um <source> no HTML; aí a seda e as estrelas param
-  const video = document.getElementById('hero-video');
-  const temVideo = !!video?.querySelector('source');
-  if (temVideo) hero.classList.add('tem-video');
 
   ring(document.getElementById('orbit-a'), { r: 480, count: 120, long: 34, every: 5 });
   ring(document.getElementById('orbit-b'), { r: 480, count: 60, long: 22, every: 5, inner: 448 });
@@ -399,37 +294,6 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
   raio.setAttribute('x1', 500);
   raio.setAttribute('y1', 500);
   links.appendChild(raio);
-
-  // fundo: seda e estrelas
-  const silkCanvas = document.getElementById('hero-silk');
-  const draw = !temVideo && silkCanvas ? initSilk(silkCanvas, lowPower ? 0.3 : 0.42) : null;
-  let time = 11;
-  let acc = 0;
-  let visible = true;
-  if (draw) {
-    draw(time);
-    silkCanvas.classList.add('is-on');
-    gsap.ticker.add((_t, dt) => {
-      if (!visible || reduceMotion || document.hidden) return;
-      acc += Math.min(dt || 16, 60) / 1000;
-      if (acc < 1 / 30) return;
-      time += acc;
-      acc = 0;
-      draw(time);
-    });
-  }
-  const stars = temVideo ? null : initStars(document.getElementById('hero-stars'), { lowPower });
-  stars?.setRunning(!reduceMotion);
-  const toca = () => {
-    if (!temVideo || reduceMotion) return;
-    if (visible) video.play().catch(() => {});
-    else video.pause();
-  };
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    stars?.setRunning(visible && !reduceMotion);
-    toca();
-  }).observe(hero);
 
   // a roda só gasta energia quando está na tela
   let naTela = false;
@@ -516,20 +380,4 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
     enter();
   }, { threshold: 0.25 });
   chegou.observe(orbit);
-
-  // a palavra do título troca no início da página
-  const rot = document.getElementById('hero-rot');
-  const words = rot ? [...rot.children] : [];
-  let i = 0;
-  setInterval(() => {
-    if (document.hidden || !visible) return;
-    const cur = words[i];
-    if (cur) {
-      cur.classList.remove('is-on');
-      cur.classList.add('is-out');
-      setTimeout(() => cur.classList.remove('is-out'), 650);
-    }
-    i = (i + 1) % words.length;
-    words[i]?.classList.add('is-on');
-  }, 2400);
 }

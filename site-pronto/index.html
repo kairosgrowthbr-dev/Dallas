@@ -60,8 +60,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-Bii7huen.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-BJtQS_NM.css">
+    <script type="module" crossorigin src="./assets/index-DoN6Qule.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/style-NHZWeLPX.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -147,14 +147,19 @@
 
     <main id="conteudo">
       <!-- ================= HERO: A MARCA E O MAPA ================= -->
-      <section class="hero" id="top" aria-label="Abertura">
-        <!-- VÍDEO DE ABERTURA: quando ficar pronto, salve em public/media/inicio/ e ponha aqui dentro
-             <source src="./media/inicio/abertura.mp4" type="video/mp4" />
-             Enquanto não houver vídeo, aparece a seda. -->
-        <video class="hero__video" id="hero-video" muted loop playsinline preload="metadata" aria-hidden="true"></video>
-        <canvas class="hero__silk" id="hero-silk" aria-hidden="true"></canvas>
-        <canvas class="hero__stars" id="hero-stars" aria-hidden="true"></canvas>
+      <section class="hero tem-video" id="top" aria-label="Abertura">
+        <canvas class="hero__luz" id="hero-luz" width="32" height="18" aria-hidden="true"></canvas>
         <div class="hero__veil" aria-hidden="true"></div>
+        <!-- VÍDEO DE ABERTURA: para trocar, substitua os arquivos em public/media/inicio/ e refaça
+             os tempos das cenas em src/modules/abertura.js -->
+        <div class="hero__tela" id="hero-tela">
+          <video class="hero__video" id="hero-video" muted loop playsinline preload="auto" poster="./media/inicio/abertura.webp" aria-label="Vídeo de apresentação do Grupo Kairos">
+            <source src="./media/inicio/abertura-celular.mp4" type="video/mp4" media="(max-width: 900px)" />
+            <source src="./media/inicio/abertura.mp4" type="video/mp4" />
+          </video>
+          <a class="hero__toque" id="hero-toque" href="#diagnostico" data-diag tabindex="-1" aria-hidden="true" hidden></a>
+          <button class="hero__som" id="hero-som" type="button" aria-pressed="false" aria-label="Som do vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5Z" /><path class="onda" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.5a7.8 7.8 0 0 1 0 11" /><path class="mudo" d="m15.5 9.5 5 5m0-5-5 5" /></svg></button>
+        </div>
         <div class="hero__content" id="hero-content">
           <a class="group-pill hero-fade" href="./grupo/" style="--d: 0.05s"><img src="./images/brand/kairos.svg" alt="" width="22" height="22" /><span>Uma empresa do Grupo Kairos</span></a>
           <p class="eyebrow hero-fade" style="--d: 0.1s">Sites · Funis · Automações e IA · Anúncios · WhatsApp</p>
