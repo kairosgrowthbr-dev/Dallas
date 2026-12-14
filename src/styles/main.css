@@ -6260,7 +6260,7 @@ svg use {
   position: relative;
   display: flex;
   align-items: flex-end;
-  aspect-ratio: 2.2;
+  aspect-ratio: 1.8;
   overflow: clip;
   isolation: isolate;
 }
@@ -6272,7 +6272,7 @@ svg use {
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  filter: brightness(1.14) contrast(1.05) saturate(1.12);
+  filter: contrast(1.04) saturate(1.08);
 }
 /* só o canto do letreiro escurece, para as letras acenderem */
 .casa__banner::after {
@@ -6280,7 +6280,7 @@ svg use {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(70% 66% at 10% 100%, rgba(6, 13, 10, 0.94) 30%, rgba(6, 13, 10, 0.76) 56%, transparent 100%);
+  background: radial-gradient(64% 54% at 8% 100%, rgba(6, 13, 10, 0.93) 32%, rgba(6, 13, 10, 0.7) 62%, transparent 100%);
 }
 .casa__text {
   max-width: 66cqw;
@@ -6691,14 +6691,23 @@ svg use {
   }
 }
 @media (max-width: 700px) {
+  /* no celular a fachada aparece inteira e a frase vem embaixo */
   .casa__banner {
-    aspect-ratio: 0.82;
+    display: block;
+    aspect-ratio: auto;
   }
   .casa__banner::after {
-    background: linear-gradient(180deg, transparent 46%, rgba(6, 13, 10, 0.8) 66%, rgba(6, 13, 10, 0.95) 100%);
+    display: none;
+  }
+  .casa__photo {
+    position: static;
+    display: block;
+    height: auto;
+    aspect-ratio: 4 / 3;
   }
   .casa__text {
     max-width: none;
+    padding: 22px 20px 6px;
   }
   .casa__intro .casa__go {
     display: flex;
