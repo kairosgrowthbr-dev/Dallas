@@ -2325,7 +2325,7 @@ svg use {
   color: #0f2c9c;
 }
 .clients__faixa {
-  padding: 22px 0;
+  padding: 14px 0;
   background: linear-gradient(90deg, #0d2585, #1b46c4 50%, #0d2585);
 }
 .clients__view {
@@ -2364,6 +2364,9 @@ svg use {
 .clients__group .alta {
   height: 58px;
 }
+.clients__group .central {
+  height: 104px;
+}
 @keyframes clients-run {
   to {
     transform: translateX(-50%);
@@ -2390,6 +2393,9 @@ svg use {
   }
   .clients__group img {
     height: 32px;
+  }
+  .clients__group .central {
+    height: 80px;
   }
   .clients__group .alta {
     height: 48px;

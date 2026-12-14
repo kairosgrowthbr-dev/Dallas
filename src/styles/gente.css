@@ -1,6 +1,6 @@
 /* As duas seções de confiança da página inicial: quem já fechou com a Dalas e quem cuida do projeto. */
 
-/* ---------- quem já fechou: a Sigemec no centro, o muro de sites atrás e os outros vídeos embaixo ---------- */
+/* ---------- quem já fechou: a Sigemec no centro e os outros vídeos dos lados, sobre o fundo dourado ---------- */
 .provas {
   position: relative;
   isolation: isolate;
@@ -25,218 +25,19 @@
   color: var(--texto);
 }
 .provas__fundo,
-.provas__fundo canvas {
+.provas__faisca {
   position: absolute;
   inset: 0;
-  z-index: -1;
   width: 100%;
   height: 100%;
 }
 .provas__fundo {
-  overflow: hidden;
+  z-index: -1;
 }
-.provas__fundo i,
-.provas__fundo b {
-  position: absolute;
-  display: block;
+.provas__faisca {
+  z-index: 5;
+  pointer-events: none;
 }
-/* nas versões escuras, letras claras e cada cartão com a luz da sua cor */
-.provas:is([data-fundo='1'], [data-fundo='2']) :is(.impacto, .provas__voce p) {
-  color: #fff;
-}
-.provas:is([data-fundo='1'], [data-fundo='2']) .assinatura {
-  color: #f1d48c;
-}
-.provas:is([data-fundo='1'], [data-fundo='2']) .provas__sub {
-  color: #cbd6f3;
-}
-.provas:is([data-fundo='1'], [data-fundo='2']) .empresa:not(.empresa--sigemec) {
-  box-shadow: 0 0 0 1px rgba(var(--cor), 0.8), 0 0 70px -18px rgba(var(--cor), 0.9), 0 50px 70px -36px #02040f;
-}
-
-/* 1 · estúdio de gravação: um holofote para cada cartão e o chão refletindo */
-.provas[data-fundo='1'] {
-  --passo: min(408px, 32vw);
-  background: linear-gradient(180deg, #040818, #0a1540 60%, #040818);
-}
-[data-fundo='1'] .provas__fundo i {
-  --cor: 232, 182, 76;
-  top: 0;
-  left: calc(50% - var(--passo));
-  width: max(360px, 34vw);
-  height: 88%;
-  translate: -50%;
-  transform-origin: 50% 0;
-  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
-  background:
-    radial-gradient(16% 6% at 50% 0, #fff 30%, rgb(var(--cor)) 58%, transparent),
-    linear-gradient(90deg, transparent 12%, rgba(var(--cor), 0.22) 50%, transparent 88%),
-    linear-gradient(180deg, rgba(var(--cor), 0.6), rgba(var(--cor), 0.26) 45%, rgba(var(--cor), 0.04));
-  filter: blur(9px);
-  animation: holofote 6s ease-in-out infinite alternate;
-}
-[data-fundo='1'] .provas__fundo i:nth-child(2) {
-  --cor: 82, 138, 255;
-  left: 50%;
-  animation-duration: 8s;
-  animation-direction: alternate-reverse;
-}
-[data-fundo='1'] .provas__fundo i:nth-child(3) {
-  --cor: 52, 214, 122;
-  left: calc(50% + var(--passo));
-  animation-duration: 7s;
-}
-/* o trilho onde os holofotes ficam pendurados */
-.provas[data-fundo='1']::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 5px;
-  background: repeating-linear-gradient(90deg, #ffe6ad 0 4px, transparent 4px 20px), linear-gradient(#232f66, #0a0f26);
-  box-shadow: 0 6px 26px rgba(255, 214, 130, 0.4);
-}
-@media (min-width: 901px) {
-  .provas:is([data-fundo='1'], [data-fundo='2']) .provas__fila {
-    margin-top: 74px;
-  }
-}
-@keyframes holofote {
-  from {
-    rotate: -5deg;
-    opacity: 0.75;
-  }
-  to {
-    rotate: 5deg;
-    opacity: 1;
-  }
-}
-[data-fundo='1'] .provas__fundo b {
-  inset: auto 0 0;
-  height: 36%;
-  border-top: 2px solid transparent;
-  border-image: linear-gradient(90deg, transparent, #e8b64c 22%, #6f9bff 50%, #34d67a 78%, transparent) 1;
-  background:
-    radial-gradient(16% 46% at calc(50% - var(--passo)) 8%, rgba(232, 182, 76, 0.5), transparent),
-    radial-gradient(18% 52% at 50% 8%, rgba(82, 138, 255, 0.6), transparent),
-    radial-gradient(16% 46% at calc(50% + var(--passo)) 8%, rgba(52, 214, 122, 0.42), transparent),
-    linear-gradient(180deg, #0b1745, #030612);
-}
-
-/* 2 · fachos de LED atravessando o azul */
-.provas[data-fundo='2'] {
-  background:
-    radial-gradient(46% 55% at 50% 52%, rgba(120, 165, 255, 0.55), transparent),
-    linear-gradient(150deg, #06103a, #1b46c4 52%, #06103a);
-}
-/* os fachos ficam parados; quem corre é só o pulso de luz, que não pesa para desenhar */
-[data-fundo='2'] .provas__fundo i {
-  --cor: 241, 212, 140;
-  top: 30%;
-  left: -30%;
-  width: 160%;
-  height: 6px;
-  border-radius: 99px;
-  rotate: -17deg;
-  background: linear-gradient(90deg, transparent, rgb(var(--cor)) 15% 85%, transparent);
-  box-shadow: 0 0 26px 7px rgba(var(--cor), 0.55), 0 0 90px 30px rgba(var(--cor), 0.22);
-}
-[data-fundo='2'] .provas__fundo i::before,
-[data-fundo='2'] .provas__fundo i::after {
-  content: '';
-  position: absolute;
-  border-radius: 99px;
-}
-[data-fundo='2'] .provas__fundo i::before {
-  top: 52px;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #78aaff 15% 85%, transparent);
-  box-shadow: 0 0 18px 4px rgba(120, 170, 255, 0.55);
-}
-[data-fundo='2'] .provas__fundo i::after {
-  top: -3px;
-  left: 0;
-  width: 18%;
-  height: 12px;
-  background: linear-gradient(90deg, transparent, #fff 60%, transparent);
-  will-change: translate;
-  animation: facho 3.6s linear infinite;
-}
-[data-fundo='2'] .provas__fundo i:nth-child(2) {
-  --cor: 80, 235, 150;
-  top: 64%;
-  height: 4px;
-}
-[data-fundo='2'] .provas__fundo i:nth-child(2)::after {
-  animation-duration: 4.4s;
-  animation-delay: -2s;
-}
-[data-fundo='2'] .provas__fundo i:nth-child(3) {
-  top: 91%;
-}
-[data-fundo='2'] .provas__fundo i:nth-child(3)::after {
-  animation-duration: 5s;
-  animation-delay: -3.4s;
-}
-@keyframes facho {
-  from {
-    translate: -100% 0;
-  }
-  to {
-    translate: 560% 0;
-  }
-}
-
-/* 3 · branco, com os cartões numa vitrine de moldura de LED girando */
-.provas[data-fundo='3'] {
-  background: linear-gradient(180deg, #fff, #eef3ff);
-}
-[data-fundo='3'] .provas__fundo i {
-  left: 50%;
-  top: 14%;
-  width: 70vw;
-  height: 70vw;
-  translate: -75% 0;
-  background: radial-gradient(closest-side, rgba(63, 125, 255, 0.26), transparent);
-}
-[data-fundo='3'] .provas__fundo i:nth-child(2) {
-  translate: -25% 10%;
-  background: radial-gradient(closest-side, rgba(233, 195, 104, 0.38), transparent);
-}
-/* no celular a vitrine vai de ponta a ponta, com um fio de LED em cima e outro embaixo */
-@media (max-width: 900px) {
-  .provas[data-fundo='3'] .provas__fila {
-    margin-block: 28px 0;
-    padding-block: 28px;
-    border-block: 6px solid;
-    border-image: linear-gradient(90deg, #e8b64c, #2f6bff 45%, #34d67a 75%, #e8b64c) 1;
-    background: linear-gradient(170deg, #0b1b54, #060c28);
-  }
-}
-@media (min-width: 901px) {
-  .provas[data-fundo='3'] .provas__fila {
-    position: relative;
-    margin-inline: calc(-1 * clamp(14px, 2.2vw, 30px));
-    padding: clamp(20px, 2.2vw, 32px);
-    border-radius: 52px;
-    background: radial-gradient(60% 50% at 50% 0, rgba(90, 140, 255, 0.45), transparent), linear-gradient(170deg, #0b1b54, #060c28);
-    box-shadow: 0 60px 90px -50px rgba(15, 44, 156, 0.9), 0 0 90px -20px rgba(232, 182, 76, 0.75);
-  }
-  .provas[data-fundo='3'] .provas__fila::before {
-    content: '';
-    position: absolute;
-    inset: -7px;
-    padding: 7px;
-    border-radius: 58px;
-    pointer-events: none;
-    background: conic-gradient(from var(--giro), #e8b64c, #fff4cf 9%, #e8b64c 18%, #2f6bff 34%, #9dbcff 44%, #2f6bff 52%, #e8b64c 68%, #fff4cf 76%, #34d67a 88%, #e8b64c);
-    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    animation: giro 5s linear infinite;
-  }
-}
-
 /* os depoimentos, todos do mesmo tamanho, lado a lado */
 .provas__fila {
   display: grid;
@@ -638,10 +439,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pessoa__orbe i,
-  .provas__fundo i,
-  .provas__fundo i::before,
-  .provas__fundo i::after,
-  .provas__fila::before,
   .empresa::after,
   .empresa .vid__play::after {
     animation: none;

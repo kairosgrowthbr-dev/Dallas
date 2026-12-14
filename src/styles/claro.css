@@ -274,9 +274,10 @@ body {
 }
 .lar__par {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 660px);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
   align-items: center;
-  gap: clamp(34px, 6vw, 96px);
+  gap: clamp(30px, 4vw, 72px);
+  max-width: 1600px;
 }
 .lar h2 {
   font: 800 clamp(1.9rem, 3.4vw, 3.1rem) / 1.1 var(--impacto);
@@ -303,6 +304,83 @@ body {
 }
 .lar__onde span {
   color: #d5def5;
+}
+.lar__rotas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lar__rota {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 22px;
+  border-radius: 99px;
+  font-weight: 700;
+  color: #0b1640;
+  background: #fff;
+  box-shadow: 0 20px 30px -18px rgba(0, 0, 0, 0.8);
+  transition: translate 0.3s var(--ease);
+}
+.lar__rota:hover {
+  translate: 0 -3px;
+}
+.lar__rota svg {
+  width: 21px;
+  height: 21px;
+  color: #1b46c4;
+}
+/* abaixo de onde o cliente encontra a Dalas: a frase grande e o diagnóstico */
+.lar__chama {
+  display: grid;
+  justify-items: center;
+  gap: clamp(26px, 3vw, 40px);
+  padding: clamp(52px, 6vw, 96px) var(--gutter) 0;
+  text-align: center;
+  background: var(--nevoa);
+}
+.lar__frase {
+  max-width: 1180px;
+  font-size: clamp(2.2rem, 6vw, 5.2rem);
+  line-height: 1.04;
+  text-wrap: balance;
+  color: var(--tinta);
+}
+.lar__frase .assinatura {
+  display: block;
+  padding: 0.08em 0.1em 0.18em;
+  font-size: 1.18em;
+  line-height: 1.12;
+  background: linear-gradient(100deg, #94670f 20%, #c8962c 40%, #e6b94a 50%, #b4831f 62%, #94670f 82%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: ouro-passa 6s linear infinite;
+}
+@keyframes ouro-passa {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -160% 0;
+  }
+}
+.lar__chama + .gente {
+  padding-top: clamp(56px, 6vw, 90px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lar__frase .assinatura {
+    animation: none;
+  }
+}
+@media (max-width: 560px) {
+  .lar__rotas {
+    flex-direction: column;
+    align-self: stretch;
+  }
 }
 /* a moldura dourada fica deslocada atrás da foto */
 .lar__foto {
@@ -1203,4 +1281,29 @@ body {
     transition: none !important;
     animation: none !important;
   }
+}
+
+/* na tela estreita a foto da Central vai de borda a borda */
+@media (max-width: 700px) {
+  .lar {
+    padding-bottom: 0;
+  }
+  .lar__par .lar__foto {
+    margin: 0 calc(50% - 50vw);
+  }
+  .lar__par .lar__foto::before {
+    display: none;
+  }
+  .lar__par .lar__foto img {
+    border-radius: 0;
+  }
+}
+
+/* os dois botões de rota com a mesma largura, lado a lado ou um embaixo do outro */
+.lar__rotas {
+  max-width: 460px;
+}
+.lar__rota {
+  flex: 1 1 214px;
+  justify-content: center;
 }
