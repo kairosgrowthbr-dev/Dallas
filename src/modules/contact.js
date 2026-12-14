@@ -15,7 +15,8 @@ export function initContact(config) {
   const instagram = handle ? `https://instagram.com/${handle}` : '';
 
   document.querySelectorAll('[data-whatsapp]').forEach((el) => {
-    const href = whatsapp || email;
+    // data-whatsapp="texto" abre a conversa já com essa mensagem
+    const href = (el.dataset.whatsapp && waLink(config, t(el.dataset.whatsapp))) || whatsapp || email;
     if (!href) return;
     el.href = href;
     if (whatsapp) {

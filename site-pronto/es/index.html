@@ -60,8 +60,8 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="../assets/index-DydlHLYk.js"></script>
-    <link rel="stylesheet" crossorigin href="../assets/style-mU6d2Wyn.css">
+    <script type="module" crossorigin src="../assets/index-Bapl8o7Q.js"></script>
+    <link rel="stylesheet" crossorigin href="../assets/style-cNXIWg_J.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Ir al contenido</a>
@@ -221,52 +221,87 @@
 
       <!-- ================= ONDE NÓS FICAMOS ================= -->
       <section class="where" id="onde-ficamos" aria-labelledby="where-title">
-        <div class="casa__luzes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="casa__luzes" aria-hidden="true"><i></i><i></i></div>
         <div class="casa__halo" aria-hidden="true"></div>
-        <h2 class="casa__title" id="where-title">Nuestra casa</h2>
-        <div class="led casa__box"><div class="casa__in">
-        <div class="casa__banner">
-          <picture>
-            <source media="(max-width: 700px)" srcset="../images/casa/fachada-celular.webp" width="600" height="802" />
-            <img class="casa__photo" src="../images/casa/fachada-banner.webp" width="1596" height="650" loading="lazy" decoding="async" alt="Fachada de la Central de Negócios, en Canela, con vidriera y una franja dorada" />
-          </picture>
-          <div class="casa__text">
-            <p class="casa__sign" id="casa-sign">Aquí está el Grupo Kairos</p>
-            <p class="casa__partner">En alianza con la Central de Negócios</p>
-          </div>
-        </div>
-        </div></div>
 
-        <h3 class="casa__title casa__title--mapa">Dónde estamos</h3>
-        <div class="led casa__box"><div class="casa__in">
-        <div class="casa__local">
-          <!-- mapa desenhado com os dados abertos do OpenStreetMap (ruas, prédios, parque e lago reais) -->
-          <div class="casa__map" id="casa-map">
-            <img src="../images/casa/mapa-canela.svg" width="1600" height="620" loading="lazy" decoding="async" alt="Mapa de la Central de Negócios, en Canela" />
-            <div aria-hidden="true">
-              <span class="casa__st" style="--x: 51; --y: 60; --r: 15deg">Av. Osvaldo Aranha</span>
-              <span class="casa__st" style="--x: 79.3; --y: 58; --r: -35deg">Rua Getúlio Vargas</span>
-              <span class="casa__st" style="--x: 49; --y: 33.4; --r: -25deg">Rua Candido Torres</span>
-              <span class="casa__st" style="--x: 80.4; --y: 31.2; --r: 57deg">Rua Ten. Manoel Corrêa</span>
-              <span class="casa__st casa__st--lugar" style="--x: 53; --y: 43.5">Hotel Serra Nevada</span>
-              <span class="casa__st casa__st--lugar" style="--x: 60.5; --y: 69">Posto Ipiranga</span>
-              <span class="casa__pin"><img src="../images/casa/central-de-negocios.webp" alt="" loading="lazy" decoding="async" /></span>
+        <div class="casa">
+          <header class="casa__head">
+            <h2 class="casa__title" id="where-title">Nuestra casa</h2>
+            <div class="casa__intro">
+              <p>El Grupo Kairos trabaja en la Sala 4 de la Central de Negócios, en el centro de Canela. Dalas Marketing es una empresa del grupo, así que aquí nos encuentras.</p>
+              <a class="casa__go" href="#contato" data-whatsapp="Olá! Vim pelo site da Dalas Marketing e quero combinar uma visita na Sala 4 da Central de Negócios."><svg aria-hidden="true"><use href="#i-wa" /></svg><span>Coordinar una visita</span></a>
             </div>
-          </div>
-          <div class="casa__card">
-            <address>
-              <strong>Rua Osvaldo Aranha, 570</strong>
-              <span>Sala 4, Centro, Canela, RS</span>
-              <span>Cerca del Parque do Palácio</span>
-            </address>
-            <a class="casa__go" href="https://www.google.com/maps/search/?api=1&amp;query=-29.3618891%2C-50.8200083" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" /></svg>
-                <span>Ver dónde está la Central</span>
-              </a>
-          </div>
-          <a class="casa__osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+          </header>
+
+          <div class="led casa__box"><div class="casa__in">
+            <!-- foto da fachada: para trocar, substitua nossa-casa.webp (deitada, 2:1) e nossa-casa-celular.webp (em pé, 3:4) em public/images/casa -->
+            <div class="casa__banner">
+              <picture>
+                <source media="(max-width: 700px)" srcset="../images/casa/nossa-casa-celular.webp" width="600" height="802" />
+                <img class="casa__photo" src="../images/casa/nossa-casa.webp" width="1596" height="802" loading="lazy" decoding="async" alt="Fachada de la Central de Negócios, en Canela, con vidriera y una franja dorada" />
+              </picture>
+              <div class="casa__text">
+                <p class="casa__sign" id="casa-sign">Aquí está el Grupo Kairos</p>
+                <p class="casa__partner">En alianza con la Central de Negócios</p>
+              </div>
+            </div>
+            <dl class="casa__ficha">
+              <div><dt>Dirección</dt><dd><b>Rua Osvaldo Aranha, 570</b><span>Centro, Canela, RS, Brasil</span></dd></div>
+              <div><dt>Por dónde entrar</dt><dd><b>Sala 4</b><span>La puerta de vidrio está a la derecha de la vitrina</span></dd></div>
+              <div><dt>Cómo reconocerla</dt><dd><b>Letrero blanco con el globo dorado</b><span>Cerca del Hotel Serra Nevada</span></dd></div>
+              <div><dt>Horario de la Central</dt><dd><b>8 a 12 h</b><b>13 a 17 h</b></dd></div>
+            </dl>
+          </div></div>
+
+          <header class="casa__head casa__head--mapa">
+            <h3 class="casa__title">Dónde estamos</h3>
+            <div class="casa__intro"><p>Elige de dónde vienes. El mapa muestra el camino a pie hasta nuestra puerta.</p></div>
+          </header>
+
+          <div class="led casa__box"><div class="casa__in mapa">
+            <!-- mapa desenhado com os dados abertos do OpenStreetMap (ruas, prédios e distâncias reais) -->
+            <div class="mapa__view" id="casa-mapa">
+              <div class="mapa__chao">
+                <img src="../images/casa/mapa-canela.svg" width="3340" height="2160" loading="lazy" decoding="async" alt="Mapa del centro de Canela con la Central de Negócios destacada" />
+                <svg class="mapa__rotas" viewBox="0 0 3340 2160" aria-hidden="true"><path id="rota-museu" pathLength="1" d="M723.1 793.9L771.1 747.1L820.6 766L843.3 772.5L863.4 775.1L872.1 775.4L880.2 775.4L889.8 774.8L901.7 781.7L923.1 791.5L945.6 800.5L997.2 821.1L1089.6 856.4L1136.6 870.1L1152.1 873.9L1162.5 875.9L1171.1 875.4L1178 872.3L1186.5 867.1L1200.1 855.2L1212.1 849.1L1217.2 847.5L1223 847.3L1259.7 849.5L1219.1 840.1L1232.6 814.6" /><path id="rota-praca" pathLength="1" d="M2289 1114.7L2289 1114.7L2293.1 1105.1L2256.5 1098.3L2225.6 1093L2011.8 1055.2L2003.3 1053.8L1965.7 1089L1952.8 1101.1L1944.5 1110.4L1930.4 1107.3L1882.8 1095.3L1726.8 1031.8L1625.2 988.8L1619 986.2L1504.3 939.4L1394 893.6L1352 873.8L1335.3 864.8L1287.5 856.1L1259.7 849.5L1219.1 840.1L1232.6 814.6" /><path id="rota-rodoviaria" pathLength="1" d="M2162.6 1399.3L2171.5 1407.2L2210.5 1407.3L2217.3 1403.8L2217.2 1402.5L2158.5 1367.6L2167 1361.3L2150.1 1351.8L2085.4 1313.4L2071.1 1304.6L2061.6 1298.9L2044.8 1289.5L2033 1282.1L1958.9 1239L1945.5 1231.2L1933.9 1224.4L1888.6 1197.9L1862.1 1184.2L1822 1158.8L1804.2 1148.6L1762.9 1130.6L1758.9 1128.9L1671.4 1092.2L1580.3 1053.9L1560 1045.8L1511 1025.5L1455.5 1003.2L1371.2 968.4L1313.5 946.5L1289.3 933.9L1281.4 927.4L1273.8 921L1269.7 914L1267.7 907.3L1297.7 887.1L1301.9 878.2L1303.1 871.2L1300.6 866.3L1296.1 861.5L1287.5 856.1L1259.7 849.5L1219.1 840.1L1232.6 814.6" /><path id="rota-catedral" pathLength="1" d="M3105.7 1336.2L3046.8 1326.4L2991.5 1317.2L2987.6 1316.6L2982.6 1328.6L2965.5 1325.8L2969.7 1315.8L2697.4 1274.1L2678.3 1270.9L2522.3 1244.8L2467.7 1231.4L2450 1227.8L2449.4 1226.9L2447.3 1225.3L2444.5 1224.2L2441.4 1223.7L2438.1 1223.9L2435.1 1224.7L2434.1 1225.2L2403 1220.2L2377.1 1215.7L2260.9 1197.1L2236.3 1191.6L2208.3 1183.6L2203 1182.1L2197.7 1180.6L2183.2 1176.7L2134.3 1162.1L2070.2 1142.9L1994.9 1121.5L1961.8 1113.5L1956.7 1112.3L1952.2 1111.4L1944.5 1110.4L1930.4 1107.3L1882.8 1095.3L1726.8 1031.8L1625.2 988.8L1619 986.2L1504.3 939.4L1394 893.6L1352 873.8L1335.3 864.8L1287.5 856.1L1259.7 849.5L1219.1 840.1L1232.6 814.6" /></svg>
+                <div aria-hidden="true">
+                <span class="mapa__st mapa__st--perto" style="--x: 32.6; --y: 37.62; --r: 15deg">Av. Osvaldo Aranha</span>
+                <span class="mapa__st mapa__st--perto" style="--x: 41.95; --y: 37.78; --r: -35deg">Rua Getúlio Vargas</span>
+                <span class="mapa__st mapa__st--perto" style="--x: 33.33; --y: 34.48; --r: -29deg">Rua Candido Torres</span>
+                <span class="mapa__st mapa__st--perto" style="--x: 42.4; --y: 33.36; --r: 56deg">Rua Ten. Manoel Corrêa</span>
+                <span class="mapa__st mapa__st--lugar mapa__st--perto" style="--x: 26.95; --y: 46.46; --r: 0deg">Parque do Palácio</span>
+                <span class="mapa__st mapa__st--lugar mapa__st--perto" style="--x: 34.32; --y: 36.34; --r: 0deg">Hotel Serra Nevada</span>
+                <span class="mapa__st mapa__st--lugar mapa__st--perto" style="--x: 38.44; --y: 41.35; --r: 0deg">Posto Ipiranga</span>
+                <span class="mapa__st mapa__st--longe" style="--x: 83.98; --y: 62.22; --r: 9deg">Rua Felisberto Soares</span>
+                <span class="mapa__st mapa__st--longe" style="--x: 62.52; --y: 46.99; --r: 10deg">Rua Prefeito João Alfredo</span>
+                <span class="mapa__st mapa__st--longe" style="--x: 77.79; --y: 41.13; --r: -66deg">Av. Júlio de Castilhos</span>
+                <span class="mapa__st mapa__st--longe" style="--x: 49.58; --y: 53.38; --r: 23deg">Rua Danton Corrêa da Silva</span>
+                <span class="mapa__lugar" data-lugar="museu" style="--x: 21.65; --y: 36.75">Museo del Automóvil</span>
+                <span class="mapa__lugar" data-lugar="praca" style="--x: 68.53; --y: 51.61">Praça João Corrêa</span>
+                <span class="mapa__lugar" data-lugar="rodoviaria" style="--x: 64.75; --y: 64.79">Terminal de buses de Canela</span>
+                <span class="mapa__lugar" data-lugar="catedral" style="--x: 92.99; --y: 61.86">Catedral de Piedra</span>
+                  <span class="mapa__pin"><img src="../images/casa/central-de-negocios.webp" alt="" loading="lazy" decoding="async" /></span>
+                </div>
+              </div>
+              <a class="mapa__osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+            </div>
+            <div class="mapa__painel">
+              <h4>¿De dónde vienes?</h4>
+              <ul>
+                <li><button class="rota" type="button" data-rota="museu" data-de="Museu do Automóvel de Canela" aria-pressed="false"><b>Museo del Automóvil</b><span>390 m, 5 min a pie</span><em>Por Praça das Nações y Avenida Osvaldo Aranha.</em></button></li>
+                <li><button class="rota" type="button" data-rota="praca" data-de="Praça João Corrêa, Canela, RS" aria-pressed="false"><b>Praça João Corrêa, en el centro</b><span>700 m, 9 min a pie</span><em>Por Rua Prefeito João Alfredo, Rua Paul Harris y Avenida Osvaldo Aranha.</em></button></li>
+                <li><button class="rota" type="button" data-rota="rodoviaria" data-de="Estação Rodoviária de Canela, RS" aria-pressed="false"><b>Terminal de buses de Canela</b><span>810 m, 11 min a pie</span><em>Por Rua Danton Corrêa da Silva, Rua Getúlio Vargas y Avenida Osvaldo Aranha.</em></button></li>
+                <li><button class="rota" type="button" data-rota="catedral" data-de="Catedral de Pedra, Canela, RS" aria-pressed="false"><b>Catedral de Piedra</b><span>1,1 km, 15 min a pie</span><em>Por Rua Felisberto Soares, Avenida Júlio de Castilhos y Avenida Osvaldo Aranha.</em></button></li>
+              </ul>
+            </div>
+            <div class="mapa__acoes">
+              <a class="casa__go" id="mapa-go" href="https://www.google.com/maps/search/?api=1&amp;query=-29.3618891%2C-50.8200083" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" /></svg><span>Ver dónde está la Central</span></a>
+              <a class="mapa__acao" href="https://waze.com/ul?ll=-29.3618891%2C-50.8200083&amp;navigate=yes" target="_blank" rel="noopener">Ir en auto con Waze</a>
+              <a class="mapa__acao" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=-29.362235%2C-50.820138" target="_blank" rel="noopener">Ver la calle en Street View</a>
+              <button class="mapa__acao" id="mapa-copiar" type="button" data-texto="Rua Osvaldo Aranha, 570, Sala 4, Centro, Canela, RS">Copiar la dirección</button>
+            </div>
+          </div></div>
         </div>
-        </div></div>
       </section>
 
       <!-- ================= MÉTODO ================= -->

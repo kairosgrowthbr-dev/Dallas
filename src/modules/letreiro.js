@@ -4,7 +4,7 @@
  */
 export function initLetreiro({ reduceMotion = false } = {}) {
   const sign = document.getElementById('casa-sign');
-  const map = document.getElementById('casa-map');
+  const map = document.getElementById('casa-mapa');
   if (!sign || !map || reduceMotion || !('IntersectionObserver' in window)) return;
 
   // o texto inteiro continua disponível para leitores de tela
@@ -43,5 +43,5 @@ export function initLetreiro({ reduceMotion = false } = {}) {
   sign.classList.add('is-off');
   map.classList.add('is-off');
   io.observe(sign);
-  io.observe(map.parentElement); // a faixa visível; o desenho é maior que ela
+  io.observe(map);
 }

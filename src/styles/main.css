@@ -6145,7 +6145,7 @@ svg use {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(36px, 4vw, 56px) 0;
+  padding: 96px 0 clamp(56px, 6vw, 88px); /* em cima cabe a barra do menu */
   background: var(--ink-950);
   color: #fff;
 }
@@ -6157,53 +6157,75 @@ svg use {
   z-index: -1;
   background: linear-gradient(180deg, var(--ink-950), transparent 150px calc(100% - 150px), var(--ink-950));
 }
+.casa {
+  width: min(1180px, 100% - 2 * clamp(18px, 5vw, 72px));
+  margin: 0 auto;
+}
+/* título à esquerda, explicação à direita: a mesma régua nas duas partes */
+.casa__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px clamp(24px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: clamp(22px, 2.4vw, 32px);
+}
+.casa__head--mapa {
+  margin-top: clamp(64px, 7vw, 100px);
+}
 .casa__title {
-  margin: 0 20px clamp(16px, 1.8vw, 24px);
-  text-align: center;
+  margin: 0;
   font-family: var(--destaque);
   font-stretch: 125%;
-  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  font-size: clamp(2.5rem, 5.2vw, 4.4rem);
   font-weight: 800;
-  line-height: 1;
+  line-height: 0.98;
   letter-spacing: -0.045em;
   color: #fffaf0;
-  text-shadow: 0.012em 0.018em 0 #a67c34, 0.024em 0.036em 0 #6d4f1d, 0 0 0.5em rgba(255, 206, 110, 0.5);
+  text-shadow: 0.012em 0.018em 0 #a67c34, 0.024em 0.036em 0 #6d4f1d, 0 0 0.5em rgba(255, 206, 110, 0.4);
 }
-.casa__title--mapa {
-  margin-top: clamp(36px, 4vw, 52px);
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+.casa__head--mapa .casa__title {
+  font-size: clamp(2rem, 3.9vw, 3.3rem);
+}
+.casa__intro p {
+  margin: 0;
+  max-width: 34em;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.6;
+  color: #d3dfd8;
+}
+.casa__intro .casa__go {
+  display: inline-flex;
+  margin-top: 18px;
 }
 /* moldura de LED; as medidas de dentro acompanham a largura dela (cqw) */
 .casa__box {
-  width: min(960px, 100% - 2 * clamp(22px, 6vw, 80px));
-  margin: 0 auto;
   overflow: clip;
-  padding: 5px;
+  padding: 4px;
   border-radius: 30px;
   background: #1c3a29;
 }
 .casa__box::before {
-  animation-duration: 5s;
+  animation-duration: 9s;
 }
 .casa__in {
   container-type: inline-size;
   overflow: clip;
-  border-radius: 25px;
+  border-radius: 26px;
+  background: #0d1f16;
 }
-/* a luz do LED vazando para trás da moldura */
+/* uma luz só, parada, atrás da foto */
 .casa__halo {
   position: absolute;
   z-index: -1;
   left: 50%;
-  top: 50%;
-  width: min(1400px, 112vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: conic-gradient(transparent 0 6%, var(--green) 20%, transparent 34% 56%, var(--gold) 70%, transparent 84%);
-  filter: blur(46px);
-  opacity: 0.6;
-  transform: translate(-50%, -50%);
-  animation: led-run 5s linear infinite;
+  top: 60px;
+  width: min(1500px, 120vw);
+  height: 760px;
+  background:
+    radial-gradient(34% 50% at 14% 46%, var(--green), transparent),
+    radial-gradient(30% 44% at 88% 55%, var(--gold), transparent);
+  opacity: 0.3;
+  transform: translateX(-50%);
 }
 /* fachos que cruzam o fundo e passam por trás da moldura */
 .casa__luzes i {
@@ -6230,11 +6252,15 @@ svg use {
     transform: translateX(100vw);
   }
 }
+.where > .casa__luzes i:nth-child(1) { --t: 260px; --d: 11s; }
+.where > .casa__luzes i:nth-child(2) { --t: 560px; --d: 14s; }
+
+/* a casa: foto inteira da fachada e a ficha do lugar logo abaixo */
 .casa__banner {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: clamp(270px, 36cqw, 345px);
+  aspect-ratio: 2.2;
   overflow: clip;
   isolation: isolate;
 }
@@ -6245,26 +6271,26 @@ svg use {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 0;
-  filter: brightness(1.16) contrast(1.05) saturate(1.15);
+  object-position: 50% 30%;
+  filter: brightness(1.14) contrast(1.05) saturate(1.12);
 }
-/* a fachada fica clara; só o canto do letreiro escurece, para as letras acenderem */
+/* só o canto do letreiro escurece, para as letras acenderem */
 .casa__banner::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(72% 78% at 12% 100%, rgba(6, 13, 10, 0.94) 30%, rgba(6, 13, 10, 0.78) 58%, transparent 100%);
+  background: radial-gradient(70% 66% at 10% 100%, rgba(6, 13, 10, 0.94) 30%, rgba(6, 13, 10, 0.76) 56%, transparent 100%);
 }
 .casa__text {
   max-width: 66cqw;
-  padding: 0 clamp(20px, 4cqw, 48px) clamp(26px, 3cqw, 38px);
+  padding: 0 clamp(20px, 3.4cqw, 40px) clamp(24px, 3cqw, 36px);
   font-family: var(--destaque);
   font-stretch: 125%;
 }
 .casa__sign {
   margin: 0.14em 0 0.2em;
-  font-size: clamp(2.2rem, 5.2cqw, 4.4rem);
+  font-size: clamp(2.1rem, 4.9cqw, 3.7rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.045em;
@@ -6323,106 +6349,37 @@ svg use {
   color: #fff;
 }
 
-/* mapa: o desenho é maior que a faixa e fica preso pelo alfinete */
-.casa__local {
-  position: relative;
-  height: 290px;
-  overflow: clip;
-  background: #ece9e1;
+.casa__ficha {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1.2fr 0.75fr;
+  margin: 0;
+  padding: clamp(20px, 2.2cqw, 28px) 0;
 }
-.casa__map {
-  --w: max(100cqw, 1100px);
-  position: absolute;
-  top: calc(50% + 24px);
-  right: 0;
-  width: var(--w);
-  aspect-ratio: 1600 / 620;
-  translate: 0 -50%;
+.casa__ficha > div {
+  padding: 0 clamp(16px, 2.2cqw, 26px);
 }
-.casa__map > img {
-  display: block;
-  width: 100%;
-  height: 100%;
+.casa__ficha > div + div {
+  border-left: 1px solid rgba(214, 180, 106, 0.28);
 }
-.casa__st {
-  position: absolute;
-  left: calc(var(--x) * 1%);
-  top: calc(var(--y) * 1%);
-  translate: -50% -50%;
-  rotate: var(--r, 0deg);
-  font-size: 12.5px;
-  font-weight: 700;
-  line-height: 1;
-  white-space: nowrap;
-  color: #5d5a50;
-  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
+.casa__ficha dt {
+  font-size: 14px;
+  color: var(--gold-2);
 }
-.casa__st--lugar {
-  color: #2f3b35;
-}
-.casa__pin {
-  position: absolute;
-  left: 63.4%;
-  top: 43.5%;
-  width: 118px;
-  padding: 10px 13px;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 0 0 3px var(--gold), 0 22px 34px -12px rgba(50, 38, 10, 0.55);
-  transform: translate(-50%, calc(-100% - 22px));
-}
-.casa__pin img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-.casa__pin::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: calc(100% + 2px);
-  width: 26px;
-  height: 26px;
-  translate: -50% 0;
-  background: var(--gold);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-.casa__map.is-off .casa__pin {
-  opacity: 0;
-  transform: translate(-50%, calc(-100% - 150px));
-}
-.casa__map.is-on .casa__pin {
-  transition: transform 0.75s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.25s;
-}
-.casa__card {
-  position: absolute;
-  top: 50%;
-  left: clamp(20px, 4cqw, 48px);
-  width: min(300px, 100% - 40px);
-  translate: 0 -50%;
-  padding: 18px 18px 22px;
-  border-radius: 24px;
-  color: #fff;
-  background: #0d1f16;
-  box-shadow: 0 34px 60px -26px rgba(20, 26, 12, 0.75);
-}
-.casa__card address {
+.casa__ficha dd {
   display: grid;
   gap: 4px;
-  font-style: normal;
-  font-size: 15.5px;
-  line-height: 1.5;
-  color: #c9d8cf;
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: #bccdc3;
 }
-.casa__card strong {
-  margin-bottom: 8px;
+.casa__ficha b {
   font-family: var(--destaque);
-  font-stretch: 125%;
-  font-size: 1.3rem;
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font-stretch: 110%;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
   color: #fff;
 }
 .casa__go {
@@ -6430,11 +6387,11 @@ svg use {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 18px;
-  padding: 16px 18px;
+  padding: 15px 20px;
   border-radius: 14px;
   font-size: 16px;
   font-weight: 800;
+  line-height: 1.25;
   text-decoration: none;
   color: #2b1f05;
   background: linear-gradient(180deg, var(--gold-2), var(--gold));
@@ -6455,67 +6412,352 @@ svg use {
   height: 21px;
   fill: currentColor;
 }
-.casa__osm {
+
+/* mapa: src/modules/mapa.js move o desenho (3340 x 2160) como uma câmera */
+@property --z {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 1.7;
+}
+.mapa {
+  position: relative;
+}
+.mapa__view {
+  position: relative;
+  height: 560px;
+  overflow: clip;
+  background: #ece9e1;
+}
+.mapa__chao {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3340px;
+  height: 2160px;
+  transform-origin: 0 0;
+  transform: translate(-1420px, -1110px) scale(1.7);
+}
+.mapa__chao.is-viva {
+  transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1), --z 1.2s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.mapa__chao > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.mapa__rotas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mapa__rotas path {
+  fill: none;
+  stroke: #1d6b3a;
+  stroke-width: calc(8px / var(--z));
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  visibility: hidden;
+}
+.mapa__rotas .is-on {
+  visibility: visible;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1.5s 0.7s cubic-bezier(0.5, 0, 0.3, 1);
+}
+/* nomes e alfinetes ficam do mesmo tamanho em qualquer aproximação */
+.mapa__st,
+.mapa__lugar {
+  position: absolute;
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  translate: -50% -50%;
+  rotate: var(--r, 0deg);
+  scale: calc(1 / var(--z));
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  color: #57544a;
+  text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff;
+  transition: opacity 0.4s;
+}
+.mapa__st--lugar {
+  color: #2f3b35;
+}
+.mapa__view.is-longe .mapa__st--perto,
+.mapa__view:not(.is-longe) .mapa__st--longe {
+  opacity: 0;
+}
+.mapa__lugar {
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #fff;
+  text-shadow: none;
+  background: #123a22;
+  opacity: 0;
+}
+.mapa__lugar::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 14px;
+  height: 8px;
+  translate: -50% -1px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+/* o da Catedral fica na ponta do mapa: abre para a esquerda */
+.mapa__lugar[data-lugar="catedral"] {
+  translate: calc(-100% + 20px) -100%;
+  transform-origin: calc(100% - 20px) 100%;
+}
+.mapa__lugar[data-lugar="catedral"]::after {
+  left: calc(100% - 20px);
+}
+.mapa__lugar.is-on {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+.mapa__pin {
+  position: absolute;
+  left: 37.72%;
+  top: calc(37.04% - 12px);
+  width: 124px;
+  padding: 10px 13px;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--gold), 0 22px 34px -12px rgba(50, 38, 10, 0.55);
+  translate: -50% -100%;
+  scale: calc(1 / var(--z));
+  transform-origin: 50% 100%;
+  transform: translateY(-26px);
+}
+.mapa__pin img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mapa__pin::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  width: 26px;
+  height: 24px;
+  translate: -50% 0;
+  background: var(--gold);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.mapa__view.is-off .mapa__pin {
+  opacity: 0;
+  transform: translateY(-160px);
+}
+.mapa__view.is-on .mapa__pin {
+  transition: transform 0.75s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.25s;
+}
+.mapa__osm {
   position: absolute;
   right: 8px;
-  bottom: 6px;
-  padding: 2px 6px;
+  bottom: 8px;
+  padding: 3px 7px;
   border-radius: 4px;
   font-size: 11px;
-  color: #5d5a50;
-  background: rgba(255, 255, 255, 0.75);
+  color: #57544a;
+  background: rgba(255, 255, 255, 0.8);
   text-decoration: none;
 }
-@media (max-width: 860px) {
-  .casa__local {
-    height: auto;
-    padding-top: 230px;
-    background: #0d1f16;
+.mapa__painel {
+  position: absolute;
+  left: 22px;
+  top: 22px;
+  width: 340px;
+  padding: 22px 12px 12px;
+  border-radius: 22px;
+  color: #fff;
+  background: #0d1f16;
+  box-shadow: 0 34px 60px -26px rgba(20, 26, 12, 0.75);
+}
+.mapa__painel h4 {
+  margin: 0 12px 12px;
+  font-family: var(--destaque);
+  font-stretch: 125%;
+  font-size: 1.28rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.mapa__painel ul {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.rota {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 13px 14px;
+  border: 0;
+  border-radius: 13px;
+  text-align: left;
+  font: 500 14px/1.4 var(--sans);
+  color: #bccdc3;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.rota b {
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+}
+.rota em {
+  display: none;
+  margin-top: 4px;
+  font-style: normal;
+}
+.rota:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.rota[aria-pressed='true'] {
+  color: #3d2e0c;
+  background: var(--gold-2);
+}
+.rota[aria-pressed='true'] b {
+  color: #1d1505;
+}
+.rota[aria-pressed='true'] em {
+  display: block;
+}
+.mapa__acoes {
+  display: grid;
+  grid-template-columns: 1.15fr repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 20px 22px 26px;
+}
+.mapa__acao {
+  display: grid;
+  place-items: center;
+  padding: 14px 12px;
+  border: 1px solid rgba(214, 180, 106, 0.45);
+  border-radius: 14px;
+  text-align: center;
+  font: 700 15px/1.3 var(--sans);
+  text-decoration: none;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.mapa__acao:hover {
+  background: rgba(214, 180, 106, 0.16);
+}
+@media (max-width: 1080px) {
+  .is-longe .mapa__pin {
+    width: 76px;
+    padding: 7px 9px;
+    border-radius: 13px;
   }
-  .casa__map {
-    --w: 960px;
-    top: -24px;
-    right: auto;
-    left: calc(50% - 0.634 * var(--w));
-    translate: none;
+  .casa__head {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .casa__card {
-    position: relative;
-    top: auto;
-    left: auto;
-    width: 100%;
-    translate: none;
+  .casa__ficha {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 26px;
+  }
+  .casa__ficha > div:nth-child(3) {
+    border-left: 0;
+  }
+  .mapa__view {
+    height: 400px;
+  }
+  .mapa__painel {
+    position: static;
+    width: auto;
+    padding: 24px 12px 0;
     border-radius: 0;
-    padding: 28px 20px 36px;
-    text-align: center;
     box-shadow: none;
   }
-  .casa__osm {
-    top: 204px;
-    bottom: auto;
-  }
-  .casa__pin {
-    width: 104px;
+  .mapa__acoes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 700px) {
   .casa__banner {
-    height: min(108vw, 440px);
+    aspect-ratio: 0.82;
+  }
+  .casa__banner::after {
+    background: linear-gradient(180deg, transparent 46%, rgba(6, 13, 10, 0.8) 66%, rgba(6, 13, 10, 0.95) 100%);
   }
   .casa__text {
     max-width: none;
   }
-  .casa__banner::after {
-    background: linear-gradient(180deg, transparent 46%, rgba(6, 13, 10, 0.8) 64%, rgba(6, 13, 10, 0.95) 100%);
+  .casa__intro .casa__go {
+    display: flex;
+  }
+  .casa__ficha {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding: 8px 20px;
+  }
+  .casa__ficha > div {
+    padding: 16px 0;
+  }
+  .casa__ficha > div + div {
+    border-left: 0;
+    border-top: 1px solid rgba(214, 180, 106, 0.28);
+  }
+  .mapa__view {
+    height: 300px;
+  }
+  .mapa__view:not(.is-longe) .mapa__pin {
+    width: 100px;
+  }
+  /* tela estreita: os nomes abrem para dentro do mapa e as ruas distantes somem */
+  .mapa__lugar {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .mapa__lugar[data-lugar="museu"] {
+    translate: -24px -100%;
+    transform-origin: 24px 100%;
+  }
+  .mapa__lugar[data-lugar="museu"]::after {
+    left: 24px;
+  }
+  .mapa__lugar:is([data-lugar="praca"], [data-lugar="rodoviaria"]) {
+    translate: calc(-100% + 20px) -100%;
+    transform-origin: calc(100% - 20px) 100%;
+  }
+  .mapa__lugar:is([data-lugar="praca"], [data-lugar="rodoviaria"])::after {
+    left: calc(100% - 20px);
+  }
+  .mapa__view.is-longe .mapa__st--longe {
+    opacity: 0;
+  }
+  .mapa__acoes {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .led::before,
-  .casa__halo {
+  .led::before {
     animation: none;
   }
   .casa__luzes {
     display: none;
+  }
+  .mapa__chao.is-viva,
+  .mapa__rotas .is-on {
+    transition: none;
   }
 }
 
