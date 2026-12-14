@@ -59,11 +59,11 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="./assets/inicio-DHM7aGU0.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/claro-DzumLpYb.js">
-    <link rel="modulepreload" crossorigin href="./assets/apps-xdtplGlY.js">
-    <link rel="stylesheet" crossorigin href="./assets/claro-qveopF91.css">
-    <link rel="stylesheet" crossorigin href="./assets/inicio-4GdxVt3-.css">
+    <script type="module" crossorigin src="./assets/inicio-B-XQMIGz.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/claro-D7hoq_w6.js">
+    <link rel="modulepreload" crossorigin href="./assets/apps-BpERPznC.js">
+    <link rel="stylesheet" crossorigin href="./assets/claro-BlXiBKR3.css">
+    <link rel="stylesheet" crossorigin href="./assets/inicio-C3SUN-Uw.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -161,6 +161,7 @@
           <a class="hero__toque" id="hero-toque" href="#diagnostico" data-diag tabindex="-1" aria-hidden="true" hidden></a>
         </div>
         <button class="hero__som" id="hero-som" type="button" aria-pressed="false" aria-label="Som do vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5Z" /><path class="onda" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.5a7.8 7.8 0 0 1 0 11" /><path class="mudo" d="m15.5 9.5 5 5m0-5-5 5" /></svg></button>
+        <button class="hero__ver" id="hero-ver" type="button"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></i>Ver o vídeo</button>
         <div class="hero__content" id="hero-content">
           <h1 class="hero__title">
             <span class="mask"><span class="hero-rise light">Criamos</span></span>
@@ -175,6 +176,12 @@
             <p class="hero__note hero-fade" style="--d: 0.8s">9 perguntas rápidas · resposta no seu WhatsApp</p>
           </div>
         </div>
+        <!-- o vídeo inteiro, com som e controles; no celular ele abre em tela cheia -->
+        <dialog class="cine" id="cine" aria-label="Vídeo de apresentação da Dalas">
+          <canvas class="cine__luz" width="32" height="18" aria-hidden="true"></canvas>
+          <video controls preload="none" poster="./media/inicio/abertura.webp"></video>
+          <button class="cine__x" type="button" aria-label="Fechar"><svg aria-hidden="true"><use href="#i-x" /></svg></button>
+        </dialog>
       </section>
 
       <!-- quem somos, logo acima da faixa -->
@@ -417,19 +424,16 @@
       </section>
 
       <!-- ================= VÍDEOS DE CLIENTES ================= -->
-      <section class="provas" id="depoimentos" aria-labelledby="provas-title">
+      <section class="provas" id="depoimentos" aria-labelledby="provas-title" data-escuro>
+        <!-- o fundo: fachos de luz que balançam e pontos de luz subindo (src/modules/vitrine.js) -->
+        <div class="provas__luz" aria-hidden="true"><i></i><i></i><i></i><i></i><canvas id="provas-pontos"></canvas></div>
         <div class="wrap">
           <h2 class="impacto" id="provas-title" data-rise>Quem já fechou <span class="assinatura">com a gente</span></h2>
-          <!-- uma porta por cliente: coloque o caminho do vídeo em data-video (ex.: ./media/clientes/sigemec.mp4), de preferência em pé (9:16) -->
+          <p class="provas__sub">Em vídeo, o cliente conta como foi.</p>
+          <!-- uma vitrine por cliente: coloque o caminho do vídeo em data-video (ex.: ./media/clientes/sigemec.mp4), de preferência em pé (9:16) -->
           <ul class="empresas">
-            <li class="empresa empresa--sigemec is-on">
-              <button class="empresa__abre" type="button" aria-label="Sigemec Group"></button>
+            <li class="empresa empresa--sigemec">
               <img class="empresa__logo" src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" />
-              <div class="empresa__fala">
-                <h3>Já fechamos com uma das maiores empresas do Brasil.</h3>
-                <p>Em vídeo, o cliente conta como foi.</p>
-                <button class="btn btn--ouro" type="button" data-open="case-dialog">Ver o que criamos para eles</button>
-              </div>
               <div class="empresa__cel">
                 <button class="vid" type="button" data-video="" aria-label="Vídeo: Sigemec Group">
                   <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -437,14 +441,13 @@
                   <span class="vid__soon">Vídeo em breve</span>
                 </button>
               </div>
+              <div class="empresa__fala">
+                <h3>Já fechamos com uma das maiores empresas do Brasil.</h3>
+                <button class="btn btn--ouro" type="button" data-open="case-dialog">Ver o que criamos para eles</button>
+              </div>
             </li>
             <li class="empresa empresa--dragao">
-              <button class="empresa__abre" type="button" aria-label="Black Dragon Suplementos"></button>
               <img class="empresa__logo" src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" loading="lazy" />
-              <div class="empresa__fala">
-                <h3>A Black Dragon Suplementos também fechou com a Dalas.</h3>
-                <p>Em vídeo, o cliente conta como foi.</p>
-              </div>
               <div class="empresa__cel">
                 <button class="vid" type="button" data-video="" aria-label="Vídeo: Black Dragon Suplementos">
                   <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -452,20 +455,21 @@
                   <span class="vid__soon">Vídeo em breve</span>
                 </button>
               </div>
+              <div class="empresa__fala">
+                <h3>A Black Dragon Suplementos também fechou com a Dalas.</h3>
+              </div>
             </li>
             <li class="empresa empresa--central">
-              <button class="empresa__abre" type="button" aria-label="Central de Negócios"></button>
               <img class="empresa__logo" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" loading="lazy" />
-              <div class="empresa__fala">
-                <h3>A Central de Negócios é cliente e divide a casa com a gente.</h3>
-                <p>Em vídeo, o cliente conta como foi.</p>
-              </div>
               <div class="empresa__cel">
                 <button class="vid" type="button" data-video="" aria-label="Vídeo: Central de Negócios">
                   <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
                   <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
                   <span class="vid__soon">Vídeo em breve</span>
                 </button>
+              </div>
+              <div class="empresa__fala">
+                <h3>A Central de Negócios é cliente e divide a casa com a gente.</h3>
               </div>
             </li>
           </ul>

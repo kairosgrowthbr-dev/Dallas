@@ -127,6 +127,127 @@ body {
   outline-color: var(--gold-2);
 }
 
+/* ---------- abertura: o botão de ver o vídeo inteiro e a sala de cinema ---------- */
+.hero__ver {
+  --botao: clamp(52px, 4.5vw, 72px);
+  position: absolute;
+  z-index: 3;
+  right: 86px;
+  bottom: calc(var(--botao) * 2 + 99px); /* logo acima dos dois botões */
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 22px 0 6px;
+  border: 1px solid rgba(241, 220, 166, 0.6);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 16px;
+  color: #fff;
+  background: rgba(8, 13, 28, 0.66);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.hero__ver:hover {
+  background: rgba(8, 13, 28, 0.95);
+}
+.hero__ver i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #2b1f05;
+  background: linear-gradient(180deg, #fff0c2, #e9c368 60%, #d9ad4c);
+}
+.hero__ver i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #f1dca6;
+  border-radius: 50%;
+  animation: pulsa 2.6s ease-out infinite;
+}
+.hero__ver svg {
+  width: 20px;
+  fill: currentColor;
+}
+.cine {
+  width: min(1280px, 94vw, 142dvh);
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+}
+.cine[open] {
+  animation: cine 0.6s var(--ease);
+}
+@keyframes cine {
+  from {
+    opacity: 0;
+    scale: 0.86;
+  }
+}
+.cine::backdrop {
+  background: rgba(4, 8, 22, 0.94);
+}
+.cine video {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 22px;
+  background: #000;
+  box-shadow: 0 0 0 1px rgba(241, 220, 166, 0.5), 0 50px 120px -30px #000;
+}
+.cine video:fullscreen {
+  border-radius: 0;
+}
+.cine__luz {
+  position: absolute;
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  filter: blur(50px) saturate(1.5);
+  opacity: 0.75;
+}
+.cine__x {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 12px);
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  color: #2b1f05;
+  background: #f1dca6;
+  cursor: pointer;
+}
+.cine__x svg {
+  width: 24px;
+  height: 24px;
+}
+@media (max-width: 900px) {
+  /* no celular o botão fica em cima do vídeo, ao lado do som */
+  .hero__ver {
+    --video: 56.25vw;
+    top: calc(88px + var(--video) - 68px);
+    right: 72px;
+    bottom: auto;
+  }
+}
+@media (max-width: 600px) {
+  .hero__ver {
+    --video: 81.3vw;
+  }
+}
+
 /* ---------- faixa dos serviços, logo depois do vídeo ---------- */
 .channels {
   border: 0;

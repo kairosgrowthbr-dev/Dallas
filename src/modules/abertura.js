@@ -2,6 +2,8 @@
  * Abertura: o vídeo manda no resto. A palavra dourada do título troca junto com as
  * cenas, o título dá lugar à frase do vídeo que passa no mesmo canto e, no celular,
  * a luz do fundo acompanha as cores do vídeo.
+ * O vídeo tenta começar com som. Os navegadores só deixam isso depois de um toque na página;
+ * quando recusam, ele começa mudo e o som entra sozinho no primeiro toque, clique ou tecla.
  */
 
 /* [segundo do vídeo, posição da palavra em #hero-rot]
@@ -63,10 +65,28 @@ export function initAbertura({ reduceMotion = false, lowPower = false } = {}) {
     if (video.readyState > 1 && tecido.offsetParent) luz.drawImage(video, 0, 0, 32, 18);
   };
 
+  let querSom = true; // vira falso quando a pessoa desliga o som pelo botão
+  const mudo = (sim) => {
+    video.muted = sim;
+    som.setAttribute('aria-pressed', String(!sim));
+  };
+  const toca = async () => {
+    mudo(!querSom);
+    try {
+      await video.play();
+    } catch (e) {
+      // NotAllowedError: o navegador ainda não deixa tocar com som
+      if (e.name !== 'NotAllowedError' || video.muted) return;
+      mudo(true);
+      video.play().catch(() => {});
+    }
+  };
   som.addEventListener('click', () => {
-    video.muted = !video.muted;
-    som.setAttribute('aria-pressed', String(!video.muted));
-    if (video.paused) video.play().catch(() => {});
+    querSom = video.muted;
+    toca();
+  });
+  const cine = initCine(video, () => {
+    if (visivel && !reduceMotion) toca();
   });
   if (reduceMotion) {
     video.addEventListener('loadeddata', ilumina, { once: true });
@@ -100,7 +120,54 @@ export function initAbertura({ reduceMotion = false, lowPower = false } = {}) {
 
   new IntersectionObserver(([e]) => {
     visivel = e.isIntersecting;
-    if (visivel) video.play().catch(() => {});
+    if (visivel && !cine.open) toca();
     else video.pause();
   }).observe(hero);
+
+  // o primeiro toque em qualquer lugar liga o som (os dois botões do vídeo cuidam do deles)
+  const gestos = ['pointerup', 'keydown'];
+  const primeiro = (e) => {
+    if (e.key === 'Tab' || e.key === 'Escape') return;
+    gestos.forEach((g) => removeEventListener(g, primeiro, true));
+    if (e.target.closest?.('#hero-som, #hero-ver')) return;
+    if (querSom && video.muted && visivel && !cine.open) toca();
+  };
+  gestos.forEach((g) => addEventListener(g, primeiro, true));
+}
+
+/** "Ver o vídeo": abre o vídeo inteiro, do começo, com som, controles e a luz dele em volta. */
+function initCine(fundo, aoFechar) {
+  const cine = document.getElementById('cine');
+  const filme = cine.querySelector('video');
+  const luz = cine.querySelector('canvas').getContext('2d');
+  const brilha = () => {
+    if (filme.paused || !cine.open) return;
+    luz.drawImage(filme, 0, 0, 32, 18);
+    setTimeout(brilha, 120);
+  };
+  filme.addEventListener('playing', brilha);
+
+  document.getElementById('hero-ver').addEventListener('click', () => {
+    fundo.pause();
+    if (!filme.src) filme.src = fundo.currentSrc || fundo.querySelector('source:last-of-type').src;
+    filme.currentTime = 0;
+    cine.showModal();
+    filme.play().catch(() => {});
+    // no celular, tela cheia e deitado quando o aparelho deixa (o iPhone já faz isso sozinho)
+    if (matchMedia('(max-width: 900px) and (pointer: coarse)').matches && filme.requestFullscreen) {
+      filme.requestFullscreen().then(() => screen.orientation?.lock?.('landscape')).catch(() => {});
+    }
+  });
+  cine.addEventListener('click', (e) => {
+    if (e.target === cine || e.target.closest('.cine__x')) cine.close();
+  });
+  cine.addEventListener('close', () => {
+    filme.pause();
+    aoFechar();
+  });
+  filme.addEventListener('ended', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    cine.close();
+  });
+  return cine;
 }

@@ -1,6 +1,6 @@
 /**
- * "Quem já fechou com a gente": uma porta por empresa. Tocar numa porta abre ela e fecha as outras.
- * Porta com data-video preenchido toca sem som enquanto está na tela e abre grande, com som, ao tocar.
+ * "Quem já fechou com a gente": uma vitrine por empresa, lado a lado, com pontos de luz subindo no fundo.
+ * Celular com data-video preenchido toca sem som enquanto está na tela e abre grande, com som, ao tocar.
  * [data-open="id"] abre a janela com o que foi criado para o cliente.
  */
 export function initVitrine({ reduceMotion = false } = {}) {
@@ -8,14 +8,6 @@ export function initVitrine({ reduceMotion = false } = {}) {
   if (!root) return;
   const videoDialog = root.querySelector('#video-dialog');
   const player = videoDialog.querySelector('video');
-  const empresas = [...root.querySelectorAll('.empresa')];
-
-  // o celular da porta fechada é só desenho: quem recebe o toque e o foco é a porta
-  const abre = (aberta) => empresas.forEach((el) => {
-    const on = el === aberta;
-    el.classList.toggle('is-on', on);
-    el.querySelector('.vid').tabIndex = on ? 0 : -1;
-  });
 
   const seen = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -24,14 +16,8 @@ export function initVitrine({ reduceMotion = false } = {}) {
       else video.pause();
     });
   });
-
-  empresas.forEach((el) => {
-    const button = el.querySelector('.vid');
+  root.querySelectorAll('.vid').forEach((button) => {
     const src = button.dataset.video;
-    el.querySelector('.empresa__abre').addEventListener('click', () => {
-      abre(el);
-      button.focus({ preventScroll: true });
-    });
     if (!src) return;
     const preview = document.createElement('video');
     Object.assign(preview, { src, muted: true, loop: true, playsInline: true, preload: 'metadata' });
@@ -44,7 +30,6 @@ export function initVitrine({ reduceMotion = false } = {}) {
       player.play().catch(() => {});
     });
   });
-  abre(empresas[0]);
   videoDialog.addEventListener('close', () => player.pause());
 
   root.querySelectorAll('[data-open]').forEach((button) => {
@@ -56,4 +41,42 @@ export function initVitrine({ reduceMotion = false } = {}) {
       if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
     });
   });
+  if (!reduceMotion) pontos(root.querySelector('#provas-pontos'));
+}
+
+/** Pontos de luz azuis, dourados e verdes que sobem devagar; só se mexem com a seção na tela. */
+function pontos(tela) {
+  const ctx = tela.getContext('2d');
+  const cores = ['#ffffff', '#bcd2ff', '#f1dca6', '#8ff0b4'];
+  const lista = Array.from({ length: 70 }, (_, i) => ({
+    x: Math.random(), y: Math.random(), r: 1 + Math.random() * 3.2, v: 0.02 + Math.random() * 0.05, f: Math.random() * 6.3, cor: cores[i % 4],
+  }));
+  let visto = false;
+  let antes = 0;
+  const quadro = (agora) => {
+    if (!visto) return;
+    const dt = Math.min(0.05, (agora - antes) / 1000);
+    antes = agora;
+    const { width: w, height: h } = tela;
+    ctx.clearRect(0, 0, w, h);
+    lista.forEach((p) => {
+      p.y -= p.v * dt;
+      if (p.y < -0.02) p.y = 1.02;
+      ctx.globalAlpha = 0.35 + 0.35 * Math.sin(agora / 900 + p.f);
+      ctx.fillStyle = p.cor;
+      ctx.beginPath();
+      ctx.arc((p.x + Math.sin(agora / 4000 + p.f) * 0.012) * w, p.y * h, p.r, 0, 7);
+      ctx.fill();
+    });
+    requestAnimationFrame(quadro);
+  };
+  new IntersectionObserver(([e]) => {
+    const era = visto;
+    visto = e.isIntersecting;
+    if (!visto || era) return;
+    tela.width = tela.clientWidth;
+    tela.height = tela.clientHeight;
+    antes = performance.now();
+    requestAnimationFrame(quadro);
+  }).observe(tela);
 }
