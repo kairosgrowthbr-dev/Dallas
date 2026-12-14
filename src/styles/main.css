@@ -5994,7 +5994,7 @@ svg use {
   mask: linear-gradient(180deg, transparent, #000 220px calc(100% - 220px), transparent);
 }
 
-/* ---------- Nossa Casa: a fachada e a igreja de Canela, lado a lado ---------- */
+/* ---------- Nossa Casa: a fachada e, ao lado dela, onde fica ---------- */
 .casa__par {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6041,29 +6041,29 @@ svg use {
 }
 .casa__lugar {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
 }
 /* a foto se desfaz no azul do cartão, onde começa o texto */
 .casa__photo {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 60cqw;
+  aspect-ratio: 1.55;
   object-fit: cover;
   object-position: 50% 20%;
-  -webkit-mask: linear-gradient(180deg, #000 68%, transparent);
-  mask: linear-gradient(180deg, #000 68%, transparent);
+  -webkit-mask: linear-gradient(90deg, #000 76%, transparent);
+  mask: linear-gradient(90deg, #000 76%, transparent);
 }
 .casa__text {
   position: relative;
-  margin-top: -34px;
-  padding: 0 clamp(20px, 5.4cqw, 32px) clamp(22px, 5.4cqw, 32px);
+  padding: 24px clamp(20px, 3.4cqw, 40px) 24px 8px;
 }
 .casa__sign {
   margin: 0;
   font-family: var(--destaque);
   font-stretch: 125%;
-  font-size: clamp(1.5rem, 5.6cqw, 2rem);
+  font-size: clamp(1.5rem, 3.1cqw, 2.25rem);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.04em;
@@ -6137,35 +6137,107 @@ svg use {
   fill: currentColor;
 }
 
-/* Canela: a catedral na frente do nome da cidade; as luzes da torre trocam
-   de cor sozinhas e o letreiro acompanha (src/modules/canela.js) */
+/* ---------- Serra Gaúcha: texto de um lado, a igreja de Canela do outro ----------
+   a foto fica numa janela em arco, como as da catedral, e o nome da cidade passa
+   atrás da torre; as luzes trocam de cor sozinhas (src/modules/canela.js) */
 @property --luz {
   syntax: '<color>';
   inherits: true;
   initial-value: #ffcf5a;
 }
-.canela {
-  display: grid;
-  align-items: end;
-  min-height: 600px;
-  isolation: isolate;
-  background: linear-gradient(180deg, #00163f, #001333 70%, #050d27);
+.serra {
+  position: relative;
+  overflow: clip;
+  padding: clamp(64px, 7vw, 100px) 0;
+  background:
+    radial-gradient(40% 60% at 78% 45%, rgba(63, 125, 255, 0.24), transparent),
+    radial-gradient(36% 50% at 8% 90%, rgba(214, 180, 106, 0.14), transparent),
+    var(--ink-950);
   color: #fff;
+}
+.serra__in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 80px);
+  width: min(1180px, 100% - 2 * clamp(18px, 5vw, 72px));
+  margin: 0 auto;
+}
+.serra__asa {
+  display: block;
+  width: 58px;
+  height: auto;
+  margin-bottom: 18px;
+  filter: drop-shadow(0 0 16px rgba(255, 206, 110, 0.5));
+  animation: canela-voa 5s ease-in-out infinite alternate;
+}
+@keyframes canela-voa {
+  from { translate: 0 -3px; rotate: -3deg; }
+  to { translate: 0 4px; rotate: 2deg; }
+}
+.serra__title {
+  margin: 0 0 22px;
+  font-family: var(--impacto);
+  font-size: clamp(1.8rem, 3.2vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+.serra .assinatura {
+  color: var(--gold-2);
+  font-size: 1.9em;
+  white-space: nowrap;
+}
+.serra__texto p {
+  margin: 0 0 14px;
+  max-width: 34em;
+  font-size: clamp(1rem, 1.3vw, 1.14rem);
+  line-height: 1.65;
+  color: #d1d5e1;
+}
+.serra__texto p b {
+  color: var(--gold-2);
+}
+.canela {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  height: clamp(440px, 46vw, 620px);
+  --alto: clamp(440px, 46vw, 620px);
   transition: --luz 1.4s ease;
 }
 .canela[data-luz='azul'] { --luz: #5aa2ff; }
 .canela[data-luz='verde'] { --luz: #4fe08a; }
 .canela[data-luz='rosa'] { --luz: #ff5ae0; }
-/* a torre fica a 54,5% da foto: é ela que vai para o meio do cartão */
-.canela__foto {
-  --s: 106cqw;
+.canela__arco {
   position: absolute;
-  top: -7cqw;
-  left: calc(50% - var(--s) * 0.545);
-  width: var(--s);
-  height: var(--s);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  z-index: 0;
+  inset: 0;
+  width: calc(var(--alto) * 0.7);
+  margin-inline: auto;
+  overflow: clip;
+  border-radius: 999px 999px 28px 28px;
+}
+/* o fio de luz em volta da janela acompanha a cor da torre */
+.canela::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -9px 0;
+  width: calc(var(--alto) * 0.7 + 18px);
+  margin-inline: auto;
+  border: 2px solid var(--luz);
+  border-radius: 999px 999px 36px 36px;
+  box-shadow: 0 0 46px -6px var(--luz), inset 0 0 26px -10px var(--luz);
+}
+/* a torre fica a 54,5% da foto: é ela que vai para o meio da janela */
+.canela__foto {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--alto) * 0.545);
+  width: var(--alto);
+  height: var(--alto);
 }
 .canela__foto img {
   position: absolute;
@@ -6173,8 +6245,6 @@ svg use {
   width: 100%;
   height: 100%;
   opacity: 0;
-  -webkit-mask: linear-gradient(180deg, transparent, #000 8%, #000 70%, transparent);
-  mask: linear-gradient(180deg, transparent, #000 8%, #000 70%, transparent);
 }
 .canela__foto img.prev {
   z-index: 1;
@@ -6185,8 +6255,10 @@ svg use {
   opacity: 1;
   transition: opacity 1.4s ease;
 }
-.canela__foto--torre {
+.canela__arco--torre {
   z-index: 2;
+}
+.canela__arco--torre .canela__foto {
   -webkit-mask: url(/images/canela/torre.webp) center / 100% 100% no-repeat;
   mask: url(/images/canela/torre.webp) center / 100% 100% no-repeat;
 }
@@ -6194,15 +6266,15 @@ svg use {
 .canela__word {
   position: absolute;
   z-index: 1;
-  top: 26cqw;
+  top: calc(var(--alto) * 0.31);
   left: 0;
   right: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10.5cqw;
+  gap: calc(var(--alto) * 0.11);
   margin: 0;
   font-family: var(--impacto);
-  font-size: 17.8cqw;
+  font-size: min(18cqw, var(--alto) * 0.175);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -6231,41 +6303,36 @@ svg use {
   50% { opacity: 0.35; }
   100% { opacity: 1; }
 }
-.canela__textos {
-  position: relative;
+/* Gramado: uma janela menor, com a igreja de lá em vídeo */
+.gramado {
+  position: absolute;
   z-index: 3;
-  display: grid;
-  justify-items: center;
-  padding: 70px clamp(18px, 5.4cqw, 32px) clamp(22px, 5.4cqw, 32px);
-  background:
-    radial-gradient(90px 70px at 50% 92px, rgba(3, 9, 30, 0.85) 30%, transparent),
-    linear-gradient(180deg, transparent, rgba(3, 9, 30, 0.86) 40%);
-  text-align: center;
-}
-.canela__asa {
-  width: 50px;
-  height: auto;
-  margin-bottom: 8px;
-  filter: brightness(1.25) drop-shadow(0 0 12px color-mix(in srgb, var(--luz) 70%, transparent));
-  animation: canela-voa 5s ease-in-out infinite alternate;
-}
-@keyframes canela-voa {
-  from { translate: 0 -3px; rotate: -3deg; }
-  to { translate: 0 4px; rotate: 2deg; }
-}
-.canela__title {
+  left: max(0px, 50% - var(--alto) * 0.47);
+  bottom: -14px;
+  width: calc(var(--alto) * 0.27);
   margin: 0;
-  font-family: var(--impacto);
-  font-size: clamp(1.5rem, 6cqw, 2.1rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.015em;
-  text-transform: uppercase;
+  overflow: clip;
+  border: 5px solid var(--ink-950);
+  border-radius: 999px 999px 22px 22px;
+  box-shadow: 0 0 0 2px var(--gold), 0 18px 44px rgba(3, 9, 30, 0.7);
 }
-.canela .assinatura {
-  margin-top: -0.06em;
-  color: var(--gold-2);
-  font-size: 1.9em;
+.gramado video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.gramado figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 26px 6px 12px;
+  font-family: var(--impacto);
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  font-weight: 800;
+  text-align: center;
+  text-transform: uppercase;
+  background: linear-gradient(transparent, rgba(3, 9, 30, 0.9));
 }
 /* o botão mais forte da seção: largo, dourado, com um brilho que passa */
 .canela__btn {
@@ -6275,11 +6342,11 @@ svg use {
   align-items: center;
   justify-content: center;
   gap: 12px;
-  width: 100%;
-  margin-top: 16px;
+  width: min(100%, 420px);
+  margin-top: 28px;
   padding: 19px 14px;
   border-radius: 16px;
-  font-size: clamp(1rem, 3.6cqw, 1.22rem);
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
   font-weight: 800;
   line-height: 1.2;
   text-decoration: none;
@@ -6314,14 +6381,29 @@ svg use {
   100% { transform: translateX(320%); }
 }
 @media (max-width: 860px) {
-  .casa__par {
+  .casa__par,
+  .casa__lugar {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .casa__photo {
+    aspect-ratio: 4 / 3;
+    -webkit-mask: linear-gradient(180deg, #000 68%, transparent);
+    mask: linear-gradient(180deg, #000 68%, transparent);
+  }
+  .casa__text {
+    margin-top: -34px;
+    padding: 0 20px 22px;
   }
   .casa__head {
     gap: 16px;
   }
+  .serra__in {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
+  }
   .canela {
-    min-height: 134cqw;
+    --alto: min(118vw, 560px);
+    height: var(--alto);
   }
 }
 
@@ -6505,7 +6587,7 @@ svg use {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .canela__asa,
+  .serra__asa,
   .canela__btn::after,
   .canela.is-acesa .canela__word i,
   .orbit__raio.is-indo {

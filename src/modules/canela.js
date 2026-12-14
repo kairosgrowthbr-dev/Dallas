@@ -1,6 +1,6 @@
 /**
- * Igreja de Canela: acende o letreiro quando o cartão aparece e vai trocando
- * sozinha a cor das luzes da torre, só enquanto está na tela.
+ * Serra Gaúcha: acende o letreiro de Canela quando ele aparece, vai trocando sozinha
+ * a cor das luzes da torre e toca o vídeo de Gramado, só enquanto estão na tela.
  */
 const CORES = ['ouro', 'azul', 'verde', 'rosa'];
 
@@ -8,6 +8,7 @@ export function initCanela({ reduceMotion }) {
   const cena = document.getElementById('canela');
   if (!cena) return;
   const imagens = cena.querySelectorAll('[data-cor]');
+  const video = cena.querySelector('video');
   let n = 0;
   let relogio = 0;
 
@@ -24,10 +25,15 @@ export function initCanela({ reduceMotion }) {
   new IntersectionObserver(
     ([e]) => {
       clearInterval(relogio);
-      if (!e.isIntersecting) return;
+      if (!e.isIntersecting) {
+        video.pause();
+        return;
+      }
       cena.classList.add('is-acesa');
-      if (!reduceMotion) relogio = setInterval(troca, 4200);
+      if (reduceMotion) return;
+      relogio = setInterval(troca, 4200);
+      video.play().catch(() => {});
     },
-    { threshold: 0.35 },
+    { threshold: 0.3 },
   ).observe(cena);
 }

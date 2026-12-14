@@ -20,15 +20,16 @@ Cores: verde-escuro profundo no lugar do preto (tokens `--ink-*` no começo de `
 1. **Abertura**: a asa da marca, DALAS letra por letra e um risco de luz (uma vez por visita).
 2. **Hero**: selo "Uma empresa do Grupo Kairos" no topo (leva à página do grupo); a asa da Dalas no centro de dois mostradores que giram, com sete chips em volta como um mapa mental (Sites, Funis, CRM, Automações, IA, Anúncios, WhatsApp). Cada chip acende na sua vez, junto com a palavra do título (sites, funis, CRMs, automações, assistentes, anúncios, conversas). A logo tem raios de luz, faíscas em órbita, um reflexo metálico e inclina com o mouse. Ao fundo, a fumaça sedosa da chamada final, estrelas piscando e estrelas cadentes.
 3. **Faixa** com as mesmas seis palavras do mapa.
-4. **Nossa Casa** (`#onde-ficamos`): dois cartões lado a lado. À esquerda, a fachada (`public/images/casa/nossa-casa-celular.webp`, é só substituir), o endereço e o horário; à direita, a Catedral de Pedra acesa (`#canela`), com a asa e o botão do diagnóstico. As luzes da torre trocam de cor sozinhas (`src/modules/canela.js`; imagens em `public/images/canela`, `rosa.webp` é a foto original).
+4. **Nossa Casa** (`#onde-ficamos`): um cartão com a fachada (`public/images/casa/nossa-casa-celular.webp`, é só substituir), o endereço, o horário e o botão de visita.
 5. **Como a Dalas trabalha**: a roda dos serviços gira e a explicação ao lado acompanha cada peça, na ordem do caminho do cliente (Anúncios, Sites, Funis, WhatsApp, IA, Automações). A barra enche e passa para a próxima; dá para clicar na barra ou na roda (`src/modules/method.js`).
 6. **Faixa "Feito pela Dalas"**: leva à página de projetos (`projetos/`), que tem a vitrine em grade, cada site numa moldura de navegador com nome e tipo (no celular, um carrossel). Os vídeos só tocam na tela.
 7. **Vídeos de clientes** (`#depoimentos`): destaque da Sigemec com celular flutuante (vídeo em pé preenche melhor) e janela "o que criamos", vitrine de vídeos em 16:9 e a chamada do Grupo Kairos com medalhão 3D. Tudo em "Em breve": coloque o caminho de cada vídeo em `data-video` no `index.html` (arquivos em `public/media/clientes/`), e troque nome, empresa e foto. Código em `src/modules/vitrine.js`.
-8. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (fundador da Kairos Growth), cada um num cartão com foto, mostradores girando, função e contato.
-9. **Grupo Kairos**: as duas empresas lado a lado, cada uma com o próprio site rolando em vídeo, e um botão para a página própria do grupo (`grupo/`) (`public/media/grupo/`), o logo, o fundador e o link. Para atualizar os vídeos, grave de novo a página da Kairos (kairosgrowthbr.com/sites) e a da Dalas.
-10. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
-11. **Dúvidas**: cinco perguntas, com link para o WhatsApp.
-12. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
+8. **Serra Gaúcha** (`#serra`): texto à esquerda e, à direita, a Catedral de Pedra numa janela em arco, com CANELA atrás da torre e a igreja de Gramado em vídeo (`public/media/serra/gramado.mp4`). As luzes da torre trocam de cor sozinhas (`src/modules/canela.js`; imagens em `public/images/canela`, `rosa.webp` é a foto original).
+9. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (fundador da Kairos Growth), cada um num cartão com foto, mostradores girando, função e contato.
+10. **Grupo Kairos**: as duas empresas lado a lado, cada uma com o próprio site rolando em vídeo, e um botão para a página própria do grupo (`grupo/`) (`public/media/grupo/`), o logo, o fundador e o link. Para atualizar os vídeos, grave de novo a página da Kairos (kairosgrowthbr.com/sites) e a da Dalas.
+11. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
+12. **Dúvidas**: cinco perguntas, com link para o WhatsApp.
+13. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
 
 ## Idiomas
 
