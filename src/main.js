@@ -18,7 +18,6 @@ import { initFinal } from './modules/final.js';
 import { initFloating } from './modules/floating.js';
 import { initVidro } from './modules/vidro.js';
 import { initDiag } from './modules/diag.js';
-import { initCanela } from './modules/canela.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,7 +34,6 @@ initNav();
 initDiag(siteConfig, opts);
 initFloating(opts);
 initVidro(opts);
-initCanela();
 
 // recortes no formato de uma imagem: a máscara usa o endereço já resolvido da imagem vizinha
 document.querySelectorAll('[data-mask-from]').forEach((el) => {
