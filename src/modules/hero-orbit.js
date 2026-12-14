@@ -47,8 +47,10 @@ void main() {
   float vig = smoothstep(1.3, 0.2, length(p * vec2(0.8, 1.05)));
   // a seda fica mais forte na direita, atrás da marca
   float side = 0.35 + 0.65 * smoothstep(0.5, -0.5, p.x);
-  vec3 base = vec3(0.043, 0.078, 0.066);
-  vec3 col = base + vec3(0.42, 0.5, 0.45) * (silk + sheen) * vig * side;
+  vec3 base = vec3(0.039, 0.082, 0.212);
+  // seda azul, com brilho dourado nas dobras e um fundo de verde
+  vec3 pano = mix(vec3(0.16, 0.34, 0.95), vec3(0.1, 0.5, 0.36), smoothstep(0.45, 0.75, q.x));
+  vec3 col = base + (pano * silk + vec3(0.95, 0.74, 0.36) * sheen * 1.3) * vig * side;
   gl_FragColor = vec4(col, 1.0);
 }`;
 
