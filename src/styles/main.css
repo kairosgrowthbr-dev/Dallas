@@ -58,7 +58,7 @@
   --gold: #d6b46a;
   --gold-2: #f1dca6;
   --gold-deep: #8d6b2c;
-  --barra: 1880px; /* largura do cabeçalho */
+  --barra: 1440px; /* largura do cabeçalho */
   --impacto: 'Montserrat', 'Archivo', sans-serif;
   --assinatura: 'Great Vibes', cursive;
   --blue: #3f7dff;
@@ -609,15 +609,15 @@ svg use {
   align-items: center;
   gap: 28px;
   width: min(var(--barra), 100%);
-  height: clamp(68px, 5.4vw, 86px);
+  height: 74px;
   margin-inline: auto;
-  padding: 0 18px 0 26px;
-  border-radius: 24px;
+  padding: 0 14px 0 20px;
+  border-radius: 22px;
   /* vidro: dá para ver o site passando por trás */
   border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(10, 21, 54, 0.34);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
-  backdrop-filter: blur(14px) saturate(1.5);
+  background: rgba(10, 21, 54, 0.16);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5) brightness(0.86);
+  backdrop-filter: blur(14px) saturate(1.5) brightness(0.86);
   transition:
     height 0.5s var(--ease),
     background 0.5s,
@@ -636,9 +636,12 @@ svg use {
 }
 
 .nav.is-solid .nav__bar {
-  height: 68px;
-  background: rgba(10, 21, 54, 0.62);
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  height: 64px;
+  background: rgba(10, 21, 54, 0.36);
+  /* escurece o que passa atrás, para o texto continuar legível sobre partes claras */
+  -webkit-backdrop-filter: blur(16px) saturate(1.5) brightness(0.62);
+  backdrop-filter: blur(16px) saturate(1.5) brightness(0.62);
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
 }
 
 .nav.is-solid .nav__bar::after {
@@ -658,17 +661,17 @@ svg use {
 }
 
 .nav__bar .nav__brand {
-  gap: 15px;
+  gap: 13px;
 }
 .nav__bar .nav__brand img {
-  width: 38px;
+  width: 33px;
 }
 .nav__bar .brand-word {
-  font-size: 23px;
+  font-size: 20px;
 }
 .nav__bar .brand-word small {
-  margin-top: 6px;
-  font-size: 10px;
+  margin-top: 5px;
+  font-size: 8.8px;
   color: var(--fog-100);
 }
 .nav__brand--lg img {
@@ -844,7 +847,7 @@ svg use {
 .menu {
   position: fixed;
   z-index: 45;
-  top: calc(env(safe-area-inset-top) + 112px);
+  top: calc(env(safe-area-inset-top) + 98px);
   right: max(clamp(14px, 1.8vw, 28px), calc((100% - var(--barra)) / 2));
   width: 380px;
   max-height: calc(100svh - 120px);
@@ -4097,25 +4100,25 @@ svg use {
   }
 
   .nav__bar {
-    height: 72px;
-    padding: 0 8px 0 14px;
+    height: 66px;
+    padding: 0 7px 0 12px;
     border-radius: 20px;
   }
   .nav__bar .nav__brand {
     gap: 12px;
   }
   .nav__bar .nav__brand img {
-    width: 32px;
+    width: 30px;
   }
   .nav__bar .brand-word {
-    font-size: 19px;
+    font-size: 18px;
   }
   .nav__bar .brand-word small {
-    font-size: 8.5px;
+    font-size: 8px;
   }
 
   .nav.is-solid .nav__bar {
-    height: 64px;
+    height: 60px;
   }
 
   .hero {
