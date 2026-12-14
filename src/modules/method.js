@@ -5,7 +5,7 @@
  */
 
 // quanto cada passo fica na frente do palco, o bastante para a cena do celular acontecer
-const TEMPOS = [7600, 6500, 12500, 15000, 15000, 8000];
+const TEMPOS = [7600, 9500, 12500, 15000, 15000, 8000];
 
 export function initMethod(opts = {}) {
   const palco = initPalco(opts);
@@ -94,6 +94,13 @@ function initPalco({ reduceMotion = false }) {
     if (vai) relogio = setTimeout(() => mostra(atual + 1), TEMPOS[atual]);
   };
   [passos, celulares].forEach((grupo) => grupo.forEach((el, k) => el.addEventListener('click', () => mostra(k))));
+  // com o mouse em cima dos exemplos de sites, o palco espera
+  const vitrine = palco.querySelector('.palco__vitrine');
+  vitrine?.addEventListener('pointerenter', () => {
+    clearTimeout(relogio);
+    palco.classList.remove('is-andando');
+  });
+  vitrine?.addEventListener('pointerleave', () => anda());
   // no celular, passar o dedo para o lado também troca
   let x = 0;
   palco.addEventListener('touchstart', (e) => {
