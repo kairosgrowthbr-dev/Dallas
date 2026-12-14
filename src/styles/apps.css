@@ -424,6 +424,11 @@
   background: #1fa855;
 }
 
+/* o nome do assistente é comprido: sem os ícones de ligação ele cabe inteiro */
+.app--ia .chat__topo div ~ svg {
+  display: none;
+}
+
 /* direct do Instagram: balão colorido de quem envia */
 .app--direct .chat__falas .eu {
   color: #fff;

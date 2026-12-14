@@ -1,1 +1,0 @@
-import"./pecas-C65F_rQm.js";var e=new IntersectionObserver(t=>{t.forEach(t=>{t.isIntersecting&&(t.target.classList.add(`is-on`),e.unobserve(t.target))})},{threshold:.45});document.querySelectorAll(`.passo`).forEach(t=>e.observe(t));

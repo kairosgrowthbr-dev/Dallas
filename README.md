@@ -23,7 +23,7 @@ O site é branco, com azul nos destaques e dourado e verde nos detalhes (`src/st
 4. **Onde ficamos** (`#onde-ficamos`): a igreja e a Central numa parte só, com o nome DALAS gigante em verde e dourado passando atrás (`src/modules/casa.js`) e o botão de visita.
 5. **Como a Dalas trabalha** (`#metodo`): a asa da logo feita de pontos de luz (`src/modules/asa.js`) com os serviços em volta como mensagens, e a fila de cartões com um exemplo de cada serviço (`src/modules/method.js` e `src/styles/pecas.css`). "Conhecer agora" abre `como-trabalhamos/` (só em português).
 6. **Feito pela Dalas** (`#projetos-cta`): vitrine em 3D com seis sites que passam sozinhos, cada um no computador e no celular (`src/modules/obras.js`). As telas ficam em `public/images/vitrine/` (`nome.webp` e `nome-celular.webp`, capturas da página de cima a baixo).
-7. **Quem já fechou** (`#depoimentos`): um celular por cliente (`src/modules/vitrine.js`). Coloque o caminho de cada vídeo em `data-video` no `index.html` (arquivos em `public/media/clientes/`, de preferência em pé).
+7. **Quem já fechou** (`#depoimentos`): uma porta por empresa, a aberta com a fala e o celular (`src/modules/vitrine.js`). Coloque o caminho de cada vídeo em `data-video` no `index.html` (arquivos em `public/media/clientes/`, de preferência em pé).
 8. **Quem cuida da sua conta**: Ryan Dalatea (CEO da Dalas Marketing) e Gustavo Licks (fundador da Kairos Growth), cada um num cartão com foto, mostradores girando, função e contato.
 9. **Grupo Kairos**: as duas empresas lado a lado, cada uma com o próprio site rolando em vídeo, e um botão para a página própria do grupo (`grupo/`) (`public/media/grupo/`), o logo, o fundador e o link. Para atualizar os vídeos, grave de novo a página da Kairos (kairosgrowthbr.com/sites) e a da Dalas.
 10. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
@@ -67,7 +67,8 @@ Para voltar a uma delas: `git checkout versao-lobo`, ou peça que ela seja resta
 
 ## Páginas próprias
 
-- **Projetos** (`public/projetos/index.html`): a vitrine em grade, com os vídeos. O botão "Ver projetos" do topo e o item do menu levam para ela. É uma página solta, sem build, pt-BR.
+- **Como a gente trabalha** (`como-trabalhamos/`) e **Projetos** (`projetos/`): feitas na mesma build, com `src/styles/paginas.css` e `src/modules/paginas.js`. Ícones, letras e a vitrine vêm do `index.html` sozinhos (`scripts/pedacos.mjs`). Só em pt-BR.
+- **Telas que parecem o aplicativo** (Instagram, site, compra, WhatsApp, direct, assistente, lembretes): `src/modules/apps.js`, com as conversas no alto do arquivo; imagens em `public/images/apps/`.
 - **Grupo Kairos** (`grupo/`): página renovada do grupo, com a esfera 3D que vira a marca, as duas empresas com os sites em vídeo, as frentes, os CEOs e o contato. Tem build própria (`npm run build` gera as duas e ela sai em `dist/grupo/`; `npm run dev:grupo` roda só ela).
 - Os vídeos dos sites ficam em `public/media/grupo/` e são gravações: grave de novo quando os sites mudarem.
 

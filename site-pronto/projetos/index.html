@@ -1,153 +1,168 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-raiz="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Projetos | Dalas Marketing</title>
-    <meta name="description" content="Sites que a Dalas Marketing colocou no ar, sites de demonstração com marcas fictícias e referências do padrão que a gente busca." />
-    <meta name="theme-color" content="#f7f8f7" />
-    <link rel="icon" type="image/png" href="../favicon.png" />
+    <meta name="description" content="Sites que a Dalas Marketing colocou no ar e demonstrações com marcas fictícias, no computador e no celular." />
+    <meta name="theme-color" content="#0a1536" />
     <link rel="canonical" href="https://kairosgrowthbr-dev.github.io/Dallas/projetos/" />
-    <link rel="preload" href="../fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href="../favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-    <style>
-      @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(../fonts/manrope-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-      @font-face { font-family: 'Manrope'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(../fonts/manrope-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-      @font-face { font-family: 'Sora'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(../fonts/sora-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
-      @font-face { font-family: 'Sora'; font-style: normal; font-weight: 300 800; font-display: swap; src: url(../fonts/sora-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-      :root {
-        --bg: #0a1536; --panel: #132455; --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.14);
-        --fg: #f4f4f7; --muted: #a7abb5; --gold: #d6b46a; --gold-2: #f1dca6; --green: #3f7dff; --green-2: #9cc0ff;
-        --ease: cubic-bezier(.16,1,.3,1); color-scheme: dark;
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0; color: var(--fg); font: 16px/1.6 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased;
-        background: radial-gradient(55% 40% at 90% 0%, rgba(63, 125, 255,.16), transparent 70%), radial-gradient(45% 35% at 0% 30%, rgba(214,180,106,.1), transparent 70%), var(--bg);
-        padding: 0 max(20px, env(safe-area-inset-left, 0px));
-      }
-      a { color: inherit; text-decoration: none; }
-      .wrap { max-width: 1240px; margin: 0 auto; }
-      .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; }
-      .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .02em; }
-      .brand img { width: 30px; height: auto; }
-      .brand small { display: block; font: 10px 'JetBrains Mono', monospace; letter-spacing: .4em; color: var(--muted); text-transform: uppercase; }
-      .nav { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-      .pill { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 14.5px; font-weight: 600; color: var(--fg); transition: border-color .3s, background .3s; }
-      .pill:hover { border-color: rgba(214,180,106,.6); background: rgba(255,255,255,.04); }
-      .pill--gold { background: linear-gradient(180deg, rgba(214,180,106,.2), rgba(214,180,106,.06)); border-color: rgba(214,180,106,.55); color: var(--gold-2); }
-      header.hd { padding: clamp(40px, 7vw, 90px) 0 clamp(30px, 4vw, 50px); max-width: 860px; }
-      .eyebrow { display: flex; align-items: center; gap: 12px; font: 12px 'JetBrains Mono', monospace; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }
-      .eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
-      h1 { margin: 0; font: 300 clamp(2.4rem, 6vw, 4.6rem)/1.04 'Sora', sans-serif; letter-spacing: -.04em; text-wrap: balance; }
-      h1 b { font-weight: 800; background: linear-gradient(180deg, #fff 0%, #f1ecdc 45%, #b9b39a 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-      .lead { margin: 22px 0 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.2rem); max-width: 54ch; }
-      .show__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); padding-bottom: 40px; }
-      .show__card { grid-column: span 2; display: grid; gap: 14px; align-content: start; margin: 0; }
-      .show__card--big { grid-column: span 3; }
-      .show__frame { border-radius: 18px; overflow: hidden; background: #1a2d66; border: 1px solid var(--line-2); box-shadow: 0 30px 60px -34px rgba(0,0,0,.9); transition: transform .6s var(--ease), border-color .4s, box-shadow .6s var(--ease); }
-      .show__card:hover .show__frame { transform: translateY(-6px); border-color: rgba(156, 192, 255,.5); box-shadow: 0 40px 70px -34px rgba(0,0,0,.95), 0 20px 60px -30px rgba(214,180,106,.45); }
-      .show__bar { display: flex; gap: 6px; align-items: center; height: 30px; padding: 0 14px; background: rgba(255,255,255,.03); border-bottom: 1px solid var(--line); }
-      .show__bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.16); }
-      .show__media { aspect-ratio: 16/10; overflow: hidden; }
-      .show__media img, .show__media video { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform 1.2s var(--ease); }
-      .show__card:hover .show__media img, .show__card:hover .show__media video { transform: scale(1.04); }
-      .show__cap { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0; padding: 0 4px; font-size: 15px; }
-      .show__cap b { font-weight: 600; }
-      .show__tag { flex: none; font: 11px 'JetBrains Mono', monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(214,180,106,.35); background: rgba(214,180,106,.08); }
-      .show__tag--ref { color: #b6bac4; border-color: var(--line-2); background: rgba(255,255,255,.03); }
-      .cta { margin: 30px 0 70px; padding: clamp(26px, 4vw, 44px); border-radius: 28px; border: 1px solid rgba(214,180,106,.3); background: radial-gradient(60% 120% at 10% 0%, rgba(63, 125, 255,.16), transparent 70%), linear-gradient(180deg, #0f1a36, #0c142a); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
-      .cta h2 { margin: 0; font: 300 clamp(1.6rem, 3.2vw, 2.4rem)/1.1 'Sora', sans-serif; letter-spacing: -.03em; }
-      .cta h2 b { font-weight: 800; }
-      .cta p { margin: 8px 0 0; color: var(--muted); }
-      footer { border-top: 1px solid var(--line); padding: 26px 0 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font: 12px 'JetBrains Mono', monospace; letter-spacing: .06em; color: var(--muted); }
-      footer a { color: var(--fg); border-bottom: 1px solid var(--line-2); }
-      @media (max-width: 900px) {
-        .show__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 14px; margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; scrollbar-width: none; }
-        .show__grid::-webkit-scrollbar { display: none; }
-        .show__card, .show__card--big { flex: 0 0 min(82vw, 420px); scroll-snap-align: start; }
-      }
-      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .show__frame, .show__media img, .show__media video { transition: none; } }
-      /* fundo claro com verde */
-      :root { --bg: #f7f8f7; --panel: #fff; --line: rgba(11, 19, 40,.1); --line-2: rgba(11, 19, 40,.16); --fg: #0e1b45; --muted: #535864; --gold: #8d6b2c; --gold-2: #7a5b20; --green: #1b3f9c; --green-2: #1b3f9c; color-scheme: light; }
-      body { background: radial-gradient(55% 40% at 90% 0%, rgba(63, 125, 255,.18), transparent 70%), radial-gradient(45% 35% at 0% 30%, rgba(214,180,106,.14), transparent 70%), var(--bg); }
-      h1 { color: var(--green); }
-      h1 b { background: linear-gradient(100deg, #1b3f9c, #1940a3); -webkit-background-clip: text; background-clip: text; color: transparent; }
-      .pill:hover { background: rgba(27, 63, 156,.06); }
-      .show__frame { background: #fff; box-shadow: 0 30px 60px -38px rgba(11, 19, 40,.55); }
-      .show__card:hover .show__frame { box-shadow: 0 40px 70px -38px rgba(27, 63, 156,.6); }
-      .show__bar { background: #edeff3; }
-      .show__bar i { background: rgba(11, 19, 40,.2); }
-      .show__tag--ref { color: var(--muted); }
-      .cta { --muted: #d2d8e7; --line-2: rgba(255,255,255,.3); --gold-2: #f1dca6; color: #fff; background: linear-gradient(130deg, #1b3f9c, #0e1b45); }
-    </style>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..800&family=Great+Vibes&family=Grand+Hotel&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="../assets/projetos-Bo2HyyUI.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/claro-DzumLpYb.js">
+    <link rel="modulepreload" crossorigin href="../assets/paginas-CAthBDEJ.js">
+    <link rel="stylesheet" crossorigin href="../assets/claro-qveopF91.css">
+    <link rel="stylesheet" crossorigin href="../assets/paginas-D-ue47xe.css">
   </head>
   <body>
-    <div class="wrap">
-      <div class="top">
-        <a class="brand" href="../" aria-label="Voltar para a Dalas Marketing"><img src="../images/brand/wing-sm.webp" alt="" width="129" height="160" /><span>Dalas<small>Marketing</small></span></a>
-        <nav class="nav" aria-label="Navegação">
-          <a class="pill" href="../">Voltar ao site</a>
-          <a class="pill" href="../como-trabalhamos/">Como a gente trabalha</a>
-          <a class="pill" href="../grupo/">Grupo Kairos</a>
-          <a class="pill pill--gold" href="../#diagnostico" data-diag>Diagnóstico grátis</a>
-        </nav>
-      </div>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" /></symbol>
+        <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z" /></symbol>
+        <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /></g><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" /></symbol>
+        <symbol id="i-fb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M13.5 21v-7.5H16m-5 0h2.5M13.5 13.5V11c0-1.4.6-2.5 2.5-2.5h1" /></g></symbol>
+        <symbol id="i-google" viewBox="0 0 24 24"><path d="M20.5 12.2c0-.6-.1-1.2-.2-1.7H12v3.3h4.8a4.1 4.1 0 0 1-1.8 2.7v2.2h2.9c1.7-1.6 2.6-3.9 2.6-6.5ZM12 21c2.4 0 4.5-.8 5.9-2.2L15 16.5c-.8.5-1.8.9-3 .9-2.3 0-4.3-1.6-5-3.7H4v2.3A9 9 0 0 0 12 21Z M7 13.7a5.4 5.4 0 0 1 0-3.4V8H4a9 9 0 0 0 0 8l3-2.3ZM12 6.6c1.3 0 2.5.5 3.4 1.3l2.6-2.6A9 9 0 0 0 4 8l3 2.3c.7-2.1 2.7-3.7 5-3.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></symbol>
+        <symbol id="i-site" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M3 9h18M7 6.5h.01M10 6.5h.01" stroke-linecap="round" /></g></symbol>
+        <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6M20 16v-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 13.5h6L10 21l8-10.5h-6L13 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+        <symbol id="i-cart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10.5l2-8H6.5" /><circle cx="9" cy="19.5" r="1.3" /><circle cx="17" cy="19.5" r="1.3" /></g></symbol>
+        <symbol id="i-kanban" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5" /><rect x="9.5" y="4" width="5" height="11" rx="1.5" /><rect x="16" y="4" width="5" height="7" rx="1.5" /></g></symbol>
+        <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></g></symbol>
+        <symbol id="i-quote" viewBox="0 0 24 24"><path d="M7 17c-1.7 0-3-1.3-3-3.2C4 10 6.3 7.4 9 7v2c-1.6.4-2.6 1.6-2.8 3H7c1.4 0 2.5 1 2.5 2.5S8.4 17 7 17Zm9 0c-1.7 0-3-1.3-3-3.2C13 10 15.3 7.4 18 7v2c-1.6.4-2.6 1.6-2.8 3h.8c1.4 0 2.5 1 2.5 2.5S17.4 17 16 17Z" fill="currentColor" /></symbol>
+        <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 4l13 6.5-5.6 1.6L10 18 5 4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.7 7.1L4 20l1-4A8 8 0 1 1 20 12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+        <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3" /><path d="M4 10h16M9 3v4M15 3v4" /></g></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></g></symbol>
+        <symbol id="i-pessoa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="3.2" /><path d="M3.5 19c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6M16 6.5h5M16 10.5h5M17.5 14.5H21" /></g></symbol>
+        <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+        <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4 18-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+        <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4V3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+        <symbol id="i-dots" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></g></symbol>
+        <symbol id="i-tap" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11l.5-1.5a1.5 1.5 0 0 1 3 .5v1l.3-.6a1.5 1.5 0 0 1 2.8.9V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.7-2.3L5 15.6a1.5 1.5 0 0 1 2.3-1.9L9 15.3V11Z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round" /></symbol>
+        <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" /></symbol>
+        <symbol id="i-film" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4M10 9.5v5l4-2.5-4-2.5Z" /></g></symbol>
+        <symbol id="i-pen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c4-1 6-3 8-7M12 13c0-5 3-8 8-9-1 5-4 8-9 9" /><circle cx="12" cy="13" r="1.6" /></g></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5-10-6.5Z" fill="currentColor" /></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 13 9 5 9-5M3 17.5l9 5 9-5" /></g></symbol>
+        <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5" /><circle cx="12" cy="12" r="4.5" /></g><circle cx="12" cy="12" r="1.4" fill="currentColor" /></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c2.4 2.5 3.6 5.3 3.6 8.5s-1.2 6-3.6 8.5c-2.4-2.5-3.6-5.3-3.6-8.5s1.2-6 3.6-8.5Z" /></g></symbol>
+        <symbol id="i-robot" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3" /><path d="M12 8V4M9 4h6M2 13v3M22 13v3M9 14h.01M15 14h.01M9.5 17.5h5" /></g></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></symbol>
+      </defs>
+    </svg>
 
-      <header class="hd">
-        <p class="eyebrow">Projetos</p>
-        <h1>Feito pela Dalas, <b>pronto para navegar.</b></h1>
-        <p class="lead">Sites que a Dalas colocou no ar, sites de demonstração com marcas fictícias e referências do padrão que a gente busca.</p>
-      </header>
-
-      <main>
-        <div class="show__grid" id="mural">
-          <article class="show__card show__card--big">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="../images/work/cento-cinco-cover.jpg" width="1200" height="750" aria-label="Site da Cento&amp;Cinco Burger"><source src="../media/mural/cento-cinco.mp4" type="video/mp4" /><source src="../media/mural/cento-cinco.webm" type="video/webm" /></video></div></div>
-              <p class="show__cap"><b>Cento&amp;Cinco Burger</b><span class="show__tag">Site e pedidos</span></p>
-            </article>
-          <article class="show__card show__card--big">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="../images/work/kairos-cover.jpg" width="1200" height="748" aria-label="Site da Kairos"><source src="../media/mural/kairos.mp4" type="video/mp4" /><source src="../media/mural/kairos.webm" type="video/webm" /></video></div></div>
-              <p class="show__cap"><b>Kairos</b><span class="show__tag">Site</span></p>
-            </article>
-          <article class="show__card show__card--big">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><img src="../images/work/elena-voss-cover.jpg" alt="Portfólio Elena Voss" width="1600" height="1000" loading="lazy" /></div></div>
-              <p class="show__cap"><b>Elena Voss</b><span class="show__tag">Portfólio</span></p>
-            </article>
-          <article class="show__card show__card--big">
-              <div class="show__frame"><span class="show__bar" aria-hidden="true"><i></i><i></i><i></i></span><div class="show__media"><video muted loop playsinline preload="metadata" poster="../images/work/moda-cover.jpg" width="1000" height="711" aria-label="Loja de moda, referência"><source src="../media/mural/moda.mp4" type="video/mp4" /><source src="../media/mural/moda.webm" type="video/webm" /></video></div></div>
-              <p class="show__cap"><b>Loja de moda</b><span class="show__tag show__tag--ref">Referência</span></p>
-            </article>
+    
+    <header class="capa capa--projetos" data-escuro>
+      <div class="wrap">
+        <div class="topo">
+          <a class="nav__brand" href="../" aria-label="Dalas Marketing, voltar ao início">
+            <img src="../images/brand/wing-sm.webp" alt="" width="129" height="160" />
+            <span class="brand-word">Dalas<small>Marketing</small></span>
+          </a>
+          <nav class="topo__links" aria-label="Navegação">
+            <a href="../">Início</a>
+            <a href="../como-trabalhamos/">Como a gente trabalha</a>
+            <a class="btn btn--ouro btn--sm" href="../#diagnostico">Diagnóstico grátis</a>
+          </nav>
         </div>
-
-        <section class="cta" aria-label="Diagnóstico grátis">
-          <div>
-            <h2>Quer um site <b>assim para a sua empresa?</b></h2>
-            <p>Faça o diagnóstico grátis: 9 perguntas rápidas e a resposta no seu WhatsApp.</p>
+        <h1>Feito pela Dalas, pronto para navegar</h1>
+        <p class="capa__texto">Sites no ar, portfólios e demonstrações com marcas fictícias. Escolha um, abra e navegue.</p>
+      </div>
+        <!-- os sites passando: cada fila é repetida no pagina.js para não ter fim -->
+        <div class="corrida" aria-hidden="true">
+          <ul><li class="tela tela--pc"><img src="../images/vitrine/cento.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="../images/vitrine/nordica-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="../images/vitrine/aurea.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="../images/vitrine/elena-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="../images/vitrine/kairos.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="../images/vitrine/vertice-celular.webp" alt="" width="340" height="2267" /></li></ul>
+          <ul><li class="tela tela--pc"><img src="../images/vitrine/nordica.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="../images/vitrine/cento-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="../images/vitrine/elena.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="../images/vitrine/aurea-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="../images/vitrine/vertice.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="../images/vitrine/kairos-celular.webp" alt="" width="340" height="2267" /></li></ul>
+        </div>
+    </header>
+    <main>
+      <ul class="obras-lista wrap">
+        <li class="obra" style="--tom: #e6efe6; --luz: #1d6b3a">
+          <div class="obra__texto">
+            <h2>Cento&amp;Cinco Burger</h2>
+            <p>Site e pedidos</p>
+              <a class="btn btn--azul" href="../demos/cento-cinco/" target="_blank" rel="noopener">Abrir o site<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
           </div>
-          <a class="pill pill--gold" href="../#diagnostico" data-diag>Diagnóstico grátis</a>
-        </section>
-      </main>
-
-      <footer>
-        <span>© 2026 Dalas Marketing</span>
-        <span>Desenvolvida por <a href="../grupo/">Grupo Kairos</a></span>
-      </footer>
-    </div>
-    <script>
-      // os vídeos só tocam enquanto estão na tela
-      (function () {
-        var vids = document.querySelectorAll('#mural video');
-        if (!vids.length || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-        var io = new IntersectionObserver(function (es) {
-          es.forEach(function (e) { if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); } else e.target.pause(); });
-        }, { threshold: 0.2 });
-        vids.forEach(function (v) { io.observe(v); });
-      })();
-    </script>
+          <div class="obra__telas" aria-hidden="true">
+            <div class="janela"><p><i></i><i></i><i></i></p><div><img src="../images/vitrine/cento.webp" alt="" width="1040" height="2925" loading="lazy" /></div></div>
+            <div class="celular celular--mini"><div><img src="../images/vitrine/cento-celular.webp" alt="" width="340" height="2267" loading="lazy" /></div></div>
+          </div>
+        </li>
+        <li class="obra" style="--tom: #f5eadb; --luz: #b5652a">
+          <div class="obra__texto">
+            <h2>Nórdica Café</h2>
+            <p>Loja virtual, demonstração</p>
+              <a class="btn btn--azul" href="../demos/nordica-cafe/" target="_blank" rel="noopener">Abrir o site<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+          </div>
+          <div class="obra__telas" aria-hidden="true">
+            <div class="janela"><p><i></i><i></i><i></i></p><div><img src="../images/vitrine/nordica.webp" alt="" width="1040" height="2925" loading="lazy" /></div></div>
+            <div class="celular celular--mini"><div><img src="../images/vitrine/nordica-celular.webp" alt="" width="340" height="2267" loading="lazy" /></div></div>
+          </div>
+        </li>
+        <li class="obra" style="--tom: #e9e8f6; --luz: #4a3fa8">
+          <div class="obra__texto">
+            <h2>Kairos</h2>
+            <p>Site institucional</p>
+              <a class="btn btn--azul" href="https://kairosgrowthbr.com/" target="_blank" rel="noopener">Abrir o site<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+          </div>
+          <div class="obra__telas" aria-hidden="true">
+            <div class="janela"><p><i></i><i></i><i></i></p><div><img src="../images/vitrine/kairos.webp" alt="" width="1040" height="2925" loading="lazy" /></div></div>
+            <div class="celular celular--mini"><div><img src="../images/vitrine/kairos-celular.webp" alt="" width="340" height="2267" loading="lazy" /></div></div>
+          </div>
+        </li>
+        <li class="obra" style="--tom: #e7ecf1; --luz: #33566f">
+          <div class="obra__texto">
+            <h2>Vértice Arquitetura</h2>
+            <p>Site de arquitetura, demonstração</p>
+              <a class="btn btn--azul" href="../demos/vertice-arquitetura/" target="_blank" rel="noopener">Abrir o site<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+          </div>
+          <div class="obra__telas" aria-hidden="true">
+            <div class="janela"><p><i></i><i></i><i></i></p><div><img src="../images/vitrine/vertice.webp" alt="" width="1040" height="2925" loading="lazy" /></div></div>
+            <div class="celular celular--mini"><div><img src="../images/vitrine/vertice-celular.webp" alt="" width="340" height="2267" loading="lazy" /></div></div>
+          </div>
+        </li>
+        <li class="obra" style="--tom: #fbe6e1; --luz: #d4321a">
+          <div class="obra__texto">
+            <h2>Elena Voss</h2>
+            <p>Portfólio</p>
+          </div>
+          <div class="obra__telas" aria-hidden="true">
+            <div class="janela"><p><i></i><i></i><i></i></p><div><img src="../images/vitrine/elena.webp" alt="" width="1040" height="2925" loading="lazy" /></div></div>
+            <div class="celular celular--mini"><div><img src="../images/vitrine/elena-celular.webp" alt="" width="340" height="2267" loading="lazy" /></div></div>
+          </div>
+        </li>
+        <li class="obra" style="--tom: #f5efe1; --luz: #b98f45">
+          <div class="obra__texto">
+            <h2>Áurea Odontologia</h2>
+            <p>Clínica com agendamento, demonstração</p>
+              <a class="btn btn--azul" href="../demos/aurea-odonto/" target="_blank" rel="noopener">Abrir o site<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+          </div>
+          <div class="obra__telas" aria-hidden="true">
+            <div class="janela"><p><i></i><i></i><i></i></p><div><img src="../images/vitrine/aurea.webp" alt="" width="1040" height="2925" loading="lazy" /></div></div>
+            <div class="celular celular--mini"><div><img src="../images/vitrine/aurea-celular.webp" alt="" width="340" height="2267" loading="lazy" /></div></div>
+          </div>
+        </li>
+      </ul>
+    </main>
+    <section class="fim" data-escuro aria-label="Diagnóstico grátis">
+      <div class="wrap">
+        <h2>Quer isso na sua empresa?</h2>
+        <p>Faça o diagnóstico grátis: 9 perguntas rápidas e a resposta no seu WhatsApp.</p>
+        <a class="btn btn--ouro btn--lg" href="../#diagnostico">Diagnóstico grátis<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+        <p class="fim__pe">© 2026 Dalas Marketing · <a href="../grupo/">Grupo Kairos</a> · <a href="../termos/">Termos de serviço</a></p>
+      </div>
+    </section>
   </body>
 </html>

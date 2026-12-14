@@ -376,7 +376,7 @@
   background: #2b9150;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   /* em telas menores as portas abrem para baixo */
   .empresas {
     flex-direction: column;
@@ -389,13 +389,23 @@
     transition: height 0.7s var(--ease);
   }
   .empresa.is-on {
-    height: 690px;
+    height: 560px;
   }
   .empresa__logo {
     left: 26px;
     top: 26px;
     max-width: 180px;
     max-height: 72px;
+  }
+  .empresa__cel,
+  .empresa:not(.is-on):hover .empresa__cel {
+    right: 130px;
+    top: 34px;
+  }
+}
+@media (max-width: 660px) {
+  .empresa.is-on {
+    height: 690px;
   }
   .empresa__fala {
     top: 128px;
@@ -406,13 +416,14 @@
   .empresa__cel,
   .empresa:not(.is-on):hover .empresa__cel {
     right: 70px;
-    top: 34px;
   }
   .is-on > .empresa__cel {
     right: 50%;
     top: 372px;
     transform: translateX(50%);
   }
+}
+@media (max-width: 1000px) {
   .pessoa,
   .pessoa--ouro {
     height: 520px;

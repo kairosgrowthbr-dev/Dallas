@@ -1,98 +1,110 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-raiz="../">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Como a gente trabalha | Dalas Marketing</title>
-    <meta name="description" content="Anúncios, site, funil, WhatsApp, IA e automações: veja o que é cada peça e sites que a Dalas já fez." />
+    <meta name="description" content="Anúncios, site, funil, WhatsApp, IA e automações: veja cada peça funcionando e os sites que a Dalas já fez." />
     <meta name="theme-color" content="#0a1536" />
+    <link rel="canonical" href="https://kairosgrowthbr-dev.github.io/Dallas/como-trabalhamos/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- pedaco:letras -->
     <script type="module" src="./pagina.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..800&display=swap">
-</head>
+  </head>
   <body>
-    <header class="capa">
+    <!-- pedaco:icones -->
+    <header class="capa" data-escuro>
       <div class="wrap">
         <div class="topo">
-          <a class="marca" href="../"><img src="/images/brand/wing-sm.webp" alt="" width="129" height="160" />Dalas</a>
-          <nav class="links" aria-label="Navegação">
-            <a class="pill" href="../">Voltar ao site</a>
-            <a class="pill" href="../projetos/">Projetos</a>
-            <a class="pill pill--ouro" href="../#diagnostico">Diagnóstico grátis</a>
+          <a class="nav__brand" href="../" aria-label="Dalas Marketing, voltar ao início">
+            <img src="/images/brand/wing-sm.webp" alt="" width="129" height="160" />
+            <span class="brand-word">Dalas<small>Marketing</small></span>
+          </a>
+          <nav class="topo__links" aria-label="Navegação">
+            <a href="../">Início</a>
+            <a href="../projetos/">Projetos</a>
+            <a class="btn btn--ouro btn--sm" href="../#diagnostico">Diagnóstico grátis</a>
           </nav>
         </div>
         <h1>Como a gente trabalha</h1>
-        <p>Do primeiro anúncio até a venda: veja o que é cada peça, na ordem em que o seu cliente passa por elas.</p>
+        <p class="capa__texto">Do primeiro anúncio até a venda: veja cada peça funcionando, na ordem em que o seu cliente passa por elas.</p>
       </div>
+        <!-- os sites passando: cada fila é repetida no pagina.js para não ter fim -->
+        <div class="corrida" aria-hidden="true">
+          <ul><li class="tela tela--pc"><img src="/images/vitrine/cento.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="/images/vitrine/nordica-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="/images/vitrine/aurea.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="/images/vitrine/elena-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="/images/vitrine/kairos.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="/images/vitrine/vertice-celular.webp" alt="" width="340" height="2267" /></li></ul>
+          <ul><li class="tela tela--pc"><img src="/images/vitrine/nordica.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="/images/vitrine/cento-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="/images/vitrine/elena.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="/images/vitrine/aurea-celular.webp" alt="" width="340" height="2267" /></li><li class="tela tela--pc"><img src="/images/vitrine/vertice.webp" alt="" width="1040" height="2925" /></li><li class="tela tela--cel"><img src="/images/vitrine/kairos-celular.webp" alt="" width="340" height="2267" /></li></ul>
+        </div>
     </header>
     <main>
-      <ol class="caminho wrap">
-          <li class="passo">
-            <div class="quadro"><div class="mock mock--anuncio" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Sua empresa</b><small>Patrocinado</small></div></div><div class="mock__arte"><b>Seu produto aqui</b><span>Para quem está perto e já procura</span></div><div class="mock__rodape"><span>Fale com a gente</span><span class="mock__botao">Enviar mensagem</span></div></div></div>
-            <div class="passo__texto">
-              <p class="passo__nome">Anúncios</p>
-              <h3>O cliente te encontra</h3>
-              <p>Criamos os anúncios e colocamos no Instagram, no Facebook e no Google, na frente de quem já procura o que você vende.</p>
-            </div>
-          </li>
-          <li class="passo">
-            <div class="quadro"><div class="mock mock--site" aria-hidden="true"><div class="mock__barra"><i></i><i></i><i></i><span>suaempresa.com.br</span></div><div class="mock__capa"><b>Por que escolher a sua empresa</b><span class="mock__botao">Pedir orçamento</span></div><div class="mock__tres"><span>Serviços</span><span>Fotos</span><span>Contato</span></div></div></div>
-            <div class="passo__texto">
-              <p class="passo__nome">Sites</p>
-              <h3>Ele confere quem você é</h3>
-              <p>O anúncio leva para um site rápido e bonito, que mostra logo na primeira tela por que escolher a sua empresa.</p>
-            </div>
-          </li>
-          <li class="passo">
-            <div class="quadro"><div class="mock mock--funil" aria-hidden="true"><span>Viu o anúncio</span><span>Entrou no site</span><span>Chamou você</span><span>Comprou</span></div></div>
-            <div class="passo__texto">
-              <p class="passo__nome">Funis</p>
-              <h3>Um passo puxa o outro</h3>
-              <p>Organizamos o caminho entre o interesse e a conversa, para o cliente não se perder nem desistir no meio.</p>
-            </div>
-          </li>
-          <li class="passo">
-            <div class="quadro"><div class="mock mock--wa" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Sua empresa</b><small>online</small></div></div><div class="mock__conversa"><p>Olá! Vi o anúncio e quero saber o preço.</p><p class="eu">Oi! Claro. Me conta o que você procura?</p><p>Quero um orçamento para esta semana.</p></div></div></div>
-            <div class="passo__texto">
-              <p class="passo__nome">WhatsApp</p>
-              <h3>A conversa começa</h3>
-              <p>Com um toque ele já está falando com você, com a mensagem pronta para enviar.</p>
-            </div>
-          </li>
-          <li class="passo">
-            <div class="quadro"><div class="mock mock--ia" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Assistente da sua empresa</b><small>22h40, fora do horário</small></div></div><div class="mock__conversa"><p>Vocês atendem na minha cidade?</p><p class="eu">Atendemos sim! Qual é o seu nome?</p><p class="eu">Anotei. A equipe fala com você de manhã.</p></div></div></div>
-            <div class="passo__texto">
-              <p class="passo__nome">IA</p>
-              <h3>Ninguém fica esperando</h3>
-              <p>Um assistente responde as primeiras perguntas na hora, mesmo fora do horário, e depois passa o cliente para você.</p>
-            </div>
-          </li>
-          <li class="passo">
-            <div class="quadro"><div class="mock mock--fluxo" aria-hidden="true"><p><i></i>Cliente pediu um orçamento</p><span></span><p><i></i>No dia seguinte, a mensagem sai sozinha</p><span></span><p><i></i>Você recebe o aviso para fechar</p></div></div>
-            <div class="passo__texto">
-              <p class="passo__nome">Automações</p>
-              <h3>Nenhum retorno é esquecido</h3>
-              <p>Lembretes e mensagens saem sozinhos para quem ainda não fechou. E você acompanha o que está trazendo venda.</p>
-            </div>
-          </li>
+      <ol class="caminho wrap" id="caminho">
+        <li class="passo">
+          <div class="cena cena--azul" aria-hidden="true"><div class="celular"><div data-app="insta"></div></div></div>
+          <div class="passo__texto">
+            <p class="passo__nome">Anúncios</p>
+            <h2>O cliente te encontra</h2>
+            <p>Criamos os anúncios e colocamos no Instagram, no Facebook e no Google, na frente de quem já procura o que você vende.</p>
+            <p class="passo__nota">Este é um anúncio nosso, no Instagram da Dalas.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <div class="cena cena--noite" aria-hidden="true"><div class="janela"><p><i></i><i></i><i></i><span>dalasmarketing.com.br</span></p><div><img src="/images/apps/dalas.webp" alt="" width="1040" height="1926" /></div></div><div class="celular"><div data-app="site"></div></div></div>
+          <div class="passo__texto">
+            <p class="passo__nome">Sites</p>
+            <h2>Ele confere quem você é</h2>
+            <p>O anúncio leva para um site rápido e bonito, que mostra logo na primeira tela por que escolher a sua empresa.</p>
+            <p class="passo__nota">Este é o nosso próprio site, no computador e no celular.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <div class="cena cena--ouro" aria-hidden="true"><div class="celular"><div data-app="funil"></div></div><ol class="trilha"><li>Viu o anúncio</li><li>Entrou no site</li><li>Chamou você</li><li>Comprou</li></ol></div>
+          <div class="passo__texto">
+            <p class="passo__nome">Funis</p>
+            <h2>Um passo puxa o outro</h2>
+            <p>Organizamos o caminho entre o interesse e a conversa, para o cliente não se perder nem desistir no meio.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <div class="cena cena--verde" aria-hidden="true"><div class="celular"><div data-app="zap"></div></div><div class="celular"><div data-app="direct"></div></div></div>
+          <div class="passo__texto">
+            <p class="passo__nome">WhatsApp e Instagram</p>
+            <h2>A conversa começa</h2>
+            <p>Com um toque ele já está falando com você, no WhatsApp ou no direct, com a mensagem pronta para enviar.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <div class="cena cena--ceu" aria-hidden="true"><div class="celular"><div data-app="ia"></div></div></div>
+          <div class="passo__texto">
+            <p class="passo__nome">IA</p>
+            <h2>Ninguém fica esperando</h2>
+            <p>Um assistente responde as primeiras perguntas na hora, mesmo fora do horário, e depois passa o cliente para você.</p>
+            <p class="passo__nota">Exemplo: o assistente de uma pousada, às 22h40.</p>
+          </div>
+        </li>
+        <li class="passo">
+          <div class="cena cena--noite" aria-hidden="true"><div class="celular"><div data-app="lembretes"></div></div></div>
+          <div class="passo__texto">
+            <p class="passo__nome">Automações</p>
+            <h2>Nenhum retorno é esquecido</h2>
+            <p>Lembretes e mensagens saem sozinhos para quem ainda não fechou. E você acompanha o que está trazendo venda.</p>
+          </div>
+        </li>
       </ol>
-      <section class="feitos wrap" aria-labelledby="feitos">
-        <h2 id="feitos">Sites que a gente já fez</h2>
-        <div class="grade">
-            <a href="../projetos/"><img src="/images/work/cento-cinco-cover.jpg" alt="Tela do site Cento&amp;Cinco Burger" width="1200" height="750" loading="lazy" /><b>Cento&amp;Cinco Burger</b></a>
-            <a href="../projetos/"><img src="/images/work/kairos-cover.jpg" alt="Tela do site Kairos" width="1200" height="750" loading="lazy" /><b>Kairos</b></a>
-            <a href="../projetos/"><img src="/images/work/elena-voss-cover.jpg" alt="Tela do site Portfólio Elena Voss" width="1200" height="750" loading="lazy" /><b>Portfólio Elena Voss</b></a>
+      <section class="obras" aria-labelledby="feitos">
+        <div class="wrap obras__topo">
+          <h2 class="feitos" id="feitos">Sites que a gente já fez</h2>
+          <p class="p-lead">Escolha um, abra e navegue. Alguns são demonstrações com marcas fictícias.</p>
         </div>
-        <a class="botao" href="../projetos/">Ver todos os projetos</a>
+        <!-- pedaco:vitrine -->
       </section>
     </main>
-    <section class="fim" aria-label="Diagnóstico grátis">
+    <section class="fim" data-escuro aria-label="Diagnóstico grátis">
       <div class="wrap">
         <h2>Quer isso na sua empresa?</h2>
-        <p>9 perguntas rápidas e a resposta no seu WhatsApp.</p>
-        <a class="botao" href="../#diagnostico">Solicitar diagnóstico grátis</a>
+        <p>Faça o diagnóstico grátis: 9 perguntas rápidas e a resposta no seu WhatsApp.</p>
+        <a class="btn btn--ouro btn--lg" href="../#diagnostico">Diagnóstico grátis<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+        <p class="fim__pe">© 2026 Dalas Marketing · <a href="../grupo/">Grupo Kairos</a> · <a href="../termos/">Termos de serviço</a></p>
       </div>
     </section>
   </body>

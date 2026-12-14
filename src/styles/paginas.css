@@ -1,0 +1,548 @@
+/* As páginas como-trabalhamos/ e projetos/: entra depois de claro.css e apps.css. */
+body {
+  overflow-x: clip;
+}
+.capa {
+  overflow: hidden;
+  background: radial-gradient(60% 70% at 84% 0, rgba(63, 125, 255, 0.5), transparent), radial-gradient(44% 50% at 0 60%, rgba(63, 191, 110, 0.2), transparent), linear-gradient(170deg, #0a1536, #12308f);
+}
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 0;
+}
+.topo .nav__brand img {
+  width: 34px;
+}
+.topo .brand-word {
+  font-size: 21px;
+}
+.topo .brand-word small {
+  font-size: 9px;
+  color: var(--fog-100);
+}
+.topo__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 34px);
+  font-weight: 600;
+}
+.topo__links a:not(.btn):hover {
+  color: var(--gold-2);
+}
+.capa h1 {
+  max-width: 13em;
+  margin-top: clamp(34px, 5vw, 70px);
+  font: 800 clamp(2.5rem, 6.9vw, 6.2rem) / 0.98 var(--impacto);
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  color: #fff;
+}
+.capa--projetos h1 {
+  font-size: clamp(2.3rem, 5.6vw, 5rem);
+}
+.capa__texto {
+  max-width: 36em;
+  margin-top: 22px;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.55;
+  color: #dbe4fb;
+}
+
+/* ---------- os sites passando na abertura ---------- */
+.corrida {
+  display: grid;
+  gap: 22px;
+  width: 112%;
+  margin: clamp(40px, 5vw, 70px) 0 -70px -6%;
+  rotate: -3deg;
+}
+.corrida ul {
+  display: flex;
+  gap: 22px;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: corrida 70s linear infinite;
+}
+.corrida ul + ul {
+  animation-direction: reverse;
+}
+@keyframes corrida {
+  to {
+    transform: translateX(calc(-50% - 11px));
+  }
+}
+.tela {
+  flex: none;
+  height: clamp(170px, 20vw, 290px);
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 30px 50px -26px rgba(3, 8, 28, 0.9);
+}
+.tela img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.tela--pc {
+  aspect-ratio: 16 / 10;
+}
+.tela--cel {
+  aspect-ratio: 9 / 15;
+}
+
+/* ---------- os seis passos, ligados por uma linha de luz ---------- */
+.caminho {
+  --ate: 0;
+  position: relative;
+  margin-block: clamp(60px, 8vw, 120px) 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: passo;
+}
+.caminho::before,
+.caminho::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  translate: -50%;
+  border-radius: 4px;
+  background: var(--fio);
+}
+.caminho::after {
+  transform-origin: 50% 0;
+  transform: scaleY(var(--ate));
+  background: linear-gradient(var(--azul), #3f9d63 50%, #e0b552);
+}
+.passo {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.16fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(90px, 9vw, 130px);
+  counter-increment: passo;
+}
+.passo:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+}
+.passo + .passo {
+  margin-top: clamp(50px, 6vw, 90px);
+}
+.passo:nth-child(even) .cena {
+  order: 2;
+}
+/* a linha passa no meio da página; o número fica em cima dela */
+.passo::before {
+  content: counter(passo);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  translate: -50% -50%;
+  border: 4px solid var(--fio);
+  border-radius: 50%;
+  font: 800 22px/1 var(--impacto);
+  color: var(--texto);
+  background: #fff;
+  transition: 0.4s;
+}
+.passo.is-on::before {
+  border-color: var(--azul);
+  color: #fff;
+  background: var(--azul);
+}
+.passo__nome {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--azul);
+}
+.passo h2 {
+  margin-top: 8px;
+  font: 800 clamp(2rem, 3.7vw, 3.3rem) / 1.02 var(--impacto);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: var(--tinta);
+}
+.passo h2 + p {
+  margin-top: 18px;
+  font-size: 1.13rem;
+  line-height: 1.6;
+  color: var(--texto);
+}
+.passo__nota {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: #5d688d;
+}
+.cena {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  height: 690px;
+  border-radius: 44px;
+  background: linear-gradient(150deg, #3f74f5, #0f2c9c);
+}
+.cena--noite {
+  background: radial-gradient(70% 60% at 80% 10%, rgba(63, 125, 255, 0.75), transparent), #0a1536;
+}
+.cena--ouro {
+  background: linear-gradient(150deg, #f8e3ac, #d3a240);
+}
+.cena--verde {
+  background: linear-gradient(150deg, #34a866, #0c4426);
+}
+.cena--ceu {
+  background: linear-gradient(150deg, #cfe0ff, #6d9bff);
+}
+/* dois celulares lado a lado: um mais alto que o outro */
+.celular + .celular {
+  margin-top: 60px;
+}
+.celular:has(+ .celular) {
+  margin-bottom: 60px;
+}
+.cena--verde .celular {
+  width: 268px;
+  height: 570px;
+}
+
+/* aparelho mais estreito: só o ícone de ligar, para o nome caber inteiro */
+.cena--verde .chat__topo div + svg:not(:last-child),
+.cena--verde .app--direct .chat__topo svg:last-child {
+  display: none;
+}
+
+/* a janela do computador com o site rolando */
+.janela {
+  overflow: hidden;
+  border-radius: 14px;
+  background: #e8ebf2;
+  box-shadow: 0 50px 70px -34px rgba(5, 10, 30, 0.8);
+}
+.janela > p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+}
+.janela i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+.janela i + i {
+  background: #febc2e;
+}
+.janela i + i + i {
+  background: #28c840;
+}
+.janela span {
+  flex: 1;
+  margin: 0 40px 0 14px;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  text-align: center;
+  color: #3a4468;
+  background: #fff;
+}
+.janela > div {
+  container-type: size;
+  overflow: hidden;
+  aspect-ratio: 16 / 10.5;
+}
+.janela img,
+.celular--mini img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.janela.is-viva img,
+.celular--mini.is-viva img {
+  animation: app-rola 22s ease-in-out 0.6s infinite alternate;
+}
+.cena .janela {
+  position: absolute;
+  left: 5%;
+  top: 70px;
+  width: 82%;
+}
+.cena .janela > div {
+  aspect-ratio: 1 / 1;
+}
+.cena .janela + .celular {
+  position: absolute;
+  right: 5%;
+  bottom: 44px;
+  width: 210px;
+  height: 428px;
+  padding: 6px;
+  border-radius: 34px;
+}
+.cena .janela + .celular .app {
+  border-radius: 28px;
+}
+.cena .janela + .celular::after {
+  top: 12px;
+  width: 58px;
+  height: 16px;
+}
+
+/* a trilha do funil acende junto com o que acontece no celular */
+.trilha {
+  position: relative;
+  display: grid;
+  gap: 40px;
+  margin: 0;
+  padding: 0 0 0 10px;
+  list-style: none;
+}
+.trilha li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 700 1.02rem/1.2 var(--impacto);
+  color: #7a5b1c;
+  transition: color 0.4s;
+}
+.trilha li::before {
+  content: '';
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0.7;
+  transition: 0.4s;
+}
+.trilha li + li::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  bottom: calc(100% + 1px);
+  width: 4px;
+  height: 36px;
+  background: #fff;
+  opacity: 0.6;
+  transition: 0.4s;
+}
+.trilha .is-on {
+  color: #1d1503;
+}
+.trilha .is-on::before,
+.trilha .is-on::after {
+  opacity: 1 !important;
+  background: #14733c !important;
+}
+
+/* ---------- sites que a gente já fez ---------- */
+.obras {
+  margin-top: clamp(60px, 8vw, 120px);
+}
+.feitos {
+  font: 800 clamp(2.2rem, 5.4vw, 4.6rem) / 1 var(--impacto);
+  letter-spacing: -0.05em;
+  color: var(--azul-2);
+}
+.obras-lista {
+  display: grid;
+  gap: clamp(22px, 3vw, 40px);
+  margin-block: clamp(50px, 6vw, 90px);
+  padding: 0;
+  list-style: none;
+}
+.obra {
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  height: 560px;
+  border-radius: 44px;
+  background: radial-gradient(60% 90% at 78% 100%, color-mix(in srgb, var(--luz) 62%, transparent), transparent), var(--tom);
+}
+.obra__texto {
+  padding: 0 0 0 clamp(26px, 4vw, 60px);
+}
+.obra h2 {
+  font: 800 clamp(1.9rem, 3.3vw, 3rem) / 1.02 var(--impacto);
+  letter-spacing: -0.045em;
+  color: var(--tinta);
+}
+.obra__texto p {
+  margin: 12px 0 26px;
+  font-size: 1.08rem;
+  color: var(--texto);
+}
+.obra__telas {
+  position: relative;
+  height: 100%;
+}
+.obra .janela {
+  position: absolute;
+  left: 6%;
+  top: 64px;
+  width: 104%;
+}
+.celular--mini {
+  position: absolute;
+  left: 0;
+  bottom: -46px;
+  width: 190px;
+  height: 396px;
+  padding: 6px;
+  border-radius: 32px;
+}
+.celular--mini > div {
+  container-type: size;
+  overflow: hidden;
+  height: 100%;
+  border-radius: 26px;
+}
+.celular--mini::after {
+  top: 12px;
+  width: 54px;
+  height: 15px;
+}
+
+/* ---------- fim ---------- */
+.fim {
+  padding: clamp(70px, 9vw, 130px) 0 30px;
+  text-align: center;
+  background: radial-gradient(50% 90% at 50% 100%, rgba(63, 125, 255, 0.6), transparent), #0a1536;
+}
+.fim h2 {
+  font: 800 clamp(2.1rem, 5vw, 4.2rem) / 1 var(--impacto);
+  letter-spacing: -0.05em;
+  color: #fff;
+}
+.fim p {
+  margin: 18px 0 30px;
+  font-size: 1.1rem;
+  color: #dbe4fb;
+}
+.fim .fim__pe {
+  margin: clamp(60px, 8vw, 110px) 0 0;
+  font-size: 0.92rem;
+}
+.fim__pe a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1300px) {
+  .cena--verde .celular {
+    width: 236px;
+    height: 510px;
+  }
+}
+@media (max-width: 1120px) {
+  .caminho::before,
+  .caminho::after {
+    display: none;
+  }
+  .passo,
+  .passo:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .passo:nth-child(even) .cena {
+    order: 0;
+  }
+  .passo + .passo {
+    margin-top: 70px;
+  }
+  .passo::before {
+    position: static;
+    translate: none;
+    grid-row: 2;
+    margin-bottom: -10px;
+  }
+  .obra {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    height: auto;
+  }
+  .obra__texto {
+    padding: 34px 26px 0;
+  }
+  .obra__telas {
+    height: clamp(330px, 74vw, 560px);
+  }
+  .obra .janela {
+    left: 26px;
+    top: 34px;
+    width: 100%;
+  }
+  .celular--mini {
+    left: 14px;
+    width: 140px;
+    height: 292px;
+    border-radius: 26px;
+  }
+  .celular--mini > div {
+    border-radius: 20px;
+  }
+}
+@media (max-width: 620px) {
+  .topo__links a:not(.btn) {
+    display: none;
+  }
+  .corrida {
+    width: 130%;
+  }
+  .cena {
+    height: 660px;
+    border-radius: 34px;
+  }
+  .cena:not(.cena--noite):has(.trilha) {
+    flex-direction: column;
+    height: auto;
+    padding: 34px 0;
+  }
+  .trilha {
+    gap: 22px;
+    padding: 0;
+  }
+  .trilha li + li::after {
+    height: 18px;
+  }
+  /* as duas conversas: uma em cima da outra, sem apertar o texto */
+  .cena--verde {
+    flex-direction: column;
+    height: auto;
+    padding: 34px 0;
+  }
+  .cena--verde .celular {
+    width: 280px;
+    height: 570px;
+    margin: 0;
+  }
+  .cena .janela {
+    top: 46px;
+    width: 90%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corrida ul {
+    animation: none;
+  }
+}
