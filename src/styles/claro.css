@@ -332,7 +332,7 @@ body {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 570px) minmax(0, 1fr);
   align-items: center;
   overflow: hidden;
   min-height: min(100svh, 940px);
@@ -360,13 +360,16 @@ body {
   color: #cbd6f3;
 }
 .mapa h3 {
-  margin: 30px 0 12px;
-  font: 700 1.3rem / 1.2 var(--impacto);
-  letter-spacing: -0.02em;
+  margin: clamp(26px, 3.6vh, 40px) 0 16px;
+  font: 800 clamp(1.5rem, 2vw, 1.85rem) / 1.15 var(--impacto);
+  letter-spacing: -0.03em;
+  color: #fff;
 }
+/* seis cartões brancos, dois por linha: o serviço, o que a pessoa quer e o botão Ver */
 .mapa__metas {
   display: grid;
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -384,57 +387,82 @@ body {
   --cor: 45, 255, 126; /* verde neon */
 }
 .meta {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 7px 8px 7px 7px;
-  border: 1px solid rgba(var(--cor), 0.22);
-  border-radius: 18px;
-  background: rgba(16, 30, 78, 0.6);
-  transition: background 0.35s, border-color 0.35s, translate 0.35s var(--ease);
+  --tinta-m: #1b46c4;
+  position: relative;
+  border-radius: 20px;
+  color: #0b1640;
+  background: #fff;
+  box-shadow: 0 18px 30px -20px rgba(0, 0, 0, 0.8);
+  transition: translate 0.35s var(--ease), box-shadow 0.35s;
 }
+.meta--ouro {
+  --tinta-m: #96690f;
+}
+.meta--verde {
+  --tinta-m: #0d7a3d;
+}
+.meta:hover {
+  translate: 0 -3px;
+}
+/* o que está com a aranha ganha a moldura da cor dele */
 .meta.is-on {
-  translate: 10px 0;
-  border-color: rgb(var(--cor));
-  background: rgba(var(--cor), 0.17);
+  translate: 0 -3px;
+  box-shadow: 0 0 0 3px rgb(var(--cor)), 0 0 44px rgba(var(--cor), 0.5);
 }
 .meta__nome {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+  padding: 16px 16px 17px;
+  border-radius: inherit;
   text-align: left;
+  align-content: start;
 }
 .meta__nome svg {
-  flex: none;
   width: 44px;
   height: 44px;
-  padding: 11px;
-  border-radius: 13px;
-  color: rgb(var(--cor));
-  background: rgba(var(--cor), 0.14);
+  padding: 10px;
+  border-radius: 14px;
+  color: var(--tinta-m);
+  background: rgba(var(--cor), 0.24);
+  transition: color 0.35s, background 0.35s;
+}
+.meta.is-on .meta__nome svg {
+  color: #0b1640;
+  background: rgb(var(--cor));
 }
 .meta b {
   display: block;
-  font-size: 16px;
-  line-height: 1.25;
+  font: 800 1.15rem / 1.2 var(--impacto);
+  letter-spacing: -0.025em;
 }
 .meta small {
-  font-size: 13.5px;
-  color: #bccaee;
+  display: block;
+  margin-top: 4px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--texto);
 }
 .meta__ver {
+  position: absolute;
+  top: 16px;
+  right: 16px;
   display: flex;
   align-items: center;
   gap: 6px;
   height: 44px;
-  padding: 0 14px 0 18px;
-  border-radius: 13px;
+  padding: 0 14px 0 17px;
+  border-radius: 99px;
   font-weight: 800;
   font-size: 15px;
-  color: #0b1640;
-  background: rgb(var(--cor));
+  color: #fff;
+  background: var(--tinta-m);
   transition: filter 0.25s;
+}
+.meta--ouro .meta__ver {
+  color: #2b1f05;
+  background: linear-gradient(180deg, #f6dd9c, #e0b552);
 }
 .meta__ver:hover {
   filter: brightness(1.12);
@@ -844,7 +872,7 @@ body {
   margin-left: calc(var(--pc) / -2);
   transform: translateX(calc(var(--d) * 74%)) translateZ(calc(var(--a) * -330px)) rotateY(calc(var(--d) * -27deg));
   transform-style: preserve-3d;
-  transition: transform 1.1s var(--ease), opacity 0.8s;
+  transition: transform 0.85s var(--ease), opacity 0.6s;
   cursor: pointer;
 }
 .site.is-frente {
@@ -875,7 +903,7 @@ body {
 }
 /* enquanto está na frente (TEMPO, em obras.js), o site rola sozinho */
 .is-viva .is-frente .site__tela img {
-  animation: site-rola 3.6s cubic-bezier(0.45, 0, 0.3, 1) 0.5s both;
+  animation: site-rola 2.4s cubic-bezier(0.45, 0, 0.3, 1) 0.35s both;
 }
 @keyframes site-rola {
   to {
@@ -936,7 +964,7 @@ body {
 .is-frente .site__cel,
 .is-frente .site__solto {
   opacity: 1;
-  transition-delay: 0.45s;
+  transition-delay: 0.2s;
 }
 .is-frente .site__cel {
   transform: translateZ(90px);
@@ -1191,7 +1219,7 @@ body {
 
 @media (max-width: 1250px) {
   .mapa {
-    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
   }
   .palco {
     --vao: 150px;
@@ -1232,9 +1260,6 @@ body {
     order: 4;
     padding-bottom: 50px;
   }
-  .meta.is-on {
-    translate: none;
-  }
   .palco {
     --vao: 235px;
     grid-template-columns: minmax(0, 1fr);
@@ -1264,6 +1289,20 @@ body {
   }
 }
 @media (max-width: 800px) {
+  .mapa__metas {
+    gap: 10px;
+  }
+  .meta__nome {
+    padding: 13px;
+  }
+  .meta__ver {
+    top: 13px;
+    right: 13px;
+    padding: 0 11px 0 14px;
+  }
+  .meta small {
+    font-size: 14px;
+  }
   .mapa__no i {
     width: 50px;
     height: 50px;
@@ -1277,7 +1316,7 @@ body {
     padding-inline: 8px;
   }
   .mapa__balao {
-    max-width: 190px;
+    max-width: min(190px, 47vw);
     font-size: 14px;
   }
   .palco {

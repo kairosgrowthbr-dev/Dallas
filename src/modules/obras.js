@@ -3,7 +3,7 @@
  * flutuando em volta; os outros esperam dos lados, em perspectiva, e a fila passa sozinha.
  * Setas, nomes, teclado, arrastar ou tocar num site do lado também trocam.
  */
-const TEMPO = 4000; // cada site fica 4 segundos na frente (o mesmo tempo da rolagem em claro.css)
+const TEMPO = 2800; // cada site fica quase 3 segundos na frente (o mesmo tempo da rolagem em claro.css)
 
 export function initObras({ reduceMotion = false } = {}) {
   const palco = document.getElementById('obras-palco');
@@ -87,7 +87,7 @@ export function initObras({ reduceMotion = false } = {}) {
   mostra(0);
   const quadro = (agora) => {
     if (!visto) return;
-    if (!parado) passou += Math.min(1000, agora - antes); // pelo relógio: em aparelho lento também são 4 segundos
+    if (!parado) passou += Math.min(1000, agora - antes); // pelo relógio: em aparelho lento o tempo é o mesmo
     antes = agora;
     secao.style.setProperty('--passou', (passou / TEMPO).toFixed(3));
     if (passou > TEMPO) mostra(atual + 1);
