@@ -6890,8 +6890,8 @@ svg use {
 }
 
 /* ---------- vidro canelado em movimento (src/modules/vidro.js) ----------
-   como a vitrine da Central: luzes azul, dourada e verde passam por trás
-   do vidro conforme a página rola */
+   como a vitrine da Central: luzes azul, dourada e verde passam devagar
+   por trás do vidro, acendendo e apagando */
 .claro,
 .kairos {
   position: relative;

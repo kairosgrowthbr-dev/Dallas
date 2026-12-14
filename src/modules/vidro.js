@@ -1,6 +1,7 @@
 /**
  * Vidro canelado, como o de uma vitrine: atrás dele passam luzes azul, dourada
- * e verde. A rolagem empurra as luzes e entorta o vidro; o mouse acende um ponto.
+ * e verde. Elas passam sozinhas, devagar, acendendo e apagando de leve (a rolagem
+ * não mexe nelas); o mouse acende um ponto.
  * Uma tela por parte com [data-vidro="claro" | "escuro"], parada enquanto a parte rola.
  */
 const VERT = 'attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }';
@@ -8,7 +9,7 @@ const FRAG = `
 precision highp float;
 uniform vec2 uRes;
 uniform vec2 uMouse;
-uniform float uTime, uRola, uVel, uCana, uDark, uCalma;
+uniform float uTime, uCana, uDark, uCalma;
 
 float bola(vec2 p, vec2 c, float r) {
   float d = length(p - c) / (r * clamp(uRes.x / uRes.y, 0.5, 1.0)); // tela estreita, luz menor
@@ -23,11 +24,11 @@ void main() {
   float f = fract(k) - 0.5;
   float lente = f * (1.0 - 1.1 * f * f);
   vec2 q = p;
-  q.x -= lente * uCana * (4.6 + abs(uVel) * 5.0);
-  q.y += f * f * 0.22 + lente * uVel * 0.5;
+  q.x -= lente * uCana * 4.6;
+  q.y += f * f * 0.22;
 
-  // as luzes andam em volta da tela com a rolagem
-  float a = uRola * 1.9 + uTime * 0.07;
+  // as luzes dão a volta na tela bem devagar (pouco mais de um minuto)
+  float a = uTime * 0.085;
   vec2 m = vec2(asp * 0.5, 0.5);
   vec2 orb = vec2(asp * 0.52, 0.5);
   float azul = bola(q, m + orb * vec2(cos(a), sin(a * 1.1)), 0.62);
@@ -35,6 +36,12 @@ void main() {
   float ouro = bola(q, m + orb * vec2(cos(a + 1.9), sin(a + 2.2)), 0.52);
   float verde = bola(q, m + orb * vec2(cos(a + 4.9), sin(a + 5.1)), 0.28);
   float luz = bola(q, uMouse * vec2(asp, 1.0), 0.26);
+
+  // cada cor acende e apaga no seu ritmo, de 11 a 16 segundos
+  azul *= 0.6 + 0.4 * sin(uTime * 0.55);
+  azul2 *= 0.6 + 0.4 * sin(uTime * 0.43 + 2.1);
+  ouro *= 0.6 + 0.4 * sin(uTime * 0.5 + 4.2);
+  verde *= 0.6 + 0.4 * sin(uTime * 0.39 + 1.2);
 
   // no meio, atrás do texto, as cores ficam mais leves
   float lado = mix(uCalma, 1.0, smoothstep(0.1, 0.46, abs(p.x / asp - 0.5)));
@@ -45,7 +52,7 @@ void main() {
   claro = mix(claro, vec3(0.93, 0.76, 0.43), ouro * 0.9 * lado);
   claro = mix(claro, vec3(0.1, 0.25, 0.78), azul * 0.95 * lado);
   claro = mix(claro, vec3(0.3, 0.47, 0.95), azul2 * 0.75 * lado);
-  claro = mix(claro, vec3(0.97, 0.86, 0.6), luz * 0.4 * lado);
+  claro = mix(claro, vec3(0.97, 0.86, 0.6), luz * 0.3 * lado);
   claro *= 1.0 - vec3(0.085, 0.07, 0.04) * smoothstep(0.0, 0.5, f);
   claro = mix(claro, vec3(1.0), brilho * 0.45);
 
@@ -85,17 +92,16 @@ function monta(host, { reduceMotion, lowPower }) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['uRes', 'uMouse', 'uTime', 'uRola', 'uVel', 'uCana', 'uDark', 'uCalma'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['uRes', 'uMouse', 'uTime', 'uCana', 'uDark', 'uCalma'].map((n) => [n, gl.getUniformLocation(prog, n)]));
   host.prepend(layer);
 
   const escala = lowPower ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.25);
-  const alvo = { rola: 0, x: 0.5, y: 0.5 };
-  let rola = 0;
-  let vel = 0;
+  const alvo = { x: 0.5, y: 0.5 };
   let x = 0.5;
   let y = 0.5;
   let raf = 0;
   let visto = false;
+  let ultimo = 0;
 
   function tamanho() {
     const w = canvas.clientWidth;
@@ -109,39 +115,31 @@ function monta(host, { reduceMotion, lowPower }) {
     gl.uniform1f(u.uCalma, w < 700 ? 0.2 : 0.3);
     gl.uniform1f(u.uDark, host.dataset.vidro === 'escuro' ? 1 : 0);
   }
-  const mede = () => {
-    alvo.rola = (window.innerHeight - host.getBoundingClientRect().top) / window.innerHeight;
-  };
   function desenha(t) {
-    const antes = rola;
-    rola += (alvo.rola - rola) * 0.09;
-    vel += (Math.max(-0.5, Math.min(0.5, (rola - antes) * 9)) - vel) * 0.12;
-    x += (alvo.x - x) * 0.06;
-    y += (alvo.y - y) * 0.06;
+    x += (alvo.x - x) * 0.05;
+    y += (alvo.y - y) * 0.05;
     gl.uniform1f(u.uTime, t / 1000);
-    gl.uniform1f(u.uRola, rola);
-    gl.uniform1f(u.uVel, vel);
     gl.uniform2f(u.uMouse, x, y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+  // 30 quadros por segundo bastam para um movimento lento
   const anda = (t) => {
-    desenha(t);
+    if (t - ultimo > 30) {
+      ultimo = t;
+      desenha(t);
+    }
     raf = visto ? requestAnimationFrame(anda) : 0;
   };
 
   tamanho();
-  mede();
-  rola = alvo.rola;
   new ResizeObserver(() => {
     tamanho();
-    if (!raf) desenha(0);
+    desenha(ultimo);
   }).observe(canvas);
   if (reduceMotion) {
-    rola = alvo.rola = 0.6;
     desenha(0);
     return;
   }
-  window.addEventListener('scroll', mede, { passive: true });
   window.addEventListener('pointermove', (e) => {
     alvo.x = e.clientX / window.innerWidth;
     alvo.y = 1 - e.clientY / window.innerHeight;
