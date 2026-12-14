@@ -5692,18 +5692,6 @@ svg use {
   border-radius: 37px;
   background: radial-gradient(circle at 50% 45%, #2b8250, #08120d 72%);
 }
-.fone__marca {
-  position: absolute;
-  top: 72px;
-  width: 62%;
-  height: auto;
-}
-.fone .vid.has-video .fone__marca {
-  z-index: 1;
-  top: auto;
-  bottom: 34px;
-  width: 50%;
-}
 .fone .vid__soon {
   bottom: 46px;
 }
@@ -5938,11 +5926,13 @@ svg use {
   translate: -50% -50%;
 }
 .gkcall__in::before {
+  scale: calc(0.75 + var(--rolou, 0.5) * 0.6);
   background: repeating-radial-gradient(circle, transparent 0 43px, rgba(176, 138, 62, 0.32) 43px 44px);
   -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%);
   mask: radial-gradient(circle, #000 20%, transparent 68%);
 }
 .gkcall__in::after {
+  rotate: calc(var(--rolou, 0) * 220deg);
   width: 196px;
   height: 196px;
   background: repeating-conic-gradient(rgba(176, 138, 62, 0.75) 0 0.6deg, transparent 0.6deg 6deg);
@@ -6807,32 +6797,32 @@ svg use {
   width: 64%;
 }
 
-/* faixinha de logos dos clientes, igual à faixa do começo do site */
+/* clientes: o título fica fora e as logos correm pela faixa de ponta a ponta */
 .clients {
-  display: flex;
-  align-items: center;
-  gap: clamp(20px, 3vw, 44px);
-  padding: 20px 0 20px max(20px, calc((100% - var(--maxw)) / 2));
+  position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: var(--ink-950);
+  padding-top: clamp(30px, 3.6vw, 48px);
+  background: #eef3ef;
 }
 .clients__title {
-  flex: none;
-  max-width: 10.5em;
-  margin: 0;
+  margin: 0 var(--gutter) clamp(18px, 2vw, 26px);
+  text-align: center;
   font-family: var(--destaque);
   font-stretch: 125%;
-  font-size: 1.12rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--gold-2);
+  font-size: clamp(1.35rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--green-deep);
+}
+.clients__faixa {
+  padding: 22px 0;
+  background: var(--ink-950);
 }
 .clients__view {
-  flex: 1;
-  min-width: 0;
-  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .clients__track {
   display: flex;
@@ -6887,20 +6877,112 @@ svg use {
   }
 }
 @media (max-width: 700px) {
-  .clients {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 14px;
+  .clients__faixa {
     padding: 18px 0;
-  }
-  .clients__title {
-    max-width: none;
-    text-align: center;
   }
   .clients__group img {
     height: 32px;
   }
   .clients__group .alta {
     height: 48px;
+  }
+}
+
+/* ---------- fundo em movimento (src/modules/fundo.js) ---------- */
+[data-fundo] {
+  isolation: isolate;
+}
+.proof,
+.pjcta,
+.kairos {
+  position: relative;
+  overflow: clip;
+}
+.fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.asa {
+  position: absolute;
+  right: -6%;
+  width: min(1100px, 118%);
+  aspect-ratio: 5 / 3;
+  translate: 0 -50%;
+}
+.asa--esq {
+  right: auto;
+  left: -6%;
+  scale: -1 1;
+}
+.asa svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: translate(calc((0.5 - var(--p, 0)) * 90px), calc((0.5 - var(--p, 0)) * 190px)) rotate(calc((var(--p, 0) - 0.5) * -14deg));
+  transition: transform 0.35s ease-out;
+}
+.asa g {
+  animation: asa-respira 7s ease-in-out infinite alternate;
+}
+@keyframes asa-respira {
+  to {
+    transform: translate(-16px, 14px);
+  }
+}
+.asa path {
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease-out;
+}
+.asa .fio {
+  stroke-width: 1.6;
+  opacity: 0.5;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: calc(1 - min(1, var(--p, 0) * 2.1 + var(--i) * 0.02));
+}
+.asa .brilho {
+  stroke-width: 4;
+  stroke-dasharray: 0.13 2;
+  stroke-dashoffset: calc(0.13 - var(--p, 0) * 1.9 + var(--i) * 0.04);
+  filter: drop-shadow(0 0 7px var(--green));
+}
+.asa .a {
+  stop-color: var(--green);
+}
+.asa .b {
+  stop-color: var(--green-deep);
+}
+.asa .c {
+  stop-color: var(--gold);
+}
+/* no fundo escuro, os mesmos fios em tons claros */
+.kairos .asa .b {
+  stop-color: var(--green);
+}
+.kairos .asa .c {
+  stop-color: var(--gold-2);
+}
+.kairos .asa .fio {
+  opacity: 0.3;
+}
+.gkcall__in .asa {
+  width: 640px;
+  right: -40px;
+  opacity: 0.75;
+}
+.gkcall__in .asa--esq {
+  right: -40px;
+  left: auto;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .asa g {
+    animation: none;
+  }
+  .asa .brilho {
+    display: none;
   }
 }
