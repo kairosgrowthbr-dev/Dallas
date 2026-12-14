@@ -6179,7 +6179,7 @@ svg use {
   background:
     linear-gradient(0deg, var(--ink-950), transparent 22%),
     radial-gradient(46% 78% at 0 100%, rgba(6, 13, 34, 0.97) 45%, transparent),
-    radial-gradient(46% 78% at 100% 100%, rgba(6, 13, 34, 0.97) 45%, transparent);
+    radial-gradient(46% 100% at 100% 100%, rgba(6, 13, 34, 0.94) 48%, transparent);
 }
 .serra__nome {
   --letra: min(10.6vw, var(--alto) * 0.235);
@@ -6234,7 +6234,8 @@ svg use {
   display: none;
 }
 .serra[data-nome='frente'] .serra__nome {
-  top: 35%;
+  --letra: min(9vw, var(--alto) * 0.2);
+  top: 29.5%;
 }
 .serra[data-nome='frente'] .serra__nome p {
   display: flex;
@@ -6254,7 +6255,7 @@ svg use {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: end;
-  gap: 37vw; /* a largura da igreja: o texto fica dos dois lados dela */
+  gap: clamp(20px, 2.2vw, 32px) 37vw; /* 37vw é a largura da igreja: o texto fica dos dois lados dela */
   padding: 0 clamp(18px, 4vw, 72px) clamp(36px, 4vw, 60px);
 }
 .serra__asa {
@@ -6287,11 +6288,58 @@ svg use {
   margin: 0;
   max-width: 34em;
   font-size: clamp(0.98rem, 1.2vw, 1.12rem);
+  font-weight: 500;
   line-height: 1.6;
-  color: #e4e7f0;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(6, 13, 34, 0.8);
 }
-.serra__texto p b {
-  color: var(--gold-2);
+/* a frase mais importante do banner: onde estamos e quem atendemos */
+.serra__faixa {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(20px, 3vw, 48px);
+  padding: clamp(16px, 1.7vw, 26px) clamp(18px, 2.4vw, 38px);
+  border: 1px solid rgba(241, 220, 166, 0.55);
+  border-radius: 20px;
+  background: rgba(6, 13, 34, 0.84);
+  box-shadow: 0 0 50px -8px rgba(255, 206, 110, 0.4);
+}
+.serra__faixa p {
+  margin: 0;
+  font-size: clamp(1.08rem, 1.55vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.serra__faixa p + p {
+  padding-left: clamp(20px, 3vw, 48px);
+  border-left: 2px solid var(--gold);
+}
+.serra__faixa span,
+.serra__faixa strong {
+  display: block;
+}
+.serra__faixa strong {
+  font-family: var(--impacto);
+  font-size: clamp(1.5rem, 2.75vw, 2.7rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+/* cada lugar acende em dourado, um depois do outro */
+.serra__faixa b {
+  font-weight: inherit;
+  white-space: nowrap;
+  color: #ffd87c;
+  text-shadow: 0 0 26px rgba(255, 206, 110, 0.55);
+  transition: color 0.8s, text-shadow 0.8s;
+  transition-delay: calc(0.7s + var(--n) * 0.35s);
+}
+.serra:not(.is-acesa) .serra__faixa b {
+  color: #fff;
+  text-shadow: none;
 }
 /* o botão mais forte da seção: largo, dourado, com um brilho que passa */
 .serra__btn {
@@ -6367,13 +6415,28 @@ svg use {
     aspect-ratio: auto;
     width: calc(var(--alto) * 1.638);
   }
-  .serra__nome {
+  .serra__nome,
+  .serra[data-nome='frente'] .serra__nome {
     --letra: 15.6vw;
   }
   .serra__in {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     padding-top: calc(var(--alto) - 40px);
+  }
+  .serra__faixa {
+    grid-row: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px;
+  }
+  .serra__faixa p + p {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 2px solid var(--gold);
+  }
+  .serra__faixa strong {
+    font-size: clamp(1.75rem, 8.4vw, 2.7rem);
   }
 }
 
