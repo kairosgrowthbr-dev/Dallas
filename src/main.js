@@ -1,5 +1,7 @@
 import './styles/main.css';
 import './styles/pecas.css';
+import './styles/claro.css';
+import './styles/final.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -8,16 +10,16 @@ import { initContact } from './modules/contact.js';
 import { runIntro } from './modules/intro.js';
 import { initNav } from './modules/nav.js';
 import { initAbertura } from './modules/abertura.js';
-import { initHeroOrbit } from './modules/hero-orbit.js';
+import { initAsa } from './modules/asa.js';
 import { initReveals } from './modules/reveals.js';
 import { initMural } from './modules/mural.js';
+import { initObras } from './modules/obras.js';
 import { initVitrine } from './modules/vitrine.js';
-import { initLetreiro } from './modules/letreiro.js';
+import { initCasa } from './modules/casa.js';
 import { initMethod } from './modules/method.js';
-import { initFaq } from './modules/faq.js';
 import { initFinal } from './modules/final.js';
+import { initFaq } from './modules/faq.js';
 import { initFloating } from './modules/floating.js';
-import { initSeda } from './modules/seda.js';
 import { initDiag } from './modules/diag.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -34,38 +36,20 @@ initContact(siteConfig);
 initNav();
 initDiag(siteConfig, opts);
 initFloating(opts);
-initSeda(opts);
 
-// recortes no formato de uma imagem: a máscara usa o endereço já resolvido da imagem vizinha
-document.querySelectorAll('[data-mask-from]').forEach((el) => {
-  const img = el.parentElement.querySelector(el.dataset.maskFrom);
-  if (!img) return;
-  const url = `url("${img.src}")`;
-  el.style.webkitMaskImage = url;
-  el.style.maskImage = url;
-});
-
-// foto que ainda não está no site: fica o monograma
-document.querySelectorAll('.team__photo img').forEach((img) => {
-  const hide = () => {
-    img.style.display = 'none';
-  };
-  if (img.complete && !img.naturalWidth) hide();
-  img.addEventListener('error', hide);
-});
-
-initHeroOrbit(opts);
 // o vídeo começa do zero quando a animação da logo termina
 runIntro(opts).then(() => initAbertura(opts));
 
 document.fonts.ready.then(() => {
   initReveals(opts);
   initMural(opts);
+  initObras(opts);
   initVitrine(opts);
-  initLetreiro({ reduceMotion });
+  initCasa(opts);
+  initAsa(opts);
   initMethod(opts);
-  initFaq(opts);
   initFinal(opts);
+  initFaq(opts);
   ScrollTrigger.refresh();
 });
 window.addEventListener('load', () => ScrollTrigger.refresh());

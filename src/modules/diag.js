@@ -171,7 +171,7 @@ export function initDiag(config, { reduceMotion = false } = {}) {
         .map((o) => `<button type="button" class="diag__opt${answers[step.key] === o ? ' is-on' : ''}" data-opt="${esc(o)}">${esc(o)}</button>`)
         .join('')}</div>`;
     } else {
-      html += `<label class="diag__field"><span><svg width="16" height="16"><use href="#i-crm" /></svg></span><input id="diag-input" type="text" autocomplete="name" placeholder="${esc(step.placeholder)}" value="${esc(answers.nome || '')}" /></label>`;
+      html += `<label class="diag__field"><span><svg width="16" height="16"><use href="#i-pessoa" /></svg></span><input id="diag-input" type="text" autocomplete="name" placeholder="${esc(step.placeholder)}" value="${esc(answers.nome || '')}" /></label>`;
       html += `<div class="diag__sum">${Object.entries(LABELS)
         .filter(([k]) => answers[k] && answers[k] !== 'não tem')
         .map(([k, l]) => `<span>${esc(l)}: <b>${esc(answers[k])}</b></span>`)

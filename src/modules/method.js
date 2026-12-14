@@ -1,63 +1,52 @@
-import { gsap } from 'gsap';
-import { initSilk } from './hero-orbit.js';
-
 /**
- * "Como a Dalas trabalha": a roda e os cartões andam juntos. Um cartão por vez acende
- * a sua peça na roda; o mouse, o toque ou o teclado escolhem, e aí a volta espera.
+ * "Como a Dalas trabalha": a asa, as mensagens em volta dela e os cartões andam juntos. Um cartão por vez acende
+ * a sua mensagem e vem para a frente da fila; as setas, o mouse, o toque ou o
+ * teclado escolhem, e aí a volta espera.
  */
-export function initMethod({ reduceMotion = false, lowPower = false } = {}) {
-  const pecas = document.getElementById('pecas');
-  const orbit = document.getElementById('orbit');
-  if (!pecas || !orbit) return;
-  const section = pecas.closest('.method');
-  const cartoes = [...pecas.querySelectorAll('.peca')];
-  const chips = [...orbit.querySelectorAll('.onode')];
+export function initMethod({ reduceMotion = false } = {}) {
+  const trilho = document.getElementById('pecas');
+  const ninho = document.getElementById('ninho');
+  if (!trilho || !ninho) return;
+  const secao = trilho.closest('section');
+  const cartoes = [...trilho.children];
+  const mensagens = [...ninho.querySelectorAll('.msg')];
 
   let atual = 0;
   let parado = false;
-  const mostra = (k) => {
-    atual = k;
-    cartoes.forEach((el, j) => el.classList.toggle('is-on', j === k));
-    orbit.dispatchEvent(new CustomEvent('acende', { detail: k }));
+  const mostra = (k, rola = true) => {
+    atual = (k + cartoes.length) % cartoes.length;
+    cartoes.forEach((el, j) => el.classList.toggle('is-on', j === atual));
+    ninho.dispatchEvent(new CustomEvent('acende', { detail: atual }));
+    if (!rola) return;
+    // só a fila anda de lado; a página fica onde está
+    const el = cartoes[atual];
+    const alvo = el.offsetLeft - (trilho.clientWidth - el.offsetWidth) / 2;
+    trilho.scrollTo({ left: alvo, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
   cartoes.forEach((el, k) => {
     ['pointerenter', 'focus', 'click'].forEach((tipo) => el.addEventListener(tipo, () => {
       parado = true;
-      mostra(k);
+      mostra(k, tipo !== 'pointerenter');
     }));
     ['pointerleave', 'blur'].forEach((tipo) => el.addEventListener(tipo, () => {
       parado = false;
     }));
   });
-  chips.forEach((c, k) => c.addEventListener('click', () => mostra(k)));
+  trilho.addEventListener('touchstart', () => {
+    parado = true;
+  }, { passive: true });
+  mensagens.forEach((c, k) => c.addEventListener('click', () => mostra(k)));
+  document.getElementById('srv-volta')?.addEventListener('click', () => mostra(atual - 1));
+  document.getElementById('srv-vai')?.addEventListener('click', () => mostra(atual + 1));
 
-  // fundo: a seda do hero em resolução baixa (não no modo leve) e os raios, só com a seção na tela
-  let visible = false;
+  // a volta só anda com a parte na tela
+  let visto = false;
   new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-  }).observe(section);
-  // os raios do fundo param fora da tela
-  new IntersectionObserver(([e]) => section.classList.toggle('is-off', !e.isIntersecting), { threshold: 0.1 }).observe(section);
-  // a volta só anda com a seção na tela
+    visto = e.isIntersecting;
+  }, { threshold: 0.35 }).observe(secao);
   if (!reduceMotion) {
     setInterval(() => {
-      if (visible && !parado && !document.hidden) mostra((atual + 1) % cartoes.length);
+      if (visto && !parado && !document.hidden) mostra(atual + 1);
     }, 3600);
   }
-
-  const silkCanvas = document.getElementById('method-silk');
-  const silk = silkCanvas && !lowPower && !reduceMotion ? initSilk(silkCanvas, 0.28) : null;
-  if (!silk) return;
-  let time = 40;
-  let acc = 0;
-  silk(time);
-  silkCanvas.classList.add('is-on');
-  gsap.ticker.add((_t, dt) => {
-    if (!visible || document.hidden) return;
-    acc += Math.min(dt || 16, 60) / 1000;
-    if (acc < 1 / 30) return;
-    time += acc;
-    acc = 0;
-    silk(time);
-  });
 }

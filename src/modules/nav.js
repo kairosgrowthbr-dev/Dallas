@@ -4,9 +4,20 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 export function initNav() {
   const nav = document.getElementById('nav');
   if (nav) {
-    const solid = () => nav.classList.toggle('is-solid', window.scrollY > 24);
+    let ultimo = window.scrollY;
+    const solid = () => {
+      const y = window.scrollY;
+      nav.classList.toggle('is-solid', y > 24);
+      // ao descer ele sai da frente do texto; ao subir, volta
+      if (Math.abs(y - ultimo) > 6) {
+        const menuAberto = document.getElementById('menu')?.hidden === false;
+        nav.classList.toggle('is-longe', y > ultimo && y > window.innerHeight * 0.8 && !menuAberto);
+        ultimo = y;
+      }
+    };
     solid();
     window.addEventListener('scroll', solid, { passive: true });
+    nav.addEventListener('focusin', () => nav.classList.remove('is-longe'));
 
     // o cabeçalho não tem fundo: sobre as partes brancas o nome troca para azul
     const marca = nav.querySelector('.nav__brand');
@@ -16,13 +27,8 @@ export function initNav() {
       const r = marca.getBoundingClientRect();
       const y = r.top + r.height / 2;
       const atras = document.elementsFromPoint(r.left + r.width / 2, y).find((el) => !nav.contains(el));
-      const zona = atras?.closest('.claro');
-      let claro = false;
-      if (zona && !atras.closest('.clients__faixa, .case, .vid')) {
-        const z = zona.getBoundingClientRect();
-        // o começo e o fim dessa parte são as ondas azuis
-        claro = !!atras.closest('.pjcta__card, .gkcall') || (y - z.top > 390 && z.bottom - y > 320);
-      }
+      // partes escuras levam data-escuro; no resto o fundo é branco
+      const claro = !!atras && !atras.closest('[data-escuro]');
       nav.classList.toggle('is-claro', claro);
     };
     const agenda = () => {
@@ -31,6 +37,9 @@ export function initNav() {
     clareia();
     window.addEventListener('scroll', agenda, { passive: true });
     window.addEventListener('resize', agenda);
+    nav.addEventListener('transitionend', (e) => {
+      if (e.target === nav) agenda();
+    });
   }
 
   document.querySelectorAll('[data-spy]').forEach((link) => {

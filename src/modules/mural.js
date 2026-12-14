@@ -1,6 +1,6 @@
 /** Vídeos de projetos e dos sites do grupo: só tocam enquanto estão na tela. */
 export function initMural({ reduceMotion = false } = {}) {
-  const videos = document.querySelectorAll('#mural video, .gk__shot video');
+  const videos = document.querySelectorAll('#mural video, .gk__tela video');
   if (!videos.length || reduceMotion) return;
   const io = new IntersectionObserver(
     (entries) =>
