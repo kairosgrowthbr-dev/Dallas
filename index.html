@@ -31,7 +31,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..800&family=Great+Vibes&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..800&family=Great+Vibes&family=Grand+Hotel&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap"
       rel="stylesheet"
     />
     <script>
@@ -243,7 +243,7 @@
           <button class="srvs__seta" id="srv-volta" type="button" aria-label="Serviço anterior"><svg aria-hidden="true"><use href="#i-l" /></svg></button>
           <ul class="srvs__trilho" id="pecas">
             <li class="srv srv--azul is-on" tabindex="0">
-              <div class="mock mock--anuncio" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Sua empresa</b><small>Patrocinado</small></div></div><div class="mock__arte"><b>Seu produto aqui</b><span>Para quem está perto e já procura</span></div><div class="mock__rodape"><span>Fale com a gente</span><span class="mock__botao">Enviar mensagem</span></div></div>
+              <div class="srv__app"><div data-app="insta" aria-hidden="true"></div></div>
               <div class="srv__texto">
                 <p class="srv__nome"><svg aria-hidden="true"><use href="#i-target" /></svg><span>Anúncios</span></p>
                 <h3>O cliente te encontra</h3>
@@ -251,7 +251,7 @@
               </div>
             </li>
             <li class="srv srv--marinho" tabindex="0">
-              <div class="mock mock--site" aria-hidden="true"><div class="mock__barra"><i></i><i></i><i></i><span>suaempresa.com.br</span></div><div class="mock__capa"><b>Por que escolher a sua empresa</b><span class="mock__botao">Pedir orçamento</span></div><div class="mock__tres"><span>Serviços</span><span>Fotos</span><span>Contato</span></div></div>
+              <div class="srv__app"><div data-app="site" aria-hidden="true"></div></div>
               <div class="srv__texto">
                 <p class="srv__nome"><svg aria-hidden="true"><use href="#i-site" /></svg><span>Sites</span></p>
                 <h3>Ele confere quem você é</h3>
@@ -259,7 +259,7 @@
               </div>
             </li>
             <li class="srv srv--ouro" tabindex="0">
-              <div class="mock mock--funil" aria-hidden="true"><span>Viu o anúncio</span><span>Entrou no site</span><span>Chamou você</span><span>Comprou</span></div>
+              <div class="srv__app"><div data-app="funil" aria-hidden="true"></div></div>
               <div class="srv__texto">
                 <p class="srv__nome"><svg aria-hidden="true"><use href="#i-funnel" /></svg><span>Funis</span></p>
                 <h3>Um passo puxa o outro</h3>
@@ -267,7 +267,7 @@
               </div>
             </li>
             <li class="srv srv--verde" tabindex="0">
-              <div class="mock mock--wa" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Sua empresa</b><small>online</small></div></div><div class="mock__conversa"><p>Olá! Vi o anúncio e quero saber o preço.</p><p class="eu">Oi! Claro. Me conta o que você procura?</p><p>Quero um orçamento para esta semana.</p></div></div>
+              <div class="srv__app"><div data-app="zap" aria-hidden="true"></div></div>
               <div class="srv__texto">
                 <p class="srv__nome"><svg aria-hidden="true"><use href="#i-wa" /></svg><span>WhatsApp</span></p>
                 <h3>A conversa começa</h3>
@@ -275,7 +275,7 @@
               </div>
             </li>
             <li class="srv srv--ceu" tabindex="0">
-              <div class="mock mock--ia" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Assistente da sua empresa</b><small>22h40, fora do horário</small></div></div><div class="mock__conversa"><p>Vocês atendem na minha cidade?</p><p class="eu">Atendemos sim! Qual é o seu nome?</p><p class="eu">Anotei. A equipe fala com você de manhã.</p></div></div>
+              <div class="srv__app"><div data-app="ia" aria-hidden="true"></div></div>
               <div class="srv__texto">
                 <p class="srv__nome"><svg aria-hidden="true"><use href="#i-robot" /></svg><span>IA</span></p>
                 <h3>Ninguém fica esperando</h3>
@@ -283,7 +283,7 @@
               </div>
             </li>
             <li class="srv srv--marinho" tabindex="0">
-              <div class="mock mock--fluxo" aria-hidden="true"><p><i></i>Cliente pediu um orçamento</p><span></span><p><i></i>No dia seguinte, a mensagem sai sozinha</p><span></span><p><i></i>Você recebe o aviso para fechar</p></div>
+              <div class="srv__app"><div data-app="lembretes" aria-hidden="true"></div></div>
               <div class="srv__texto">
                 <p class="srv__nome"><svg aria-hidden="true"><use href="#i-bolt" /></svg><span>Automações</span></p>
                 <h3>Nenhum retorno é esquecido</h3>
@@ -412,56 +412,57 @@
       </section>
 
       <!-- ================= VÍDEOS DE CLIENTES ================= -->
-      <section class="provas" id="depoimentos" aria-labelledby="provas-title" data-escuro>
-        <div class="wrap provas__in">
-          <div class="provas__texto">
-            <h2 class="impacto" id="provas-title" data-rise>Quem já fechou <span class="assinatura">com a gente</span></h2>
-            <div class="falas" aria-live="polite">
-              <div class="fala is-on">
+      <section class="provas" id="depoimentos" aria-labelledby="provas-title">
+        <div class="wrap">
+          <h2 class="impacto" id="provas-title" data-rise>Quem já fechou <span class="assinatura">com a gente</span></h2>
+          <!-- uma porta por cliente: coloque o caminho do vídeo em data-video (ex.: ./media/clientes/sigemec.mp4), de preferência em pé (9:16) -->
+          <ul class="empresas">
+            <li class="empresa empresa--sigemec is-on">
+              <button class="empresa__abre" type="button" aria-label="Sigemec Group"></button>
+              <img class="empresa__logo" src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" />
+              <div class="empresa__fala">
                 <h3>Já fechamos com uma das maiores empresas do Brasil.</h3>
                 <p>Em vídeo, o cliente conta como foi.</p>
                 <button class="btn btn--ouro" type="button" data-open="case-dialog">Ver o que criamos para eles</button>
               </div>
-              <div class="fala">
+              <div class="empresa__cel">
+                <button class="vid" type="button" data-video="" aria-label="Vídeo: Sigemec Group">
+                  <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                  <span class="vid__soon">Vídeo em breve</span>
+                </button>
+              </div>
+            </li>
+            <li class="empresa empresa--dragao">
+              <button class="empresa__abre" type="button" aria-label="Black Dragon Suplementos"></button>
+              <img class="empresa__logo" src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" loading="lazy" />
+              <div class="empresa__fala">
                 <h3>A Black Dragon Suplementos também fechou com a Dalas.</h3>
                 <p>Em vídeo, o cliente conta como foi.</p>
               </div>
-              <div class="fala">
+              <div class="empresa__cel">
+                <button class="vid" type="button" data-video="" aria-label="Vídeo: Black Dragon Suplementos">
+                  <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                  <span class="vid__soon">Vídeo em breve</span>
+                </button>
+              </div>
+            </li>
+            <li class="empresa empresa--central">
+              <button class="empresa__abre" type="button" aria-label="Central de Negócios"></button>
+              <img class="empresa__logo" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" loading="lazy" />
+              <div class="empresa__fala">
                 <h3>A Central de Negócios é cliente e divide a casa com a gente.</h3>
                 <p>Em vídeo, o cliente conta como foi.</p>
               </div>
-            </div>
-            <div class="provas__setas">
-              <button class="srvs__seta" type="button" data-volta aria-label="Cliente anterior"><svg aria-hidden="true"><use href="#i-l" /></svg></button>
-              <button class="srvs__seta" type="button" data-vai aria-label="Próximo cliente"><svg aria-hidden="true"><use href="#i-r" /></svg></button>
-            </div>
-          </div>
-          <!-- um celular por cliente: coloque o caminho do vídeo em data-video (ex.: ./media/clientes/sigemec.mp4), de preferência em pé (9:16) -->
-          <ul class="cels">
-              <li class="cel cel--sigemec">
-                <button class="vid" type="button" data-video="" aria-label="Sigemec Group">
+              <div class="empresa__cel">
+                <button class="vid" type="button" data-video="" aria-label="Vídeo: Central de Negócios">
                   <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" />
                   <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
                   <span class="vid__soon">Vídeo em breve</span>
                 </button>
-              </li>
-              <li class="cel cel--dragao">
-                <button class="vid" type="button" data-video="" aria-label="Black Dragon Suplementos">
-                  <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" loading="lazy" />
-                  <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
-                  <span class="vid__soon">Vídeo em breve</span>
-                </button>
-              </li>
-              <li class="cel cel--central">
-                <button class="vid" type="button" data-video="" aria-label="Central de Negócios">
-                  <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <img src="./images/clientes/central-claro.webp" width="560" height="460" alt="" loading="lazy" />
-                  <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
-                  <span class="vid__soon">Vídeo em breve</span>
-                </button>
-              </li>
+              </div>
+            </li>
           </ul>
 
           <dialog class="pop pop--video" id="video-dialog">
@@ -480,14 +481,23 @@
       </section>
 
       <!-- ================= QUEM CUIDA ================= -->
-      <section class="gente" id="time">
+      <section class="gente" id="time" data-escuro>
+        <svg class="gente__leds" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="fita fita--ouro"><path d="M-60 400C180 200 360 520 720 360S1180 130 1500 250" /><path pathLength="100" d="M-60 400C180 200 360 520 720 360S1180 130 1500 250" /><path pathLength="100" d="M-60 400C180 200 360 520 720 360S1180 130 1500 250" /><path pathLength="100" d="M-60 400C180 200 360 520 720 360S1180 130 1500 250" /></g><g class="fita fita--azul"><path d="M-60 520C220 700 420 250 720 470s480 260 780-60" /><path pathLength="100" d="M-60 520C220 700 420 250 720 470s480 260 780-60" /><path pathLength="100" d="M-60 520C220 700 420 250 720 470s480 260 780-60" /><path pathLength="100" d="M-60 520C220 700 420 250 720 470s480 260 780-60" /></g><g class="fita fita--verde"><path d="M-60 560C220 820 460 560 720 730s480 90 780-190" /><path pathLength="100" d="M-60 560C220 820 460 560 720 730s480 90 780-190" /><path pathLength="100" d="M-60 560C220 820 460 560 720 730s480 90 780-190" /><path pathLength="100" d="M-60 560C220 820 460 560 720 730s480 90 780-190" /></g></svg>
         <div class="wrap">
-          <h2 class="h2" data-split>Quem cuida da <b>sua conta.</b></h2>
-          <div class="gente__par">
-            <article class="pessoa pessoa--ouro" data-rise>
-              <div class="pessoa__orbe"><i></i><i></i><img src="./images/team/ryan.jpg" alt="Ryan Dalatea" width="720" height="720" loading="lazy" /></div>
+          <h2 class="h2" data-split>Um grupo em sincronia <b>no seu projeto</b></h2>
+          <div class="gente__trio">
+            <!-- JOÃO: quando a foto chegar, troque o bloco pessoa__letra por <img src="./images/team/joao.jpg" ...> e escreva o cargo e o texto, como nos outros dois -->
+            <article class="pessoa pessoa--azul">
+              <div class="pessoa__foto"><span class="pessoa__letra" aria-hidden="true">J</span></div>
               <div class="pessoa__texto">
-                <h3>Ryan Dalatea</h3>
+                <h3>João</h3>
+                <p class="pessoa__cargo">Foto em breve</p>
+              </div>
+            </article>
+            <article class="pessoa pessoa--ouro">
+              <div class="pessoa__foto"><img src="./images/team/ryan.jpg" alt="Ryan Dalatea" width="720" height="720" loading="lazy" /></div>
+              <div class="pessoa__texto">
+                <h3>Ryan<br />Dalatea</h3>
                 <p class="pessoa__cargo">CEO · Dalas Marketing</p>
                 <p>Pensa a estratégia com você, coloca o site e os anúncios no ar e acompanha os resultados de perto.</p>
                 <div class="pessoa__links">
@@ -496,10 +506,10 @@
                 </div>
               </div>
             </article>
-            <article class="pessoa pessoa--verde" data-rise>
-              <div class="pessoa__orbe"><i></i><i></i><img src="./images/team/gustavo.jpg" alt="Gustavo Licks" width="480" height="480" loading="lazy" /></div>
+            <article class="pessoa pessoa--verde">
+              <div class="pessoa__foto"><img src="./images/team/gustavo.jpg" alt="Gustavo Licks" width="480" height="480" loading="lazy" /></div>
               <div class="pessoa__texto">
-                <h3>Gustavo Licks</h3>
+                <h3>Gustavo<br />Licks</h3>
                 <p class="pessoa__cargo">Fundador · Kairos Growth</p>
                 <p>Faz o diagnóstico e desenha o projeto junto com o cliente, do primeiro rascunho até o site no ar.</p>
                 <div class="pessoa__links">

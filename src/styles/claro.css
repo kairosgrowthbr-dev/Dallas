@@ -419,8 +419,10 @@ body {
   translate: 0 -8px;
   box-shadow: 0 34px 46px -26px rgba(11, 22, 64, 0.75);
 }
-.srv .mock {
-  height: 232px;
+.srv__app {
+  height: 420px;
+  overflow: hidden;
+  border-radius: 16px;
 }
 .srv__texto {
   padding: 18px 8px 0;
@@ -693,8 +695,7 @@ body {
   justify-content: center;
   gap: 14px;
 }
-.obras__pe .srvs__seta,
-.provas__setas .srvs__seta {
+.obras__pe .srvs__seta {
   position: static;
   flex: none;
 }
@@ -740,268 +741,6 @@ body {
 /* ---------- empresas atendidas ---------- */
 .clients {
   padding: 0;
-}
-
-/* ---------- quem já fechou: um celular por cliente ---------- */
-.provas {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(64px, 7vw, 100px) 0;
-  background:
-    radial-gradient(42% 70% at 74% 50%, rgba(63, 125, 255, 0.6), transparent),
-    radial-gradient(40% 60% at 100% 100%, rgba(214, 180, 106, 0.34), transparent),
-    radial-gradient(40% 60% at 48% 0, rgba(63, 191, 110, 0.2), transparent),
-    linear-gradient(120deg, #0a1536, #122c80);
-}
-.provas__in {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(24px, 4vw, 70px);
-}
-.provas .impacto {
-  font-size: clamp(2.1rem, 4.3vw, 3.9rem);
-  color: #fff;
-}
-.provas .assinatura {
-  color: var(--gold-2);
-}
-.falas {
-  display: grid;
-  margin-top: clamp(22px, 3vw, 40px);
-}
-.fala {
-  grid-area: 1 / 1;
-  visibility: hidden;
-  opacity: 0;
-  translate: 0 18px;
-  transition: opacity 0.3s, translate 0.6s var(--ease), visibility 0s 0.3s;
-}
-.fala.is-on {
-  visibility: visible;
-  opacity: 1;
-  translate: none;
-  transition-delay: 0.2s, 0.2s, 0s;
-}
-.fala h3 {
-  max-width: 17em;
-  font: 700 clamp(1.3rem, 2vw, 1.75rem) / 1.25 var(--impacto);
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.fala p {
-  margin-top: 10px;
-  color: #cfd9f6;
-}
-.fala .btn {
-  margin-top: 22px;
-}
-.provas__setas {
-  display: flex;
-  gap: 12px;
-  margin-top: 28px;
-}
-.cels {
-  position: relative;
-  height: clamp(480px, 44vw, 590px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  perspective: 1500px;
-}
-.cel {
-  --d: 0;
-  --cor: 60, 112, 240;
-  position: absolute;
-  inset: 0;
-  margin: auto;
-  height: 94%;
-  aspect-ratio: 9 / 18.4;
-  padding: 9px;
-  border-radius: 46px;
-  background: linear-gradient(140deg, #8089a6, #0b1024 30%);
-  box-shadow: 0 60px 70px -30px rgba(0, 0, 0, 0.75), inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
-  z-index: 1;
-  transform: translateX(calc(var(--d) * 78%)) translateZ(-260px) rotateY(calc(var(--d) * -24deg)) rotateZ(calc(var(--d) * 5deg));
-  transition: transform 0.9s var(--ease), filter 0.6s;
-  filter: brightness(0.62);
-}
-.cel.is-on {
-  z-index: 2;
-  transform: none;
-  filter: none;
-  animation: boia 5s ease-in-out infinite alternate;
-}
-.cel--dragao {
-  --cor: 196, 148, 52;
-}
-.cel--central {
-  --cor: 43, 145, 80;
-}
-.cel .vid {
-  grid-template-rows: 34% 1fr;
-  height: 100%;
-  aspect-ratio: auto;
-  border-radius: 38px;
-  background: radial-gradient(90% 50% at 50% 62%, rgba(var(--cor), 0.95), transparent), linear-gradient(#0a1130, #060a1b);
-}
-.cel .vid > img {
-  align-self: end;
-  width: 66%;
-  height: auto;
-  max-height: 84px;
-  object-fit: contain;
-}
-.cel .vid__play {
-  color: #0b1640;
-  width: 82px;
-  height: 82px;
-}
-.cel.is-on .vid__play::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 2px solid #fff;
-  animation: pulsa 2.2s ease-out infinite;
-}
-@keyframes pulsa {
-  to {
-    scale: 1.9;
-    opacity: 0;
-  }
-}
-.cel .vid__soon {
-  bottom: 34px;
-}
-.cel .vid.has-video > img {
-  display: none;
-}
-/* as barrinhas de story no alto da tela */
-.cel__topo {
-  position: absolute;
-  z-index: 1;
-  inset: 20px 24px auto;
-  display: flex;
-  gap: 5px;
-}
-.cel__topo i {
-  flex: 1;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.3);
-}
-.cel__topo i:first-child {
-  background: linear-gradient(90deg, #fff 60%, rgba(255, 255, 255, 0.3) 0);
-}
-
-/* ---------- quem cuida da sua conta: os retratos redondos com os anéis girando ---------- */
-.gente {
-  padding: var(--respiro) 0;
-  background: var(--nevoa);
-}
-.gente .h2 {
-  text-align: center;
-}
-.gente__par {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(18px, 2.4vw, 32px);
-  margin-top: clamp(30px, 4vw, 52px);
-}
-.pessoa {
-  --cor: 241, 212, 140;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(20px, 2.6vw, 38px);
-  padding: clamp(24px, 3vw, 42px);
-  border-radius: 32px;
-  color: #fff;
-  background: radial-gradient(60% 90% at 0 50%, rgba(var(--cor), 0.2), transparent 75%), linear-gradient(125deg, #0a1536, #1a3fa8);
-  box-shadow: 0 50px 70px -50px rgba(15, 44, 156, 0.9);
-}
-.pessoa--verde {
-  --cor: 98, 224, 143;
-}
-.pessoa__orbe {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: clamp(180px, 18vw, 250px);
-  aspect-ratio: 1;
-}
-.pessoa__orbe img {
-  width: 81%;
-  height: 81%;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 0;
-  box-shadow: 0 0 0 3px rgba(var(--cor), 0.9), 0 0 60px rgba(var(--cor), 0.4);
-}
-.pessoa__orbe i {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: repeating-conic-gradient(rgba(var(--cor), 0.9) 0deg 1.1deg, transparent 1.1deg 6deg);
-  -webkit-mask: radial-gradient(circle closest-side, transparent 93%, #000 94%);
-  mask: radial-gradient(circle closest-side, transparent 93%, #000 94%);
-  animation: anel 50s linear infinite;
-}
-.pessoa__orbe i + i {
-  inset: 4.5%;
-  background: conic-gradient(rgba(156, 192, 255, 0.95), transparent 35% 50%, rgba(var(--cor), 0.95) 65%, transparent 85%);
-  -webkit-mask: radial-gradient(circle closest-side, transparent 97.5%, #000 98%);
-  mask: radial-gradient(circle closest-side, transparent 97.5%, #000 98%);
-  animation-duration: 12s;
-  animation-direction: reverse;
-}
-@keyframes anel {
-  to {
-    rotate: 360deg;
-  }
-}
-.pessoa h3 {
-  font: 700 clamp(1.5rem, 2.1vw, 2rem) / 1.1 var(--impacto);
-  letter-spacing: -0.03em;
-}
-.pessoa__cargo {
-  margin: 6px 0 14px;
-  font-weight: 700;
-  font-size: 14.5px;
-  color: rgb(var(--cor));
-}
-.pessoa__cargo + p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: #d3dcf6;
-}
-.pessoa__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 20px;
-}
-.gente__lista {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px clamp(20px, 3vw, 44px);
-  margin-top: clamp(28px, 3vw, 44px);
-  color: var(--texto);
-}
-.gente__lista li {
-  display: flex;
-  gap: 12px;
-}
-.gente__lista svg {
-  flex: none;
-  width: 24px;
-  height: 24px;
-  padding: 4px;
-  border-radius: 50%;
-  color: #fff;
-  background: #2b9150;
 }
 
 /* ---------- o que é o Grupo Kairos ---------- */
@@ -1156,14 +895,6 @@ body {
   .metodo__topo {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pessoa {
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    text-align: center;
-  }
-  .pessoa__links {
-    justify-content: center;
-  }
   .grupo__topo {
     grid-template-columns: auto minmax(0, 1fr);
   }
@@ -1175,7 +906,6 @@ body {
 @media (max-width: 800px) {
   .lar__in,
   .grupo__par,
-  .provas__in,
   .duvidas__in {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1276,19 +1006,8 @@ body {
   .obras__nomes {
     max-width: 100%;
   }
-  .provas__texto {
-    text-align: center;
-  }
-  .provas__setas {
-    justify-content: center;
-  }
-  .provas__setas .srvs__seta {
-    display: grid;
-  }
 }
 @media (max-width: 560px) {
-  .gente__par,
-  .gente__lista,
   .grupo__topo {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1304,14 +1023,9 @@ body {
   .nav,
   .srv,
   .msg,
-  .site,
-  .cel,
-  .fala {
+  .site {
     transition: none;
   }
-  .pessoa__orbe i,
-  .cel,
-  .cel .vid__play::after,
   .site__cena *,
   .ninho.is-vivo .msg {
     animation: none;

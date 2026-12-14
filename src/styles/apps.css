@@ -1,0 +1,679 @@
+/* As telas que parecem o aplicativo de verdade (src/modules/apps.js).
+   .app ocupa o espaço que tiver; .celular é a moldura do aparelho. */
+.app {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font: 500 13px/1.36 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Manrope', sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  color: #0c0f14;
+  background: #fff;
+  user-select: none;
+  cursor: default;
+}
+.app * {
+  margin: 0;
+}
+.app svg {
+  flex: none;
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.app img {
+  display: block;
+}
+.app__status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 20px 5px 24px;
+  font-size: 12.5px;
+}
+.app .app__status svg {
+  width: 48px;
+  height: 11px;
+}
+.celular {
+  position: relative;
+  flex: none;
+  width: 290px;
+  height: 596px;
+  padding: 8px;
+  border-radius: 46px;
+  background: linear-gradient(145deg, #8b93ab, #0b1022 28%);
+  box-shadow: 0 50px 70px -34px rgba(8, 14, 40, 0.85), inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+}
+.celular .app {
+  border-radius: 38px;
+}
+.celular::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 17px;
+  width: 78px;
+  height: 21px;
+  translate: -50%;
+  border-radius: 20px;
+  background: #05070d;
+}
+
+/* ---------- Instagram: a publicação patrocinada ---------- */
+.ig__topo {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 5px 14px 7px;
+}
+.ig__marca {
+  flex: 1;
+  font: 400 25px/1 'Grand Hotel', cursive;
+}
+.ig__quem {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 13px 8px;
+}
+.ig__quem > span {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5, #feda75);
+}
+.ig__quem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.ig__quem div {
+  flex: 1;
+  line-height: 1.2;
+}
+.ig__quem small {
+  display: block;
+  font-size: 11px;
+}
+.ig__arte {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: #efe1c8;
+}
+.ig__arte > div {
+  display: flex;
+  height: 100%;
+  transition: translate 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.ig__arte img {
+  flex: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.app--insta:not([data-passo='0']) .ig__arte > div {
+  translate: -100%;
+}
+.ig__amei {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  opacity: 0;
+}
+.app .ig__amei svg {
+  width: 96px;
+  height: 96px;
+  fill: currentColor;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+[data-passo='2'] .ig__amei {
+  animation: amei 1.1s ease-out both;
+}
+@keyframes amei {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  25%,
+  70% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.2;
+  }
+}
+[data-passo='2'] .ig__acoes svg:first-child,
+[data-passo='3'] .ig__acoes svg:first-child {
+  color: #ff3040;
+  fill: currentColor;
+}
+.ig__botao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-weight: 700;
+  color: #fff;
+  background: #0f5b33;
+  transition: background 0.3s, scale 0.3s;
+}
+.app .ig__botao svg {
+  width: 17px;
+  height: 17px;
+}
+.app--insta[data-passo='3'] .ig__botao {
+  background: #1c9c58;
+  animation: aperta 0.5s 0.3s;
+}
+@keyframes aperta {
+  50% {
+    scale: 0.95;
+  }
+}
+.ig__acoes {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px 6px;
+}
+.ig__acoes i {
+  flex: 1;
+}
+.ig__legenda {
+  padding: 0 14px 18px;
+  font-size: 12.5px;
+}
+
+/* ---------- navegador ---------- */
+.app__endereco {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 4px 12px 8px;
+  padding: 7px;
+  border-radius: 11px;
+  font-size: 12.5px;
+  background: #eceef3;
+}
+.app .app__endereco svg {
+  width: 13px;
+  height: 13px;
+}
+.app__rola {
+  container-type: size;
+  flex: 1;
+  overflow: hidden;
+  background: #0a1536;
+}
+.app__rola img {
+  width: 100%;
+  height: auto;
+}
+.is-viva > .app__rola img,
+.is-viva[data-passo='1'] .app__rola img {
+  animation: app-rola 24s ease-in-out 0.8s infinite alternate;
+}
+.is-viva[data-passo='1'] .app__rola img {
+  animation-duration: 9s;
+}
+@keyframes app-rola {
+  to {
+    transform: translateY(min(0px, 100cqh - 100%));
+  }
+}
+
+/* ---------- conversas: WhatsApp, direct e assistente ---------- */
+.chat__topo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 13px 9px 8px;
+  border-bottom: 1px solid #e6e6ea;
+}
+.chat__topo img,
+.chat__robo {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+.chat__robo {
+  background: radial-gradient(circle at 34% 42%, #fff 9%, transparent 10%), radial-gradient(circle at 66% 42%, #fff 9%, transparent 10%), radial-gradient(60% 22% at 50% 72%, #fff 45%, transparent 48%), linear-gradient(135deg, #3f7dff, #0f2c9c);
+}
+.chat__topo div {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.2;
+}
+.chat__topo b,
+.chat__topo small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.chat__topo small {
+  font-size: 11px;
+  color: #71757f;
+}
+.chat__falas {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 12px 11px;
+}
+.chat__falas p {
+  position: relative;
+  flex: none;
+  max-width: 82%;
+  padding: 7px 10px;
+  border-radius: 15px;
+  overflow-wrap: anywhere;
+  animation: fala 0.35s cubic-bezier(0.2, 1.3, 0.5, 1) both;
+}
+@keyframes fala {
+  from {
+    opacity: 0;
+    scale: 0.85;
+    translate: 0 12px;
+  }
+}
+.chat__falas .eu {
+  align-self: flex-end;
+  transform-origin: 100% 100%;
+}
+.chat__falas .ele {
+  align-self: flex-start;
+  transform-origin: 0 100%;
+}
+.chat__falas time {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 6px -2px -3px 9px;
+  font-size: 10px;
+  color: #6b7a74;
+}
+.app .chat__falas time svg {
+  width: 15px;
+  height: 10px;
+  color: #34a5ef;
+}
+.digita {
+  display: flex;
+  gap: 4px;
+  padding: 12px !important;
+}
+.digita i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8f97a3;
+  animation: digita 1s infinite;
+}
+.digita i:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.digita i:nth-child(3) {
+  animation-delay: 0.32s;
+}
+@keyframes digita {
+  30% {
+    translate: 0 -4px;
+  }
+  60% {
+    translate: none;
+  }
+}
+.chat__campo {
+  display: flex;
+  align-items: flex-end;
+  gap: 9px;
+  padding: 8px 11px 20px;
+}
+.srv .chat__campo {
+  padding-bottom: 10px;
+}
+.chat__campo > svg {
+  margin-bottom: 6px;
+}
+.chat__campo span {
+  flex: 1;
+  min-width: 0;
+  min-height: 33px;
+  padding: 7px 13px;
+  border: 1px solid #dcdfe4;
+  border-radius: 18px;
+  background: #fff;
+}
+.chat__campo span:empty::before {
+  content: attr(data-dica);
+  color: #8f97a3;
+}
+.chat__campo > i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+}
+.app .chat__campo > i svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* WhatsApp: fundo bege com os desenhos, balão verde */
+.app--zap,
+.app--ia,
+.etapa--zap {
+  background: #f4f5f7;
+}
+.app--zap .chat__falas,
+.app--ia .chat__falas,
+.etapa--zap .chat__falas {
+  background:
+    radial-gradient(circle at 20% 30%, transparent 7px, rgba(120, 98, 66, 0.1) 7.5px 8.5px, transparent 9px) 0 0 / 46px 46px,
+    radial-gradient(circle at 70% 70%, rgba(120, 98, 66, 0.1) 2px, transparent 2.5px) 0 0 / 34px 34px,
+    #efe7dc;
+}
+.app--zap .chat__falas p,
+.app--ia .chat__falas p,
+.etapa--zap .chat__falas p {
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.13);
+}
+.app--zap .chat__falas .eu,
+.app--ia .chat__falas .eu,
+.etapa--zap .chat__falas .eu {
+  border-top-right-radius: 2px;
+  background: #d8fdd2;
+}
+.app--zap .chat__falas .ele,
+.app--ia .chat__falas .ele,
+.etapa--zap .chat__falas .ele {
+  border-top-left-radius: 2px;
+}
+.app--zap .chat__envia,
+.app--ia .chat__envia {
+  color: #fff;
+  background: #1fa855;
+}
+
+/* direct do Instagram: balão colorido de quem envia */
+.app--direct .chat__falas .eu {
+  color: #fff;
+  background: linear-gradient(#a43bea, #5b51ee) fixed;
+}
+.app--direct .chat__falas .ele {
+  background: #efeff2;
+}
+.app--direct .chat__campo span {
+  border-color: transparent;
+  background: #efeff2;
+}
+.app--direct .chat__campo > i:first-child {
+  color: #fff;
+  background: #4f5bf0;
+}
+.chat__post {
+  align-self: flex-end;
+  flex: none;
+  text-align: right;
+  animation: fala 0.4s both;
+}
+.chat__post small {
+  font-size: 11px;
+  color: #71757f;
+}
+.chat__post img {
+  width: 104px;
+  height: auto;
+  margin: 4px 0 2px auto;
+  border-radius: 14px;
+}
+
+/* ---------- do anúncio à compra, num celular só ---------- */
+.etapa {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  translate: 100%;
+  transition: translate 0.55s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.etapa--zap {
+  background: #f4f5f7;
+}
+[data-passo='0'] .etapa:nth-child(1),
+[data-passo='1'] .etapa:nth-child(-n + 2),
+[data-passo='2'] .etapa:nth-child(-n + 3),
+[data-passo='3'] .etapa:nth-child(-n + 4) {
+  translate: none;
+}
+.etapa--ig .ig__arte img {
+  object-position: 50% 0;
+}
+.etapa--ig .ig__botao {
+  background: #7a3f17;
+}
+.etapa--zap .chat__falas {
+  justify-content: flex-start;
+}
+.etapa--zap .chat__falas p {
+  animation: none;
+  opacity: 0;
+}
+[data-passo='2'] .etapa--zap .chat__falas p {
+  animation: fala 0.4s 0.5s both;
+}
+[data-passo='2'] .etapa--zap .chat__falas p:nth-child(2) {
+  animation-delay: 1.4s;
+}
+[data-passo='2'] .etapa--zap .chat__falas p:nth-child(3) {
+  animation-delay: 2.5s;
+}
+[data-passo='3'] .etapa--zap .chat__falas p {
+  opacity: 1;
+}
+.etapa--pago {
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(165deg, #23a45c, #0d5b33);
+}
+.etapa--pago .app__status {
+  align-self: stretch;
+}
+.etapa--pago > i {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  margin: auto 0 18px;
+  border-radius: 50%;
+  color: #15803d;
+  background: #fff;
+}
+.app .etapa--pago > i svg {
+  width: 48px;
+  height: 48px;
+}
+[data-passo='3'] .etapa--pago > i {
+  animation: amei 0.7s 0.4s both reverse, pago 0.7s 0.4s cubic-bezier(0.2, 1.7, 0.5, 1) both;
+}
+@keyframes pago {
+  from {
+    opacity: 1;
+    scale: 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.etapa--pago > b {
+  font-size: 22px;
+}
+.etapa--pago p {
+  margin-top: 6px;
+}
+.etapa--pago strong {
+  margin-top: 14px;
+  font-size: 30px;
+}
+.etapa--pago small {
+  margin: 10px 0 auto;
+  font-size: 12.5px;
+}
+.toque {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  width: 46px;
+  height: 46px;
+  translate: -50%;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: rgba(20, 40, 120, 0.35);
+  opacity: 0;
+}
+.tocou .toque {
+  animation: toque 0.65s ease-out;
+}
+@keyframes toque {
+  from {
+    opacity: 0;
+    scale: 2;
+  }
+  45% {
+    opacity: 1;
+    scale: 0.8;
+  }
+  to {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+/* ---------- lembretes: a tela bloqueada recebendo os avisos ---------- */
+.app--lembretes {
+  color: #fff;
+  background:
+    radial-gradient(70% 46% at 88% 6%, rgba(241, 212, 140, 0.95), transparent),
+    radial-gradient(80% 50% at 6% 48%, rgba(47, 158, 90, 0.75), transparent),
+    linear-gradient(170deg, #2f63e6, #0a1536);
+}
+.trava {
+  display: grid;
+  justify-items: center;
+  padding-top: 52px;
+}
+.trava b {
+  font-size: 66px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.trava span {
+  order: -1;
+  font-size: 13.5px;
+}
+.srv .trava {
+  padding-top: 22px;
+}
+.srv .trava b {
+  font-size: 46px;
+}
+.avisos {
+  display: grid;
+  gap: 7px;
+  margin-top: auto !important;
+  padding: 12px 10px 34px;
+}
+.srv .avisos {
+  padding-bottom: 12px;
+}
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 19px;
+  color: #0c0f14;
+  background: rgba(255, 255, 255, 0.86);
+  opacity: 0;
+  scale: 0.8;
+  translate: 0 30px;
+  transition: opacity 0.3s, scale 0.5s cubic-bezier(0.2, 1.3, 0.5, 1), translate 0.5s cubic-bezier(0.2, 1.3, 0.5, 1);
+}
+.aviso.is-on {
+  opacity: 1;
+  scale: 1;
+  translate: none;
+}
+.aviso > i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(#5ee077, #1fae4b);
+}
+.aviso__agenda {
+  background: linear-gradient(#ff4538 30%, #fff 30%) !important;
+}
+.aviso__dalas {
+  background: #0a1536 linear-gradient(135deg, #f1d48c, #3f7dff) content-box !important;
+  padding: 8px;
+}
+.aviso div {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.28;
+}
+.aviso small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #5a6072;
+}
+.aviso b {
+  display: block;
+  font-size: 13px;
+}
+.aviso p {
+  font-size: 12.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app *,
+  .app *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

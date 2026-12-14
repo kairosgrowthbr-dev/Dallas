@@ -1,0 +1,444 @@
+/* As duas seções de confiança da página inicial: quem já fechou com a Dalas e quem cuida do projeto. */
+
+/* ---------- quem já fechou: uma porta por empresa; a aberta mostra a fala e o vídeo ---------- */
+.provas {
+  padding: var(--respiro) 0;
+  background: var(--papel);
+}
+.provas .impacto {
+  font-size: clamp(2.1rem, 4.6vw, 4.1rem);
+}
+.provas .assinatura {
+  display: inline-block;
+  font-size: 1.15em;
+}
+.empresas {
+  display: flex;
+  gap: 16px;
+  height: 580px;
+  margin: clamp(28px, 3.6vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.empresa {
+  --cor: 38, 92, 236;
+  --fundo: #0b1c58;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 34px;
+  color: #fff;
+  background: radial-gradient(90% 70% at 78% 92%, rgba(var(--cor), 0.95), transparent 78%), var(--fundo);
+  transition: flex-grow 0.8s var(--ease);
+}
+.empresa--dragao {
+  --cor: 203, 152, 48;
+  --fundo: #17120a;
+}
+.empresa--central {
+  --cor: 38, 150, 82;
+  --fundo: #07301a;
+}
+.empresa.is-on {
+  flex-grow: 2.7;
+}
+.empresa__abre {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+.is-on > .empresa__abre {
+  display: none;
+}
+.empresa__abre:focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: -8px;
+  border-radius: 34px;
+}
+.empresa__logo {
+  position: absolute;
+  left: 34px;
+  top: 34px;
+  width: auto;
+  height: auto;
+  max-width: min(210px, 100% - 60px);
+  max-height: 84px;
+  transform-origin: 0 0;
+  transition: scale 0.8s var(--ease);
+}
+.is-on > .empresa__logo {
+  scale: 1.22;
+}
+.empresa__fala {
+  position: absolute;
+  left: 34px;
+  bottom: 38px;
+  width: 330px;
+  visibility: hidden;
+  opacity: 0;
+  translate: -24px 0;
+  transition: opacity 0.2s, translate 0.7s var(--ease), visibility 0s 0.2s;
+}
+.is-on > .empresa__fala {
+  visibility: visible;
+  opacity: 1;
+  translate: none;
+  transition-delay: 0.3s, 0.3s, 0s;
+}
+.empresa__fala h3 {
+  font: 700 clamp(1.5rem, 2.1vw, 1.95rem) / 1.18 var(--impacto);
+  letter-spacing: -0.03em;
+}
+.empresa__fala p {
+  margin-top: 12px;
+  color: rgba(255, 255, 255, 0.86);
+}
+.empresa__fala .btn {
+  margin-top: 24px;
+}
+.empresa__cel {
+  position: absolute;
+  right: 50%;
+  top: 168px;
+  width: 224px;
+  height: 468px;
+  padding: 7px;
+  border-radius: 40px;
+  background: linear-gradient(140deg, #98a1bd, #0b1024 30%);
+  box-shadow: 0 40px 60px -24px rgba(0, 0, 0, 0.7), inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
+  transform: translateX(50%) rotate(-5deg);
+  transition: right 0.8s var(--ease), top 0.8s var(--ease), transform 0.8s var(--ease);
+}
+.empresa:not(.is-on):hover .empresa__cel {
+  top: 148px;
+}
+.is-on > .empresa__cel {
+  right: 52px;
+  top: 56px;
+  transform: none;
+}
+.empresa .vid {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 33px;
+  background: radial-gradient(90% 50% at 50% 56%, rgba(var(--cor), 0.95), transparent), linear-gradient(#0a1130, #060a1b);
+}
+.empresa .vid__play {
+  width: 74px;
+  height: 74px;
+  color: #0b1640;
+}
+.is-on .vid__play::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  animation: pulsa 2.2s ease-out infinite;
+}
+@keyframes pulsa {
+  to {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+.empresa .vid__soon {
+  bottom: 60px;
+}
+/* as barrinhas de story no alto da tela */
+.cel__topo {
+  position: absolute;
+  z-index: 1;
+  inset: 18px 22px auto;
+  display: flex;
+  gap: 5px;
+}
+.cel__topo i {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.cel__topo i:first-child {
+  background: linear-gradient(90deg, #fff 60%, rgba(255, 255, 255, 0.3) 0);
+}
+
+/* ---------- quem cuida: três retratos ligados pelas mesmas fitas de LED ---------- */
+.gente {
+  position: relative;
+  overflow: hidden;
+  padding: var(--respiro) 0;
+  background: radial-gradient(50% 60% at 50% 46%, #16327f, transparent), #070e26;
+}
+.gente .wrap {
+  position: relative;
+}
+.gente .h2 {
+  text-align: center;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  color: #fff;
+}
+.gente .h2 b,
+.gente .h2 b .w {
+  color: var(--gold-2);
+}
+.gente__leds {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.fita {
+  --led: #f1c765;
+  fill: none;
+  stroke: var(--led);
+  stroke-linecap: round;
+}
+.fita--azul {
+  --led: #4f8bff;
+}
+.fita--verde {
+  --led: #41d980;
+}
+.fita path {
+  stroke-width: 2.5;
+  opacity: 0.5;
+}
+/* a luz que passa: brilho largo, brilho médio e o fio aceso no meio */
+.fita path + path {
+  stroke-width: 46;
+  opacity: 0.16;
+  stroke-dasharray: 26 74;
+  animation: fita 6s linear infinite;
+}
+.fita path:nth-child(3) {
+  stroke-width: 18;
+  opacity: 0.4;
+}
+.fita path:nth-child(4) {
+  stroke: #fff;
+  stroke-width: 5;
+  opacity: 0.95;
+}
+.fita--azul path + path {
+  animation-delay: -2s;
+}
+.fita--verde path + path {
+  animation-delay: -4s;
+}
+@keyframes fita {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.gente__trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  margin-top: clamp(34px, 4.4vw, 62px);
+}
+@property --giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.pessoa {
+  --cor: 241, 199, 101;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 560px;
+  overflow: hidden;
+  border-radius: 30px;
+  color: #fff;
+  background: #050a1c;
+  box-shadow: 0 40px 80px -30px rgba(var(--cor), 0.5);
+}
+.pessoa--ouro {
+  height: 620px;
+}
+.pessoa--azul {
+  --cor: 79, 139, 255;
+  /* sem foto, o cartão deixa ver as luzes passando por trás */
+  background: rgba(5, 10, 28, 0.55);
+}
+.pessoa--verde {
+  --cor: 65, 217, 128;
+}
+/* o LED que corre pela borda; os três giram juntos, um logo depois do outro */
+.pessoa::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 3px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--giro), rgba(var(--cor), 0.28) 0 52%, rgb(var(--cor)) 78%, #fff 88%, rgba(var(--cor), 0.28) 92%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: giro 6s linear infinite;
+}
+.pessoa--ouro::after {
+  animation-delay: -5.4s;
+}
+.pessoa--verde::after {
+  animation-delay: -4.8s;
+}
+@keyframes giro {
+  to {
+    --giro: 360deg;
+  }
+}
+.pessoa__foto,
+.pessoa__foto::after {
+  position: absolute;
+  inset: 0;
+}
+.pessoa__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 0;
+  filter: grayscale(1) brightness(1.25) contrast(1.05);
+}
+.pessoa--verde img {
+  object-position: 63% 0;
+}
+.pessoa__foto::after {
+  content: '';
+  background: linear-gradient(transparent 34%, rgba(5, 10, 28, 0.82) 64%, #050a1c 90%), radial-gradient(90% 50% at 100% 0, rgba(var(--cor), 0.38), transparent);
+}
+.pessoa__letra {
+  position: absolute;
+  inset: 0 0 24%;
+  display: grid;
+  place-items: center;
+  font: 800 clamp(200px, 24vw, 330px) / 1 var(--impacto);
+  color: transparent;
+  -webkit-text-stroke: 3px rgb(var(--cor));
+  filter: drop-shadow(0 0 22px rgba(var(--cor), 0.85));
+}
+.pessoa__texto {
+  position: relative;
+  z-index: 2;
+  padding: 26px;
+}
+.pessoa h3 {
+  font: 800 clamp(1.7rem, 2.7vw, 2.5rem) / 0.98 var(--impacto);
+  letter-spacing: -0.04em;
+}
+.pessoa__cargo {
+  margin: 12px 0 0;
+  font-weight: 700;
+  font-size: 14.5px;
+  color: rgb(var(--cor));
+}
+.pessoa__cargo + p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #dbe3f8;
+}
+.pessoa__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+.gente__lista {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px clamp(20px, 3vw, 44px);
+  margin-top: clamp(32px, 4vw, 54px);
+  color: #dbe3f8;
+}
+.gente__lista li {
+  display: flex;
+  gap: 12px;
+}
+.gente__lista svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 50%;
+  color: #fff;
+  background: #2b9150;
+}
+
+@media (max-width: 1000px) {
+  /* em telas menores as portas abrem para baixo */
+  .empresas {
+    flex-direction: column;
+    height: auto;
+  }
+  .empresa {
+    flex: none;
+    height: 124px;
+    border-radius: 28px;
+    transition: height 0.7s var(--ease);
+  }
+  .empresa.is-on {
+    height: 690px;
+  }
+  .empresa__logo {
+    left: 26px;
+    top: 26px;
+    max-width: 180px;
+    max-height: 72px;
+  }
+  .empresa__fala {
+    top: 128px;
+    bottom: auto;
+    left: 26px;
+    width: calc(100% - 52px);
+  }
+  .empresa__cel,
+  .empresa:not(.is-on):hover .empresa__cel {
+    right: 70px;
+    top: 34px;
+  }
+  .is-on > .empresa__cel {
+    right: 50%;
+    top: 372px;
+    transform: translateX(50%);
+  }
+  .pessoa,
+  .pessoa--ouro {
+    height: 520px;
+  }
+  .pessoa__texto {
+    padding: 18px;
+  }
+}
+@media (max-width: 800px) {
+  .gente__trio,
+  .gente__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pessoa,
+  .pessoa--ouro {
+    height: 480px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fita path + path,
+  .pessoa::after,
+  .is-on .vid__play::after {
+    animation: none;
+  }
+  .empresa,
+  .empresa * {
+    transition: none;
+  }
+}

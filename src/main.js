@@ -1,6 +1,7 @@
 import './styles/main.css';
-import './styles/pecas.css';
+import './styles/apps.css';
 import './styles/claro.css';
+import './styles/gente.css';
 import './styles/final.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,6 +17,7 @@ import { initMural } from './modules/mural.js';
 import { initObras } from './modules/obras.js';
 import { initVitrine } from './modules/vitrine.js';
 import { initCasa } from './modules/casa.js';
+import { initApps } from './modules/apps.js';
 import { initMethod } from './modules/method.js';
 import { initFinal } from './modules/final.js';
 import { initFaq } from './modules/faq.js';
@@ -47,6 +49,7 @@ document.fonts.ready.then(() => {
   initVitrine(opts);
   initCasa(opts);
   initAsa(opts);
+  initApps(opts);
   initMethod(opts);
   initFinal(opts);
   initFaq(opts);
