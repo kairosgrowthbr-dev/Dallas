@@ -6145,7 +6145,7 @@ svg use {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  padding: clamp(44px, 6.4vw, 96px) 0;
+  padding: clamp(36px, 4vw, 56px) 0;
   background: var(--ink-950);
   color: #fff;
 }
@@ -6158,11 +6158,11 @@ svg use {
   background: linear-gradient(180deg, var(--ink-950), transparent 150px calc(100% - 150px), var(--ink-950));
 }
 .casa__title {
-  margin: 0 20px clamp(22px, 2.6vw, 34px);
+  margin: 0 20px clamp(16px, 1.8vw, 24px);
   text-align: center;
   font-family: var(--destaque);
   font-stretch: 125%;
-  font-size: clamp(2.7rem, 7vw, 5.6rem);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.045em;
@@ -6170,12 +6170,12 @@ svg use {
   text-shadow: 0.012em 0.018em 0 #a67c34, 0.024em 0.036em 0 #6d4f1d, 0 0 0.5em rgba(255, 206, 110, 0.5);
 }
 .casa__title--mapa {
-  margin-top: clamp(64px, 8vw, 112px);
-  font-size: clamp(1.9rem, 4vw, 3.3rem);
+  margin-top: clamp(36px, 4vw, 52px);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
 }
 /* moldura de LED; as medidas de dentro acompanham a largura dela (cqw) */
 .casa__box {
-  width: min(1340px, 100% - 2 * clamp(14px, 3.6vw, 64px));
+  width: min(960px, 100% - 2 * clamp(22px, 6vw, 80px));
   margin: 0 auto;
   overflow: clip;
   padding: 5px;
@@ -6234,7 +6234,7 @@ svg use {
   position: relative;
   display: flex;
   align-items: flex-end;
-  height: clamp(380px, 37.2cqw, 500px);
+  height: clamp(270px, 36cqw, 345px);
   overflow: clip;
   isolation: isolate;
 }
@@ -6326,12 +6326,12 @@ svg use {
 /* mapa: o desenho é maior que a faixa e fica preso pelo alfinete */
 .casa__local {
   position: relative;
-  height: 380px;
+  height: 290px;
   overflow: clip;
   background: #ece9e1;
 }
 .casa__map {
-  --w: max(100cqw, 1240px);
+  --w: max(100cqw, 1100px);
   position: absolute;
   top: calc(50% + 24px);
   right: 0;
@@ -6398,9 +6398,9 @@ svg use {
   position: absolute;
   top: 50%;
   left: clamp(20px, 4cqw, 48px);
-  width: min(350px, 100% - 40px);
+  width: min(300px, 100% - 40px);
   translate: 0 -50%;
-  padding: 24px 24px 28px;
+  padding: 18px 18px 22px;
   border-radius: 24px;
   color: #fff;
   background: #0d1f16;
@@ -6418,7 +6418,7 @@ svg use {
   margin-bottom: 8px;
   font-family: var(--destaque);
   font-stretch: 125%;
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -6469,7 +6469,7 @@ svg use {
 @media (max-width: 860px) {
   .casa__local {
     height: auto;
-    padding-top: 290px;
+    padding-top: 230px;
     background: #0d1f16;
   }
   .casa__map {
@@ -6491,7 +6491,7 @@ svg use {
     box-shadow: none;
   }
   .casa__osm {
-    top: 264px;
+    top: 204px;
     bottom: auto;
   }
   .casa__pin {
@@ -6500,7 +6500,7 @@ svg use {
 }
 @media (max-width: 700px) {
   .casa__banner {
-    height: min(136vw, 600px);
+    height: min(108vw, 440px);
   }
   .casa__text {
     max-width: none;
