@@ -1,11 +1,9 @@
 /**
- * "Onde nós ficamos": o letreiro da vitrine acende letra por letra e o
- * alfinete cai no mapa, uma vez só, quando cada um entra na tela.
+ * "Nossa Casa": o letreiro acende letra por letra, uma vez só, quando entra na tela.
  */
 export function initLetreiro({ reduceMotion = false } = {}) {
   const sign = document.getElementById('casa-sign');
-  const map = document.getElementById('casa-mapa');
-  if (!sign || !map || reduceMotion || !('IntersectionObserver' in window)) return;
+  if (!sign || reduceMotion || !('IntersectionObserver' in window)) return;
 
   // o texto inteiro continua disponível para leitores de tela
   const text = sign.textContent.trim();
@@ -31,17 +29,13 @@ export function initLetreiro({ reduceMotion = false } = {}) {
   sign.replaceChildren(full, show);
 
   const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        (e.target === sign ? sign : map).classList.replace('is-off', 'is-on');
-        io.unobserve(e.target);
-      });
+    ([e]) => {
+      if (!e.isIntersecting) return;
+      sign.classList.replace('is-off', 'is-on');
+      io.disconnect();
     },
     { threshold: 0.35 },
   );
   sign.classList.add('is-off');
-  map.classList.add('is-off');
   io.observe(sign);
-  io.observe(map);
 }

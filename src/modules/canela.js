@@ -1,44 +1,33 @@
 /**
- * Cena de Canela: acende o letreiro quando a seção aparece e troca a cor das luzes
- * da catedral sozinha, até a pessoa escolher uma.
+ * Igreja de Canela: acende o letreiro quando o cartão aparece e vai trocando
+ * sozinha a cor das luzes da torre, só enquanto está na tela.
  */
 const CORES = ['ouro', 'azul', 'verde', 'rosa'];
 
 export function initCanela({ reduceMotion }) {
-  const secao = document.getElementById('canela');
-  if (!secao) return;
-  const imagens = secao.querySelectorAll('[data-cor]');
-  const botoes = secao.querySelectorAll('button[data-luz]');
-  let atual = 'ouro';
+  const cena = document.getElementById('canela');
+  if (!cena) return;
+  const imagens = cena.querySelectorAll('[data-cor]');
+  let n = 0;
   let relogio = 0;
-  let escolheu = false;
 
-  const acender = (cor) => {
-    if (cor === atual) return;
+  const troca = () => {
+    const antes = CORES[n];
+    n = (n + 1) % CORES.length;
     imagens.forEach((img) => {
-      img.classList.toggle('prev', img.dataset.cor === atual);
-      img.classList.toggle('on', img.dataset.cor === cor);
+      img.classList.toggle('prev', img.dataset.cor === antes);
+      img.classList.toggle('on', img.dataset.cor === CORES[n]);
     });
-    botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.luz === cor)));
-    secao.dataset.luz = cor;
-    atual = cor;
+    cena.dataset.luz = CORES[n];
   };
-
-  botoes.forEach((b) =>
-    b.addEventListener('click', () => {
-      escolheu = true;
-      clearInterval(relogio);
-      acender(b.dataset.luz);
-    }),
-  );
 
   new IntersectionObserver(
     ([e]) => {
       clearInterval(relogio);
       if (!e.isIntersecting) return;
-      secao.classList.add('is-acesa');
-      if (!reduceMotion && !escolheu) relogio = setInterval(() => acender(CORES[(CORES.indexOf(atual) + 1) % CORES.length]), 4200);
+      cena.classList.add('is-acesa');
+      if (!reduceMotion) relogio = setInterval(troca, 4200);
     },
     { threshold: 0.35 },
-  ).observe(secao);
+  ).observe(cena);
 }

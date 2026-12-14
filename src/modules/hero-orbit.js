@@ -247,7 +247,7 @@ function glowSprite(rgb) {
   return c;
 }
 
-export function createSparks(canvas, { lowPower = false, dpr: maxDpr = 1.5 } = {}) {
+function createSparks(canvas, { lowPower = false, dpr: maxDpr = 1.5 } = {}) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
   const sprites = SPARK_COLORS.map(glowSprite);
@@ -394,6 +394,12 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
     return line;
   });
 
+  const raio = document.createElementNS(NS, 'line');
+  raio.setAttribute('class', 'orbit__raio');
+  raio.setAttribute('x1', 500);
+  raio.setAttribute('y1', 500);
+  links.appendChild(raio);
+
   // fundo: seda e estrelas
   const silkCanvas = document.getElementById('hero-silk');
   const draw = !temVideo && silkCanvas ? initSilk(silkCanvas, lowPower ? 0.3 : 0.42) : null;
@@ -484,7 +490,19 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
   const light = (k) => {
     nodes.forEach((n, j) => n.classList.toggle('is-lit', j === k));
     lines.forEach((l, j) => l.classList.toggle('is-lit', j === k));
+    // uma luz sai da asa e corre até o chip
+    raio.setAttribute('x2', lines[k].getAttribute('x2'));
+    raio.setAttribute('y2', lines[k].getAttribute('y2'));
+    raio.style.setProperty('--cor-rgb', nodes[k].style.getPropertyValue('--cor-rgb'));
+    raio.classList.remove('is-indo');
+    void raio.getBoundingClientRect();
+    raio.classList.add('is-indo');
   };
+  // quem manda na vez de cada chip é a explicação ao lado (method.js)
+  orbit.addEventListener('acende', (e) => {
+    light(e.detail);
+    if (naTela) sparks?.burst(lowPower ? 8 : 16);
+  });
   light(0);
   if (reduceMotion) {
     gsap.set([rings, core, nodes], { opacity: 1 });
@@ -498,13 +516,6 @@ export function initHeroOrbit({ reduceMotion = false, lowPower = false } = {}) {
     enter();
   }, { threshold: 0.25 });
   chegou.observe(orbit);
-
-  let n = 0;
-  setInterval(() => {
-    if (document.hidden || !naTela) return;
-    n = (n + 1) % nodes.length;
-    light(n);
-  }, 2400);
 
   // a palavra do título troca no início da página
   const rot = document.getElementById('hero-rot');

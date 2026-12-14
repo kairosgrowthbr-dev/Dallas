@@ -11,7 +11,6 @@ import { initReveals } from './modules/reveals.js';
 import { initMural } from './modules/mural.js';
 import { initVitrine } from './modules/vitrine.js';
 import { initLetreiro } from './modules/letreiro.js';
-import { initMapa } from './modules/mapa.js';
 import { initMethod } from './modules/method.js';
 import { initFaq } from './modules/faq.js';
 import { initFinal } from './modules/final.js';
@@ -63,7 +62,6 @@ document.fonts.ready.then(() => {
   initMural(opts);
   initVitrine(opts);
   initLetreiro({ reduceMotion });
-  initMapa({ reduceMotion });
   initMethod(opts);
   initFaq(opts);
   initFinal(opts);
