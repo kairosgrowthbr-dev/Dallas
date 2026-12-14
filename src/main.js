@@ -20,6 +20,7 @@ import { initFinal } from './modules/final.js';
 import { initFaq } from './modules/faq.js';
 import { initFloating } from './modules/floating.js';
 import { initDiag } from './modules/diag.js';
+import { initRolagem } from './modules/rolagem.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,6 +35,7 @@ if (!location.hash || location.hash === '#diagnostico') window.scrollTo(0, 0);
 initContact(siteConfig);
 initNav();
 initDiag(siteConfig, opts);
+initRolagem(opts);
 initFloating(opts);
 
 // o vídeo começa do zero quando a animação da logo termina

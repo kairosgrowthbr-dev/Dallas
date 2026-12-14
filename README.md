@@ -4,6 +4,8 @@ Site da **Dalas Marketing** (Grupo Kairos): sites, funis, anúncios, automaçõe
 
 Stack: [Vite](https://vite.dev) + JavaScript em módulos e [GSAP](https://gsap.com) (ScrollTrigger). Sem framework: estático, rápido e publica em qualquer hospedagem.
 
+A rolagem com mouse e touchpad é suave (Lenis, `src/modules/rolagem.js`); no celular vale a do aparelho.
+
 ## Rodando localmente
 
 ```bash
@@ -20,11 +22,11 @@ O site é branco, com azul nos destaques e dourado e verde nos detalhes (`src/st
 1. **Abertura**: a asa da marca, DALAS letra por letra e um risco de luz (uma vez por visita).
 2. **Hero**: "Conheça a Dalas", no cabeçalho e no menu, abre o vídeo inteiro. Vídeo de abertura em tela cheia, até atrás do cabeçalho (`public/media/inicio/abertura.mp4`, `abertura-celular.mp4` e a capa `abertura.webp`), com o título em três linhas embaixo à esquerda e os botões embaixo à direita. Logo abaixo, acima da faixa de serviços, o selo do Grupo Kairos e a frase da empresa (`.base`). No celular o vídeo, que é deitado, aparece em cima e a luz dele preenche o resto da tela. O vídeo já traz mensagens escritas: `src/modules/abertura.js` troca a palavra do título junto com as cenas (tabela `CENAS`), esconde o título quando a frase do vídeo passa no mesmo canto, ajusta o enquadramento e deixa clicável o botão desenhado no fim. Se o vídeo mudar, refazer esses tempos. O original (`iniciosite.mp4`, 380 MB) fica fora do Git.
 3. **Faixa** com os seis serviços.
-4. **Como a Dalas trabalha** (`#metodo`): em cima, "Qual é o seu objetivo?", em seis cartões, e o mapa mental em 3D, com o cérebro no meio, os seis serviços em volta e a aranha, acesa por dentro, que solta raios azuis, dourados e verdes ligando um no outro (`src/modules/teia.js`, baixado só quando a pessoa chega perto). Embaixo, de ponta a ponta, o palco com um celular por serviço (`src/modules/method.js` e `src/modules/apps.js`). "Ver" desce até o serviço; "Ver por completo" abre `como-trabalhamos/` (só em português) nele.
+4. **Como a Dalas trabalha** (`#metodo`): em cima, "Qual é o seu objetivo?", com uma coluna por serviço, e a aranha peluda em 3D que anda embaixo delas soltando raios azuis, dourados e verdes de uma coluna à outra (`src/modules/aranha.js`, baixado só quando a pessoa chega perto). Embaixo, de ponta a ponta, o palco com um celular por serviço (`src/modules/method.js` e `src/modules/apps.js`). "Ver" desce até o serviço; "Ver por completo" abre `como-trabalhamos/` (só em português) nele.
 5. **Feito pela Dalas** (`#projetos-cta`): vitrine em 3D com seis sites que passam sozinhos a cada 3 segundos, cada um no computador e no celular (`src/modules/obras.js`). As telas ficam em `public/images/vitrine/` (`nome.webp` e `nome-celular.webp`, capturas da página de cima a baixo).
 6. **Quem já fechou** (`#depoimentos`): fundo branco com pontos que ondulam e três cartões de vídeo do mesmo tamanho, a Sigemec no meio (`src/modules/vitrine.js`). Coloque o caminho de cada vídeo em `data-video` no `index.html` (arquivos em `public/media/clientes/`, de preferência em pé).
 7. **Nossa casa** (`#onde-ficamos`): o endereço, o horário e o botão à esquerda, a foto da Central à direita.
-8. **Quem cuida da sua conta** (`#time`): Ryan Dalatea e Gustavo Licks num painel só, ligados por um fio de luz (`src/styles/gente.css`).
+8. **Quem cuida da sua conta** (`#time`): João Colombo, Ryan Dalatea (no meio) e Gustavo Licks, em retratos redondos com anéis girando (`src/styles/gente.css`).
 9. **Chamada final** com fumaça sedosa em WebGL e mostradores girando, de ponta a ponta e com a altura da tela (guardada em `secoes-salvas/`).
 10. **Dúvidas**: cinco perguntas, com link para o WhatsApp.
 11. **Rodapé** com contato, selo "Uma empresa do Grupo Kairos" e links da Kairos.
@@ -50,7 +52,7 @@ Português na raiz, inglês em `/en/` e espanhol em `/es/`, com o seletor (globo
 
 ## Performance
 
-Scroll nativo. O vídeo da abertura, o mapa mental, a vitrine, os pontos e a fumaça final param fora da tela; no celular o mapa mental usa menos pontos e a fumaça, menos resolução. `prefers-reduced-motion` respeitado.
+Scroll nativo. O vídeo da abertura, a aranha, a vitrine, os pontos e a fumaça final param fora da tela; no celular a aranha usa menos camadas de pelo e a fumaça, menos resolução. `prefers-reduced-motion` respeitado.
 
 ## Versões guardadas
 

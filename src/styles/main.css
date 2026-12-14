@@ -98,7 +98,12 @@ html {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: clip;
-  scroll-behavior: smooth;
+}
+/* no toque os links deslizam pelo navegador; com mouse, quem cuida é src/modules/rolagem.js */
+@media (pointer: coarse) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {

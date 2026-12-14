@@ -39,7 +39,7 @@ export function buildLanguagePages(outDir) {
     const dict = JSON.parse(readFileSync(resolve('src/i18n', `${code}.json`), 'utf8'));
     let html = translate(base, dict);
     // caminhos relativos: a página fica uma pasta abaixo
-    html = html.replace(/\b(href|src|poster|content|srcset|data-video|data-logo)="\.\//g, '$1="../');
+    html = html.replace(/\b(href|src|poster|content|srcset|data-video)="\.\//g, '$1="../');
     html = html.replace(/<html lang="[^"]*"/, `<html lang="${meta.html}"`);
     html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}${code}/"`);
     html = html.replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${SITE}${code}/"`);

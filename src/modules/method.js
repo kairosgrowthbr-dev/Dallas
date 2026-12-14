@@ -1,8 +1,8 @@
 import { t } from '../i18n.js';
 
 /**
- * "Como a Dalas trabalha", em duas partes. Em cima, o mapa: a lista "Qual é o seu objetivo?" e a
- * teia em 3D (src/modules/teia.js, que só é baixada quando a pessoa chega perto). Embaixo, o palco
+ * "Como a Dalas trabalha", em duas partes. Em cima, uma coluna por serviço e a aranha em 3D andando
+ * embaixo delas (src/modules/aranha.js, que só é baixada quando a pessoa chega perto). Embaixo, o palco
  * com um celular por serviço. O botão Ver de cada objetivo desce até o palco já no serviço certo.
  */
 
@@ -19,16 +19,14 @@ export function initMethod(opts = {}) {
 function initMapa({ reduceMotion = false, lowPower = false }, palco) {
   const mapa = document.getElementById('mapa');
   if (!mapa) return;
-  const caixa = mapa.querySelector('.mapa__cena');
   const balao = mapa.querySelector('.mapa__balao');
-  const placas = [...mapa.querySelectorAll('.mapa__no')];
   const metas = [...mapa.querySelectorAll('.meta')];
-  let teia = null;
+  let aranha = null;
   let visto = false;
   let atual = 0;
   let relogio = 0;
 
-  const marca = () => [placas, metas].forEach((g) => g.forEach((el, k) => el.classList.toggle('is-on', k === atual)));
+  const marca = () => metas.forEach((el, k) => el.classList.toggle('is-on', k === atual));
   const fala = () => {
     balao.textContent = t(FALAS[atual]);
     balao.classList.remove('is-indo');
@@ -37,12 +35,12 @@ function initMapa({ reduceMotion = false, lowPower = false }, palco) {
     const mudou = k !== atual;
     atual = k;
     marca();
-    if (!teia) {
+    if (!aranha) {
       fala();
       return;
     }
     if (mudou) balao.classList.add('is-indo');
-    teia.vai(k);
+    aranha.vai(k);
     agenda(espera);
   };
   const agenda = (espera) => {
@@ -55,7 +53,6 @@ function initMapa({ reduceMotion = false, lowPower = false }, palco) {
     if (visto && !reduceMotion) relogio = setTimeout(() => vai((atual + 1) % 6), Number(mapa.dataset.espera) || 3600);
   };
 
-  placas.forEach((el, k) => el.addEventListener('click', () => vai(k, 9000)));
   metas.forEach((el, k) => {
     el.querySelector('.meta__nome').addEventListener('click', () => vai(k, 9000));
     el.querySelector('.meta__ver').addEventListener('click', () => {
@@ -69,23 +66,23 @@ function initMapa({ reduceMotion = false, lowPower = false }, palco) {
     if (!e.isIntersecting) return;
     perto.disconnect();
     try {
-      const { criaTeia } = await import('./teia.js');
-      teia = criaTeia({ caixa, tela: mapa.querySelector('canvas'), placas, balao, logo: mapa.dataset.logo, aoChegar: chegou, reduceMotion, leve: lowPower });
+      const { criaAranha } = await import('./aranha.js');
+      aranha = criaAranha({ caixa: mapa, tela: mapa.querySelector('canvas'), colunas: metas, chao: mapa.querySelector('.mapa__chao'), balao, aoChegar: chegou, reduceMotion, leve: lowPower });
       mapa.classList.add('is-3d');
-      teia.liga(visto);
-      teia.vai(atual);
+      aranha.liga(visto);
+      aranha.vai(atual);
     } catch (erro) {
-      // sem WebGL: ficam a lista e as plaquinhas, paradas
-      console.warn('Mapa em 3D indisponível:', erro.message);
+      // sem WebGL: ficam as colunas, paradas
+      console.warn('Aranha em 3D indisponível:', erro.message);
     }
-  }, { rootMargin: '700px' });
+  }, { rootMargin: '1600px' }); // cedo, para não engasgar na chegada
   perto.observe(mapa);
   new IntersectionObserver(([e]) => {
     visto = e.isIntersecting;
-    teia?.liga(visto);
-    if (visto && teia) chegou();
+    aranha?.liga(visto);
+    if (visto && aranha) chegou();
     else clearTimeout(relogio);
-  }, { threshold: 0.12 }).observe(caixa);
+  }, { threshold: 0.12 }).observe(mapa);
   marca();
   fala();
 }

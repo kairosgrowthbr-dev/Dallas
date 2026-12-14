@@ -303,69 +303,59 @@
 .gente .h2 {
   text-align: center;
 }
-/* um painel só: os dois retratos ligados por um fio de luz que passa pela asa da Dalas */
-.gente__painel {
-  position: relative;
-  margin-top: clamp(28px, 3.4vw, 46px);
-  overflow: hidden;
-  border-radius: 40px;
-  color: #fff;
-  background:
-    radial-gradient(34% 60% at 24% 24%, rgba(241, 212, 140, 0.26), transparent),
-    radial-gradient(34% 60% at 76% 24%, rgba(45, 255, 126, 0.16), transparent),
-    linear-gradient(160deg, #070e27, #12309a);
-  box-shadow: 0 60px 80px -56px rgba(15, 44, 156, 0.95);
-}
 .gente__par {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px minmax(0, 1fr);
-  padding: clamp(34px, 4vw, 60px) clamp(20px, 4vw, 60px) clamp(30px, 3.4vw, 48px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(38px, 4.6vw, 62px);
 }
 .pessoa {
   --cor: 241, 212, 140;
-  --orbe: clamp(230px, 24vw, 320px);
-  display: grid;
-  justify-items: center;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: clamp(26px, 2.6vw, 38px) clamp(20px, 2vw, 30px);
+  border-radius: 32px;
   text-align: center;
+  color: #fff;
+  background: radial-gradient(90% 55% at 50% 0, rgba(var(--cor), 0.22), transparent 75%), linear-gradient(165deg, #0a1536, #1a3fa8);
+  box-shadow: 0 50px 70px -50px rgba(15, 44, 156, 0.9);
 }
 .pessoa--verde {
-  --cor: 70, 240, 135;
+  --cor: 98, 224, 143;
+}
+.pessoa--azul {
+  --cor: 156, 192, 255;
+}
+/* quem está no meio fica maior e na frente; os dois do lado, na mesma altura */
+.gente__par > .pessoa:not(.pessoa--meio) {
+  align-self: stretch;
+  justify-content: center;
+  margin-block: 26px;
+}
+.pessoa--meio {
+  padding-block: clamp(34px, 3.6vw, 54px);
+  box-shadow: 0 0 0 2px rgba(var(--cor), 0.7), 0 60px 80px -48px rgba(15, 44, 156, 0.95);
 }
 .pessoa__orbe {
   position: relative;
   display: grid;
   place-items: center;
-  width: var(--orbe);
+  width: clamp(180px, 17vw, 240px);
   aspect-ratio: 1;
 }
-.pessoa__orbe span {
-  overflow: hidden;
-  width: 82%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: 0 0 0 4px rgb(var(--cor)), 0 0 80px rgba(var(--cor), 0.45);
+.pessoa--meio .pessoa__orbe {
+  width: clamp(200px, 20vw, 290px);
 }
-/* mais perto do rosto, e os dois no mesmo tom */
 .pessoa__orbe img {
-  width: 100%;
-  height: 100%;
+  width: 81%;
+  height: 81%;
+  border-radius: 50%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05) brightness(1.12);
-  transform: scale(1.42);
-  transform-origin: 38% 4%;
-  transition: transform 0.9s var(--ease);
-}
-.pessoa__orbe .pessoa__gustavo {
-  filter: grayscale(1) contrast(1.12) brightness(1.3);
-  transform: scale(1.62);
-  transform-origin: 53% 20%;
-}
-.pessoa:hover .pessoa__orbe img {
-  transform: scale(1.5);
-}
-.pessoa:hover .pessoa__orbe .pessoa__gustavo {
-  transform: scale(1.72);
+  object-position: 50% 0;
+  box-shadow: 0 0 0 3px rgba(var(--cor), 0.9), 0 0 60px rgba(var(--cor), 0.4);
 }
 .pessoa__orbe i {
   position: absolute;
@@ -390,75 +380,34 @@
   }
 }
 .pessoa h3 {
-  margin-top: 24px;
-  font: 800 clamp(1.7rem, 2.6vw, 2.4rem) / 1.1 var(--impacto);
-  letter-spacing: -0.04em;
+  font: 700 clamp(1.5rem, 2.1vw, 2rem) / 1.1 var(--impacto);
+  letter-spacing: -0.03em;
 }
 .pessoa__cargo {
-  margin: 8px 0 14px;
+  margin: 6px 0 14px;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 14.5px;
   color: rgb(var(--cor));
 }
 .pessoa__cargo + p {
-  max-width: 25em;
-  font-size: 16.5px;
+  font-size: 15px;
   line-height: 1.6;
-  color: #dbe4fb;
+  color: #d3dcf6;
 }
 .pessoa__links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  margin-top: 22px;
-}
-.pessoa__links .btn__wa {
-  color: #fff;
-  background: #0d7a3d;
-}
-/* o fio de luz entre os dois */
-.gente__elo {
-  --orbe: clamp(230px, 24vw, 320px);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: var(--orbe);
-  margin-inline: -60px;
-}
-.gente__elo img {
-  width: 62px;
-  height: auto;
-  filter: drop-shadow(0 0 22px rgba(241, 212, 140, 0.75));
-}
-.gente__elo i {
-  flex: 1;
-  height: 3px;
-  border-radius: 9px;
-  background: linear-gradient(90deg, rgba(124, 170, 255, 0.25) 0 38%, #fff 50%, rgba(124, 170, 255, 0.25) 62%) 150% 0 / 300% 100%;
-  animation: corre 2.6s linear infinite;
-}
-.gente__elo i:first-child {
-  background-image: linear-gradient(90deg, rgba(241, 212, 140, 0.35) 0 38%, #fff6dc 50%, rgba(241, 212, 140, 0.35) 62%);
-}
-.gente__elo i:last-child {
-  background-image: linear-gradient(90deg, rgba(45, 255, 126, 0.35) 0 38%, #e0ffec 50%, rgba(45, 255, 126, 0.35) 62%);
-}
-@keyframes corre {
-  to {
-    background-position: 0 0;
-  }
+  gap: 10px;
+  margin-top: 20px;
 }
 .gente__lista {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px clamp(20px, 3vw, 44px);
-  margin: 0;
-  padding: 26px clamp(20px, 4vw, 60px) 30px;
-  list-style: none;
-  background: rgba(255, 255, 255, 0.07);
-  color: #e6edff;
+  gap: 18px clamp(20px, 3vw, 44px);
+  margin-top: clamp(28px, 3vw, 44px);
+  color: var(--texto);
 }
 .gente__lista li {
   display: flex;
@@ -470,8 +419,8 @@
   height: 24px;
   padding: 4px;
   border-radius: 50%;
-  color: #06130b;
-  background: #2dff7e;
+  color: #fff;
+  background: #2b9150;
 }
 
 /* no celular a fila passa com o dedo, com a Sigemec primeiro */
@@ -495,35 +444,23 @@
     order: -1;
   }
 }
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .gente__par {
-    grid-template-columns: minmax(0, 1fr) 90px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+    margin-inline: auto;
   }
-  .gente__elo img {
-    width: 44px;
+  .gente__par > .pessoa:not(.pessoa--meio) {
+    margin-block: 0;
   }
 }
 @media (max-width: 700px) {
-  .gente__painel {
-    border-radius: 30px;
-  }
-  .gente__par,
   .gente__lista {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .gente__elo {
-    flex-direction: column;
-    width: 60px;
-    height: 170px;
-    margin: 22px auto;
-  }
-  .gente__elo i {
-    width: 3px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .pessoa__orbe i,
-  .gente__elo i,
   .provas__fundo i,
   .empresa::after,
   .empresa .vid__play::after {

@@ -210,12 +210,12 @@
 
       <!-- ================= MÉTODO ================= -->
       <section class="metodo" id="metodo">
-        <!-- o mapa mental: a teia, o cérebro e a aranha são desenhados em 3D (src/modules/teia.js); a lista e os botões, em src/modules/method.js -->
-        <div class="mapa" id="mapa" data-escuro data-logo="./images/brand/wing.webp">
-          <div class="mapa__lado">
+        <!-- as colunas dos serviços; a aranha, os fios e os raios são em 3D (src/modules/aranha.js), e quem manda nela é src/modules/method.js -->
+        <div class="mapa" id="mapa" data-escuro>
+          <canvas aria-hidden="true"></canvas>
+          <div class="wrap">
             <h2 class="h2" data-split>Como a Dalas <b>trabalha.</b></h2>
-            <p class="p-lead" data-rise>Tudo se conecta, do primeiro anúncio até a venda.</p>
-            <h3>Qual é o seu objetivo?</h3>
+            <p class="mapa__pergunta" data-rise>Qual é o seu objetivo?</p>
             <ul class="mapa__metas">
               <li class="meta meta--ouro"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-target" /></svg><span><b>Anúncios</b><small>Aparecer para quem compra</small></span></button><button class="meta__ver" type="button" aria-label="Ver: Anúncios">Ver<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
               <li class="meta meta--azul"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-site" /></svg><span><b>Sites</b><small>Passar confiança de cara</small></span></button><button class="meta__ver" type="button" aria-label="Ver: Sites">Ver<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
@@ -225,16 +225,8 @@
               <li class="meta meta--verde"><button class="meta__nome" type="button"><svg aria-hidden="true"><use href="#i-bolt" /></svg><span><b>Automações</b><small>Trazer de volta quem sumiu</small></span></button><button class="meta__ver" type="button" aria-label="Ver: Automações">Ver<svg aria-hidden="true"><use href="#i-r" /></svg></button></li>
             </ul>
           </div>
-          <div class="mapa__cena">
-            <canvas aria-hidden="true"></canvas>
-            <button class="mapa__no mapa__no--ouro" type="button"><i><svg aria-hidden="true"><use href="#i-target" /></svg></i><b>Anúncios</b></button>
-            <button class="mapa__no mapa__no--azul" type="button"><i><svg aria-hidden="true"><use href="#i-site" /></svg></i><b>Sites</b></button>
-            <button class="mapa__no mapa__no--ouro" type="button"><i><svg aria-hidden="true"><use href="#i-funnel" /></svg></i><b>Funis</b></button>
-            <button class="mapa__no mapa__no--verde" type="button"><i><svg aria-hidden="true"><use href="#i-wa" /></svg></i><b>WhatsApp</b></button>
-            <button class="mapa__no mapa__no--azul" type="button"><i><svg aria-hidden="true"><use href="#i-robot" /></svg></i><b>IA</b></button>
-            <button class="mapa__no mapa__no--verde" type="button"><i><svg aria-hidden="true"><use href="#i-bolt" /></svg></i><b>Automações</b></button>
-            <p class="mapa__balao" aria-hidden="true"></p>
-          </div>
+          <div class="mapa__chao"></div>
+          <p class="mapa__balao" aria-hidden="true"></p>
         </div>
         <!-- o caminho da venda: um celular por serviço, girando em 3D, na mesma ordem (src/modules/method.js) -->
           <div class="palco" id="palco" data-escuro>
@@ -481,40 +473,44 @@
       <section class="gente" id="time">
         <div class="wrap">
           <h2 class="h2" data-split>Quem cuida da <b>sua conta.</b></h2>
-          <div class="gente__painel" data-rise>
           <div class="gente__par">
-            <article class="pessoa pessoa--ouro">
-              <div class="pessoa__orbe"><i></i><i></i><span><img src="./images/team/ryan.jpg" alt="Ryan Dalatea" width="720" height="720" loading="lazy" /></span></div>
+            <article class="pessoa pessoa--azul" data-rise>
+              <div class="pessoa__orbe"><i></i><i></i><img src="./images/team/joao.jpg" alt="João Colombo" width="720" height="720" loading="lazy" /></div>
+              <div class="pessoa__texto">
+                <h3>João Colombo</h3>
+                <p class="pessoa__cargo">Dalas Marketing</p>
+              </div>
+            </article>
+            <article class="pessoa pessoa--ouro pessoa--meio" data-rise>
+              <div class="pessoa__orbe"><i></i><i></i><img src="./images/team/ryan.jpg" alt="Ryan Dalatea" width="720" height="720" loading="lazy" /></div>
               <div class="pessoa__texto">
                 <h3>Ryan Dalatea</h3>
                 <p class="pessoa__cargo">CEO · Dalas Marketing</p>
                 <p>Pensa a estratégia com você, coloca o site e os anúncios no ar e acompanha os resultados de perto.</p>
                 <div class="pessoa__links">
-                  <a class="btn btn--ouro" href="#contato" data-whatsapp>Falar com o Ryan<span class="btn__wa"><svg aria-hidden="true"><use href="#i-wa" /></svg></span></a>
+                  <a class="btn btn--glass btn--sm" href="#contato" data-whatsapp>Falar com o Ryan<span class="btn__wa"><svg aria-hidden="true"><use href="#i-wa" /></svg></span></a>
                   <a class="icon-btn icon-btn--ig" href="https://www.instagram.com/dalasmarketing/" target="_blank" rel="noopener" aria-label="Instagram da Dalas Marketing"><svg><use href="#i-ig" /></svg></a>
                 </div>
               </div>
             </article>
-            <div class="gente__elo" aria-hidden="true"><i></i><img src="./images/brand/wing.webp" width="516" height="640" alt="" loading="lazy" /><i></i></div>
-            <article class="pessoa pessoa--verde">
-              <div class="pessoa__orbe"><i></i><i></i><span><img class="pessoa__gustavo" src="./images/team/gustavo.jpg" alt="Gustavo Licks" width="480" height="480" loading="lazy" /></span></div>
+            <article class="pessoa pessoa--verde" data-rise>
+              <div class="pessoa__orbe"><i></i><i></i><img src="./images/team/gustavo.jpg" alt="Gustavo Licks" width="480" height="480" loading="lazy" /></div>
               <div class="pessoa__texto">
                 <h3>Gustavo Licks</h3>
                 <p class="pessoa__cargo">Fundador · Kairos Growth</p>
                 <p>Faz o diagnóstico e desenha o projeto junto com o cliente, do primeiro rascunho até o site no ar.</p>
                 <div class="pessoa__links">
-                  <a class="btn btn--ouro" href="https://kairosgrowthbr.com/" target="_blank" rel="noopener">Kairos Growth<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
+                  <a class="btn btn--glass btn--sm" href="https://kairosgrowthbr.com/" target="_blank" rel="noopener">Kairos Growth<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a>
                   <a class="icon-btn icon-btn--ig" href="https://www.instagram.com/gustavo.licks/" target="_blank" rel="noopener" aria-label="Instagram do Gustavo Licks"><svg><use href="#i-ig" /></svg></a>
                 </div>
               </div>
             </article>
           </div>
-          <ul class="gente__lista">
+          <ul class="gente__lista" data-rise>
             <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Você fala direto com quem pensa a estratégia e coloca no ar.</span></li>
             <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>A verba dos anúncios vai direto para o Meta e o Google, separada do nosso serviço.</span></li>
             <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Site, contas e anúncios ficam no nome da sua empresa.</span></li>
           </ul>
-          </div>
         </div>
       </section>
 
