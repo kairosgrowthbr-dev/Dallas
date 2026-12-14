@@ -1,7 +1,7 @@
 /**
  * Abertura: o vídeo manda no resto. A palavra dourada do título troca junto com as
- * cenas, a luz do fundo acompanha as cores do vídeo e, no celular, o quadro anda para
- * a esquerda na cena em que a frase fica nesse canto.
+ * cenas, o título dá lugar à frase do vídeo que passa no mesmo canto e, no celular,
+ * a luz do fundo acompanha as cores do vídeo.
  */
 
 /* [segundo do vídeo, posição da palavra em #hero-rot]
@@ -28,6 +28,9 @@ const CENAS = [
   [41.6, 0], // "Precisou de um site?"
   [44, 5],
 ];
+/* em tela larga sobra altura: estas cenas mostram o topo ou a base do vídeo */
+const MENSAGEM_NO_TOPO = [0, 4.3];
+const MENSAGEM_NA_BASE = [41.5, 60];
 const FRASE_A_ESQUERDA = [7.1, 10.6];
 const BOTAO_NO_VIDEO = [43.9, 46.2];
 const entre = (t, [a, b]) => t >= a && t < b;
@@ -36,10 +39,10 @@ export function initAbertura({ reduceMotion = false, lowPower = false } = {}) {
   const hero = document.querySelector('.hero');
   const video = document.getElementById('hero-video');
   if (!hero || !video) return;
-  const tela = document.getElementById('hero-tela');
   const toque = document.getElementById('hero-toque');
   const som = document.getElementById('hero-som');
-  const luz = document.getElementById('hero-luz').getContext('2d');
+  const tecido = document.getElementById('hero-luz');
+  const luz = tecido.getContext('2d');
   const palavras = [...document.getElementById('hero-rot').children];
   let atual = 0;
   let visivel = true;
@@ -56,7 +59,8 @@ export function initAbertura({ reduceMotion = false, lowPower = false } = {}) {
   };
 
   const ilumina = () => {
-    if (video.readyState > 1) luz.drawImage(video, 0, 0, 32, 18);
+    // a luz só aparece no celular; no computador o vídeo já ocupa a tela toda
+    if (video.readyState > 1 && tecido.offsetParent) luz.drawImage(video, 0, 0, 32, 18);
   };
 
   som.addEventListener('click', () => {
@@ -77,7 +81,9 @@ export function initAbertura({ reduceMotion = false, lowPower = false } = {}) {
     let cena = CENAS[0];
     for (const c of CENAS) if (t >= c[0]) cena = c;
     mostra(cena[1]);
-    tela.classList.toggle('is-esquerda', entre(t, FRASE_A_ESQUERDA));
+    hero.classList.toggle('is-topo', entre(t, MENSAGEM_NO_TOPO));
+    hero.classList.toggle('is-base', entre(t, MENSAGEM_NA_BASE));
+    hero.classList.toggle('is-esquerda', entre(t, FRASE_A_ESQUERDA));
     toque.hidden = !entre(t, BOTAO_NO_VIDEO);
     if (agora - ultimaLuz > (lowPower ? 200 : 80)) {
       ultimaLuz = agora;
