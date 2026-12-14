@@ -24,8 +24,7 @@
   font-size: 1.1rem;
   color: var(--texto);
 }
-.provas__fundo,
-.provas__faisca {
+.provas__fundo {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -33,10 +32,6 @@
 }
 .provas__fundo {
   z-index: -1;
-}
-.provas__faisca {
-  z-index: 5;
-  pointer-events: none;
 }
 /* os depoimentos, todos do mesmo tamanho, lado a lado */
 .provas__fila {
@@ -275,8 +270,90 @@
 
 /* ---------- quem cuida da sua conta: os retratos redondos com os anéis girando ---------- */
 .gente {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: var(--respiro) 0;
   background: var(--nevoa);
+}
+/* o efeito em volta: seda no fundo, dois mostradores girando e uma luz que dá a volta */
+.gente__seda,
+.gente__aneis {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.gente__seda {
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 1.4s;
+}
+.gente__seda.is-on {
+  opacity: 1;
+}
+.gente__aneis {
+  z-index: -1;
+  -webkit-mask: linear-gradient(transparent, #000 110px, #000 calc(100% - 110px), transparent);
+  mask: linear-gradient(transparent, #000 110px, #000 calc(100% - 110px), transparent);
+}
+.gente__anel,
+.gente__luz {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(1520px, 100vw);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  animation: anel 160s linear infinite;
+}
+.gente__anel--a {
+  color: rgba(176, 128, 28, 0.55);
+}
+.gente__anel--b {
+  width: min(1220px, 81vw);
+  color: rgba(27, 70, 196, 0.3);
+  animation-duration: 120s;
+  animation-direction: reverse;
+}
+.gente__luz {
+  width: min(1370px, 91vw);
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 8%, rgba(214, 160, 44, 0.95) 24%, transparent 25% 58%, rgba(27, 70, 196, 0.7) 74%, transparent 75%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(circle closest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation-duration: 18s;
+}
+@media (max-width: 900px) {
+  /* no celular os cartões tomam a largura: os anéis ficam em volta do título */
+  .gente__anel,
+  .gente__luz {
+    top: 130px;
+    width: 440px;
+  }
+  .gente__anel--b {
+    width: 350px;
+  }
+  .gente__luz {
+    width: 396px;
+  }
+}
+/* logo abaixo dos três: o que une o grupo */
+.gente__uniao {
+  max-width: 900px;
+  margin: clamp(38px, 4.4vw, 62px) auto 0;
+  text-align: center;
+  font: 800 clamp(1.45rem, 2.7vw, 2.35rem) / 1.22 var(--impacto);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  color: var(--tinta);
+}
+.gente__uniao span {
+  display: block;
+  color: #9c7113;
 }
 .gente .h2 {
   text-align: center;
@@ -439,8 +516,20 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .pessoa__orbe i,
+  .gente__anel,
+  .gente__luz,
   .empresa::after,
   .empresa .vid__play::after {
     animation: none;
   }
+}
+
+/* o texto fica limpo por cima das fitas */
+.provas .wrap > p,
+.provas .impacto {
+  text-shadow:
+    0 0 14px #fff,
+    0 0 8px #fff,
+    0 0 4px #fff,
+    0 0 2px #fff;
 }

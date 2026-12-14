@@ -14,6 +14,7 @@ import { initAbertura } from './modules/abertura.js';
 import { initReveals } from './modules/reveals.js';
 import { initObras } from './modules/obras.js';
 import { initVitrine } from './modules/vitrine.js';
+import { initHalo } from './modules/halo.js';
 import { initApps } from './modules/apps.js';
 import { initMethod } from './modules/method.js';
 import { initFinal } from './modules/final.js';
@@ -45,6 +46,7 @@ document.fonts.ready.then(() => {
   initReveals(opts);
   initObras(opts);
   initVitrine(opts);
+  initHalo(opts);
   initApps(opts);
   initMethod(opts);
   initFinal(opts);

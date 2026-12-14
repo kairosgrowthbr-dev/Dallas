@@ -59,11 +59,11 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="./assets/inicio-CJdnovbx.js"></script>
+    <script type="module" crossorigin src="./assets/inicio-Cei0wpBp.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolagem-KTas7g94.js">
-    <link rel="modulepreload" crossorigin href="./assets/apps-uvhmsNx9.js">
+    <link rel="modulepreload" crossorigin href="./assets/apps-Bzn2Af7B.js">
     <link rel="stylesheet" crossorigin href="./assets/rolagem-DAyl3XQq.css">
-    <link rel="stylesheet" crossorigin href="./assets/inicio-CbdkKv1U.css">
+    <link rel="stylesheet" crossorigin href="./assets/inicio-DHW67QbD.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -385,9 +385,8 @@
 
       <!-- ================= VÍDEOS DE CLIENTES ================= -->
       <section class="provas" id="depoimentos" aria-labelledby="provas-title">
-        <!-- o fundo: branco com penas douradas que seguem o mouse; o rastro passa por cima dos cartões (src/modules/ouro.js) -->
+        <!-- o fundo: branco com fitas douradas sempre em movimento, que o mouse puxa (src/modules/ouro.js) -->
         <canvas class="provas__fundo" id="provas-ouro" aria-hidden="true"></canvas>
-        <canvas class="provas__faisca" id="provas-faisca" aria-hidden="true"></canvas>
         <div class="wrap">
           <h2 class="impacto" id="provas-title" data-rise>Quem já fechou <span class="assinatura">com a gente</span></h2>
           <p class="provas__sub">Em vídeo, o cliente conta como foi.</p>
@@ -486,6 +485,13 @@
 
       <!-- ================= QUEM CUIDA ================= -->
       <section class="gente" id="time">
+        <!-- em volta: a seda e os mostradores da chamada final, de leve (src/modules/halo.js) -->
+        <canvas class="gente__seda" aria-hidden="true"></canvas>
+        <div class="gente__aneis" aria-hidden="true">
+          <svg class="gente__anel gente__anel--a" viewBox="0 0 1000 1000"></svg>
+          <svg class="gente__anel gente__anel--b" viewBox="0 0 1000 1000"></svg>
+          <i class="gente__luz"></i>
+        </div>
         <div class="wrap">
           <h2 class="h2" data-split>Quem cuida da <b>sua conta.</b></h2>
           <div class="gente__par">
@@ -494,6 +500,10 @@
               <div class="pessoa__texto">
                 <h3>João Colombo</h3>
                 <p class="pessoa__cargo">Dalas Marketing</p>
+                <p>Cuida dos atendimentos e da criação dos projetos.</p>
+                <div class="pessoa__links">
+                  <a class="btn btn--glass btn--sm" href="https://www.instagram.com/joaop.colombo/" target="_blank" rel="noopener">Instagram do João<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ig" /></svg></span></a>
+                </div>
               </div>
             </article>
             <article class="pessoa pessoa--ouro pessoa--meio" data-rise>
@@ -521,6 +531,7 @@
               </div>
             </article>
           </div>
+          <p class="gente__uniao" data-rise>Os três fazem parte do Grupo Kairos, unidos por um propósito só: <span>resolver a dor da sua empresa.</span></p>
           <ul class="gente__lista" data-rise>
             <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>Você fala direto com quem pensa a estratégia e coloca no ar.</span></li>
             <li><svg aria-hidden="true"><use href="#i-check" /></svg><span>A verba dos anúncios vai direto para o Meta e o Google, separada do nosso serviço.</span></li>

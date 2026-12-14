@@ -1,162 +1,145 @@
 /**
- * O fundo de "Quem já fechou": branco, com penas douradas (as da asa da Dalas) que se viram para o
- * mouse e abrem caminho, um clarão que o acompanha e faíscas de ouro no rastro. Clicar solta uma onda.
- * No toque, segue o dedo. Sem ninguém mexendo, um ponto passeia devagar para o fundo não parar.
+ * O fundo de "Quem já fechou": branco, com três fitas de fios dourados que ondulam e se torcem sem
+ * parar, brilhos que correm por elas e um pó de ouro subindo. O mouse (ou o dedo) puxa os fios
+ * e o clique solta uma onda.
  */
-const RAIO = 260;
+const FIOS = 24;
+const PASSO = 14;
+const FITAS = [
+  { y: 0.075, inclina: -0.07, amp: 34, abre: 100, onda: 1.15, vel: 0.75, fase: 0 },
+  { y: 0.56, inclina: 0.24, amp: 84, abre: 230, onda: 0.85, vel: -0.55, fase: 2.1 },
+  { y: 0.87, inclina: -0.16, amp: 60, abre: 170, onda: 1.3, vel: 0.85, fase: 4.2 },
+];
 
 export function initOuro(secao, { reduceMotion = false } = {}) {
-  const fundo = secao.querySelector('#provas-ouro');
-  const frente = secao.querySelector('#provas-faisca');
-  const f = fundo.getContext('2d');
-  const g = frente.getContext('2d');
-  const pena = desenhaPena();
-  const mouse = { x: 0, y: 0, quando: -9 };
+  const tela = secao.querySelector('#provas-ouro');
+  const c = tela.getContext('2d');
+  const brilho = desenhaBrilho();
+  const mouse = { x: 0, y: 0, dentro: false };
   const ponto = { x: 0, y: 0 };
-  const penas = [];
-  const faiscas = [];
   const ondas = [];
+  let po = [];
   let W = 0;
   let H = 0;
   let dpr = 1;
-  let t = 0;
+  let t = 3;
   let forca = 0;
+  let cores = [];
 
   function mede() {
     W = secao.clientWidth;
     H = secao.clientHeight;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    for (const c of [fundo, frente]) {
-      c.width = W * dpr;
-      c.height = H * dpr;
-    }
-    penas.length = 0;
-    const passo = W < 700 ? 42 : 50;
-    for (let l = 0; l * passo < H + passo; l += 1) {
-      for (let c = 0; c * passo < W + passo; c += 1) {
-        const x = c * passo + (l % 2) * passo * 0.5 + (Math.random() - 0.5) * 16;
-        const y = l * passo + (Math.random() - 0.5) * 16;
-        penas.push({ x, y, dx: 0, dy: 0, a: -0.6, tam: 0.75 + Math.random() * 0.5 });
-      }
-    }
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    tela.width = W * dpr;
+    tela.height = H * dpr;
+    cores = FITAS.map((_, i) => {
+      const g = c.createLinearGradient(0, 0, W, 0);
+      const tons = ['#b07d17', '#f0c65a', '#9c6c10', '#e8b844', '#b07d17'];
+      tons.forEach((tom, k) => g.addColorStop(k / (tons.length - 1), tons[(k + i) % tons.length]));
+      return g;
+    });
+    po = Array.from({ length: W < 700 ? 26 : 60 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      v: 10 + Math.random() * 26,
+      r: 1 + Math.random() * 2.2,
+      f: Math.random() * 6.28,
+    }));
     desenha(0);
+  }
+
+  /** Altura de um fio (u vai de -0,5 a 0,5 na largura da fita) no ponto x. */
+  function altura(f, x, u) {
+    let y =
+      H * f.y +
+      H * f.inclina * (x / W - 0.5) +
+      Math.sin(x * 0.0044 * f.onda + t * f.vel + f.fase) * f.amp +
+      Math.sin(x * 0.0091 * f.onda - t * f.vel * 1.6 + f.fase * 2 + u * 2.2) * f.amp * 0.36 +
+      u * f.abre * Math.sin(x * 0.0031 + t * f.vel * 0.8 + f.fase + u * 0.7);
+    const dx = x - ponto.x;
+    const dy = ponto.y - y;
+    y += dy * Math.exp(-(dx * dx) / 45000) * Math.exp(-(dy * dy) / 80000) * 0.78 * forca;
+    for (const o of ondas) {
+      const d = Math.abs(x - o.x) - o.t * 700;
+      if (Math.abs(d) < 110) y += Math.cos((d / 110) * (Math.PI / 2)) * 46 * (1 - o.t / 1.4) * (y < o.y ? -1 : 1);
+    }
+    return y;
   }
 
   function desenha(dt) {
     t += dt;
-    const parado = t - mouse.quando > 3.5;
-    const alvo = parado
-      ? { x: W * (0.5 + 0.43 * Math.sin(t * 0.33)), y: H * (0.45 + 0.36 * Math.sin(t * 0.47 + 1)) }
-      : mouse;
-    const k = Math.min(1, dt * (parado ? 1.6 : 12)) || 1;
-    ponto.x += (alvo.x - ponto.x) * k;
-    ponto.y += (alvo.y - ponto.y) * k;
-    forca += ((parado ? 0.6 : 1) - forca) * (Math.min(1, dt * 3) || 1);
-
-    f.setTransform(dpr, 0, 0, dpr, 0, 0);
-    f.clearRect(0, 0, W, H);
-    const luz = f.createRadialGradient(ponto.x, ponto.y, 0, ponto.x, ponto.y, 360);
-    luz.addColorStop(0, `rgba(255, 206, 92, ${0.34 * forca})`);
-    luz.addColorStop(1, 'rgba(255, 206, 92, 0)');
-    f.fillStyle = luz;
-    f.fillRect(ponto.x - 360, ponto.y - 360, 720, 720);
-
+    const k = Math.min(1, dt * 9);
+    ponto.x += (mouse.x - ponto.x) * k;
+    ponto.y += (mouse.y - ponto.y) * k;
+    forca += ((mouse.dentro ? 1 : 0) - forca) * Math.min(1, dt * 3);
     for (let i = ondas.length - 1; i >= 0; i -= 1) {
       ondas[i].t += dt;
-      if (ondas[i].t > 1.3) ondas.splice(i, 1);
+      if (ondas[i].t > 1.4) ondas.splice(i, 1);
     }
 
-    const perto = [];
-    for (const p of penas) {
-      const vx = p.x - ponto.x;
-      const vy = p.y - ponto.y;
-      const d = Math.hypot(vx, vy) || 1;
-      let puxa = Math.max(0, 1 - d / RAIO) ** 1.3 * forca;
-      for (const o of ondas) {
-        const falta = Math.abs(Math.hypot(p.x - o.x, p.y - o.y) - o.t * 720);
-        if (falta < 70) puxa += (1 - falta / 70) * (1 - o.t / 1.3);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    if (forca > 0.02) {
+      const luz = c.createRadialGradient(ponto.x, ponto.y, 0, ponto.x, ponto.y, 330);
+      luz.addColorStop(0, `rgba(255, 204, 84, ${0.26 * forca})`);
+      luz.addColorStop(1, 'rgba(255, 204, 84, 0)');
+      c.fillStyle = luz;
+      c.fillRect(ponto.x - 330, ponto.y - 330, 660, 660);
+    }
+
+    FITAS.forEach((f, i) => {
+      const linhas = [];
+      for (let n = 0; n < FIOS; n += 1) {
+        const u = n / (FIOS - 1) - 0.5;
+        const linha = [];
+        for (let x = -PASSO; x <= W + PASSO; x += PASSO) linha.push(x, altura(f, x, u));
+        linhas.push(linha);
       }
-      puxa = Math.min(1, puxa);
-      // paradas, ondulam como um vento; perto do mouse, giram em volta dele
-      const vento = -0.6 + Math.sin(p.x * 0.006 + t * 0.6) * 0.5 + Math.cos(p.y * 0.008 - t * 0.45) * 0.5;
-      const roda = Math.atan2(vy, vx) + Math.PI / 2;
-      const quer = vento + Math.atan2(Math.sin(roda - vento), Math.cos(roda - vento)) * Math.min(1, puxa * 1.8);
-      const giro = Math.atan2(Math.sin(quer - p.a), Math.cos(quer - p.a));
-      p.a += giro * (Math.min(1, dt * 9) || 1);
-      const mola = Math.min(1, dt * 7) || 1;
-      p.dx += ((vx / d) * puxa * 30 - p.dx) * mola;
-      p.dy += ((vy / d) * puxa * 30 - p.dy) * mola;
-      const esc = p.tam * (0.72 + puxa * 0.9) * dpr;
-      const c = Math.cos(p.a) * esc;
-      const s = Math.sin(p.a) * esc;
-      const x = p.x + p.dx;
-      const y = p.y + p.dy;
-      f.setTransform(c, s, -s, c, x * dpr, y * dpr);
-      f.globalAlpha = 0.46 + puxa * 0.54;
-      f.drawImage(pena, -18, -6, 36, 12);
-      if (puxa > 0.5) perto.push([x, y, puxa]);
-    }
-
-    // fios de ouro do ponto até as penas mais próximas
-    f.setTransform(dpr, 0, 0, dpr, 0, 0);
-    f.strokeStyle = '#d9a63a';
-    f.lineWidth = 1;
-    for (const [x, y, puxa] of perto) {
-      f.globalAlpha = Math.min(0.8, (puxa - 0.45) * 1.5);
-      f.beginPath();
-      f.moveTo(ponto.x, ponto.y);
-      f.lineTo(x, y);
-      f.stroke();
-    }
-    f.globalAlpha = 1;
-
-    // o rastro fica por cima dos cartões
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
-    for (let i = faiscas.length - 1; i >= 0; i -= 1) {
-      const q = faiscas[i];
-      q.vida -= dt * 1.25;
-      if (q.vida <= 0) {
-        faiscas.splice(i, 1);
-        continue;
+      // o corpo da fita, bem leve
+      c.beginPath();
+      const [a, b] = [linhas[0], linhas[FIOS - 1]];
+      for (let p = 0; p < a.length; p += 2) c.lineTo(a[p], a[p + 1]);
+      for (let p = b.length - 2; p >= 0; p -= 2) c.lineTo(b[p], b[p + 1]);
+      c.closePath();
+      c.globalAlpha = 0.07;
+      c.fillStyle = cores[i];
+      c.fill();
+      // os fios
+      c.strokeStyle = cores[i];
+      linhas.forEach((linha, n) => {
+        const meio = 1 - Math.abs(n / (FIOS - 1) - 0.5) * 1.5;
+        const forte = n % 7 === 3;
+        c.globalAlpha = forte ? 0.95 : 0.2 + meio * 0.42;
+        c.lineWidth = forte ? 1.9 : 1;
+        c.beginPath();
+        for (let p = 0; p < linha.length; p += 2) c.lineTo(linha[p], linha[p + 1]);
+        c.stroke();
+      });
+      // brilhos correndo pela fita
+      c.globalAlpha = 1;
+      const volta = W + 240;
+      for (let q = 0; q < 3; q += 1) {
+        const anda = t * 130 * Math.sign(f.vel) + (q * volta) / 3 + f.fase * 90;
+        const x = (((anda % volta) + volta) % volta) - 120;
+        const tam = 26 + 12 * Math.sin(t * 3 + q * 2 + i);
+        c.drawImage(brilho, x - tam, altura(f, x, ((q - 1) * 7) / (FIOS - 1)) - tam, tam * 2, tam * 2);
       }
-      q.vy += 60 * dt;
-      q.x += q.vx * dt;
-      q.y += q.vy * dt;
-      const r = q.r * q.vida;
-      g.globalAlpha = Math.min(1, q.vida * 1.4);
-      g.fillStyle = q.cor;
-      g.beginPath();
-      // estrelinha de quatro pontas
-      g.moveTo(q.x, q.y - r * 2.6);
-      g.quadraticCurveTo(q.x, q.y, q.x + r * 2.6, q.y);
-      g.quadraticCurveTo(q.x, q.y, q.x, q.y + r * 2.6);
-      g.quadraticCurveTo(q.x, q.y, q.x - r * 2.6, q.y);
-      g.quadraticCurveTo(q.x, q.y, q.x, q.y - r * 2.6);
-      g.fill();
+    });
+
+    c.fillStyle = '#d19c2a';
+    for (const q of po) {
+      q.y -= q.v * dt;
+      if (q.y < -6) {
+        q.y = H + 6;
+        q.x = Math.random() * W;
+      }
+      c.globalAlpha = 0.3 + 0.45 * (0.5 + 0.5 * Math.sin(t * 2 + q.f));
+      c.beginPath();
+      c.arc(q.x + Math.sin(t * 0.8 + q.f) * 12, q.y, q.r, 0, 6.28);
+      c.fill();
     }
-    g.globalAlpha = 1;
+    c.globalAlpha = 1;
   }
-
-  const solta = (x, y, quantas, forte) => {
-    for (let i = 0; i < quantas && faiscas.length < 140; i += 1) {
-      const a = Math.random() * 6.28;
-      const v = 20 + Math.random() * forte;
-      faiscas.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1.4 + Math.random() * 2.6, vida: 1, cor: ['#e0a92f', '#f2c75a', '#b98520'][i % 3] });
-    }
-  };
-  let sobra = 0;
-  const move = (cx, cy) => {
-    const r = secao.getBoundingClientRect();
-    const x = cx - r.left;
-    const y = cy - r.top;
-    sobra += Math.min(160, Math.hypot(x - mouse.x, y - mouse.y));
-    if (sobra > 16) {
-      solta(x, y, Math.min(4, Math.floor(sobra / 16)), 55);
-      sobra = 0;
-    }
-    Object.assign(mouse, { x, y, quando: t });
-  };
 
   mede();
   new ResizeObserver(() => {
@@ -164,13 +147,21 @@ export function initOuro(secao, { reduceMotion = false } = {}) {
   }).observe(secao);
   if (reduceMotion) return;
 
+  const move = (cx, cy) => {
+    const r = secao.getBoundingClientRect();
+    if (!mouse.dentro && forca < 0.02) Object.assign(ponto, { x: cx - r.left, y: cy - r.top });
+    Object.assign(mouse, { x: cx - r.left, y: cy - r.top, dentro: true });
+  };
+  const sai = () => {
+    mouse.dentro = false;
+  };
   secao.addEventListener('pointermove', (e) => move(e.clientX, e.clientY), { passive: true });
   secao.addEventListener('touchmove', (e) => move(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+  secao.addEventListener('pointerleave', sai);
+  secao.addEventListener('touchend', sai, { passive: true });
   secao.addEventListener('pointerdown', (e) => {
-    const r = secao.getBoundingClientRect();
     move(e.clientX, e.clientY);
-    ondas.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: 0 });
-    solta(e.clientX - r.left, e.clientY - r.top, 22, 190);
+    ondas.push({ x: mouse.x, y: mouse.y, t: 0 });
   }, { passive: true });
 
   let visto = false;
@@ -191,27 +182,25 @@ export function initOuro(secao, { reduceMotion = false } = {}) {
   }).observe(secao);
 }
 
-/** Uma pena de ouro, pontuda nas duas pontas, com o fio claro no meio. */
-function desenhaPena() {
+/** Uma estrelinha de quatro pontas com um clarão em volta. */
+function desenhaBrilho() {
   const c = document.createElement('canvas');
-  c.width = 144;
-  c.height = 48;
+  c.width = 128;
+  c.height = 128;
   const x = c.getContext('2d');
-  const ouro = x.createLinearGradient(0, 0, 144, 48);
-  ouro.addColorStop(0, '#a9781d');
-  ouro.addColorStop(0.5, '#f3cf72');
-  ouro.addColorStop(1, '#c08c24');
-  x.fillStyle = ouro;
+  const luz = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  luz.addColorStop(0, 'rgba(255, 224, 140, .95)');
+  luz.addColorStop(0.3, 'rgba(240, 190, 70, .45)');
+  luz.addColorStop(1, 'rgba(240, 190, 70, 0)');
+  x.fillStyle = luz;
+  x.fillRect(0, 0, 128, 128);
+  x.fillStyle = '#c8901c';
   x.beginPath();
-  x.moveTo(4, 30);
-  x.quadraticCurveTo(62, -6, 142, 18);
-  x.quadraticCurveTo(78, 46, 4, 30);
+  x.moveTo(64, 18);
+  x.quadraticCurveTo(64, 64, 110, 64);
+  x.quadraticCurveTo(64, 64, 64, 110);
+  x.quadraticCurveTo(64, 64, 18, 64);
+  x.quadraticCurveTo(64, 64, 64, 18);
   x.fill();
-  x.strokeStyle = 'rgba(255, 248, 224, .85)';
-  x.lineWidth = 2.5;
-  x.beginPath();
-  x.moveTo(6, 30);
-  x.quadraticCurveTo(70, 18, 138, 18);
-  x.stroke();
   return c;
 }
