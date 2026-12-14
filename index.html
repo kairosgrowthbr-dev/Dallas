@@ -226,7 +226,6 @@
             </ul>
           </div>
           <div class="mapa__chao"></div>
-          <p class="mapa__balao" aria-hidden="true"></p>
         </div>
         <!-- o caminho da venda: um celular por serviço, girando em 3D, na mesma ordem (src/modules/method.js) -->
           <div class="palco" id="palco" data-escuro>
@@ -378,9 +377,9 @@
       </section>
 
       <!-- ================= VÍDEOS DE CLIENTES ================= -->
-      <section class="provas" id="depoimentos" aria-labelledby="provas-title">
-        <!-- o fundo: branco, com luzes passeando e um mar de pontos que ondula e corre com a rolagem (src/modules/vitrine.js) -->
-        <div class="provas__fundo" aria-hidden="true"><i></i><i></i><i></i><canvas id="provas-pontos"></canvas></div>
+      <section class="provas" id="depoimentos" aria-labelledby="provas-title" data-fundo="3">
+        <!-- o fundo, em três versões para escolher (data-fundo: 1 estúdio, 2 fachos de LED, 3 branco): src/styles/gente.css -->
+        <div class="provas__fundo" aria-hidden="true"><i></i><i></i><i></i><b></b><canvas id="provas-poeira"></canvas></div>
         <div class="wrap">
           <h2 class="impacto" id="provas-title" data-rise>Quem já fechou <span class="assinatura">com a gente</span></h2>
           <p class="provas__sub">Em vídeo, o cliente conta como foi.</p>

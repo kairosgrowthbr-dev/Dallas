@@ -5,12 +5,13 @@ import {
 } from 'three';
 
 /**
- * A aranha da Dalas: uma saltadora peluda, de olhos grandes, que passeia embaixo das colunas dos
+ * A aranha da Dalas: uma saltadora peluda, de olhos grandes, que corre embaixo das colunas dos
  * serviços e solta raios azuis, dourados e verde neon ligando uma coluna na outra.
+ * Ela segue o mouse; sem mouse, acompanha a rolagem; parada a página, patrulha de ponta a ponta.
  * O pelo é feito em camadas: cada parte do corpo é desenhada várias vezes, um pouco maior a cada vez,
  * e só sobram os pontinhos que formam os fios. As pernas não são gravadas: cada pé fica preso no chão
  * e só dá o passo quando o corpo se afasta.
- * Quem manda na ordem é src/modules/method.js, por vai(k).
+ * aoPassar(k) avisa src/modules/method.js de qual coluna ela está passando.
  */
 const OURO = 0xf1d48c;
 const AZUL = 0x7caaff;
@@ -257,7 +258,7 @@ function criaRaio(cor, largura) {
   };
 }
 
-export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduceMotion = false, leve = false }) {
+export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion = false, leve = false }) {
   const render = new WebGLRenderer({ canvas: tela, alpha: true, antialias: true });
   // o pelo é fino: em tela comum desenha em dobro para não serrilhar
   render.setPixelRatio(leve ? Math.min(window.devicePixelRatio || 1, 2) : 2);
@@ -535,12 +536,17 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
   let saiu = 0;
   let disparo = 1;
   let x = 0;
+  let z = 0;
   let vel = 0;
   let vira = 0;
   let olha = 0;
-  let chegou = true;
+  let parada = false;
   let t = 0;
-  const mouse = { x: 0, tem: false };
+  let rumo = 1; // para que lado a patrulha está indo
+  let presa = 0; // até quando fica na coluna que a pessoa escolheu
+  let rolou = -9;
+  let piso0 = 0;
+  const mouse = { px: 0, py: 0, tem: false };
   const CIMA = new Vector3(0, 1, 0);
   const estica = (malha, a, b, comprimento) => {
     v4.subVectors(b, a);
@@ -553,43 +559,70 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
   const pouso = (p, saida) => {
     const c = Math.cos(vira);
     const s = Math.sin(vira);
-    return saida.set(x + p.pouso[0] * c + p.pouso[1] * s, 0, lugares[k].z - p.pouso[0] * s + p.pouso[1] * c);
+    return saida.set(x + p.pouso[0] * c + p.pouso[1] * s, 0, z - p.pouso[0] * s + p.pouso[1] * c);
   };
 
-  function anda(dt) {
-    const alvo = lugares[k].x;
-    const falta = alvo - x;
-    const longe = Math.abs(falta);
-    const quer = Math.sign(falta) * Math.min(longe * 3.2 + 0.05, 1.9 + longe * 0.35);
-    vel += (quer - vel) * Math.min(1, dt * 7);
-    if (longe < 0.012) {
-      x = alvo;
-      vel = 0;
-      if (!chegou) {
-        chegou = true;
-        aoChegar?.();
-      }
-    } else x += vel * dt;
-    // andando, vira para o lado em que vai; parada, encara quem está olhando
-    const andando = Math.min(1, Math.abs(vel) / 1.2);
-    const querVira = Math.sign(vel) * 0.85 * andando + (1 - andando) * Math.sin(t * 0.7) * 0.12;
-    vira += (querVira - vira) * Math.min(1, dt * 5);
-    const querOlha = chegou ? (mouse.tem ? Math.max(-0.6, Math.min(0.6, (mouse.x - x) * 0.16)) : Math.sin(t * 0.9) * 0.22) : 0;
-    olha += (querOlha - olha) * Math.min(1, dt * 4);
+  const limite = (v, a, b) => Math.max(a, Math.min(b, v));
+  /* para onde ir agora: a coluna escolhida, o mouse, a rolagem ou a patrulha */
+  function alvo() {
+    const x0 = lugares[0].x;
+    const x1 = lugares[5].x;
+    const funda = lugares[0].z;
+    if (t < presa) return { x: lugares[k].x, z: funda, pressa: 6 };
+    if (mouse.tem) {
+      // no chão dela, o cursor também a puxa um pouco para cima e para baixo
+      const no = paraMundo(mouse.px, limite(mouse.py, piso0 - 34, piso0 + 46), null);
+      return { x: limite(no.x, x0, x1), z: mouse.py > piso0 - 90 ? no.z : funda, pressa: 7.5 };
+    }
+    if (t - rolou < 1.1) {
+      // rolando a página, ela atravessa as colunas junto
+      const c = chao.getBoundingClientRect();
+      const parte = limite((window.innerHeight - c.top - c.height * 0.35) / (window.innerHeight * 0.55), 0, 1);
+      return { x: x0 + (x1 - x0) * parte, z: funda, pressa: 7 };
+    }
+    if (x >= x1 - 0.15) rumo = -1;
+    else if (x <= x0 + 0.15) rumo = 1;
+    return { x: rumo > 0 ? x1 : x0, z: funda, pressa: limite((x1 - x0) / 3.4, 0.9, 2.8) };
+  }
 
-    bicho.position.set(x, 0.43 + Math.sin(t * (chegou ? 2.4 : 15)) * 0.014, lugares[k].z);
+  function anda(dt) {
+    const a = alvo();
+    const falta = a.x - x;
+    const quer = limite(falta * 7, -a.pressa, a.pressa);
+    vel += (quer - vel) * Math.min(1, dt * 11);
+    x += vel * dt;
+    z += (a.z - z) * Math.min(1, dt * 6);
+    parada = Math.abs(falta) < 0.06 && Math.abs(vel) < 0.3;
+
+    const nova = limite(Math.round(((x - lugares[0].x) / (lugares[5].x - lugares[0].x)) * 5), 0, 5);
+    if (t >= presa && nova !== k) {
+      saiu = k;
+      k = nova;
+      disparo = 0;
+      aoPassar?.(k);
+    }
+
+    // andando, vira para o lado em que vai; parada, encara quem está olhando
+    const andando = Math.min(1, Math.abs(vel) / 1.6);
+    const querVira = Math.sign(vel) * 0.8 * andando + (1 - andando) * Math.sin(t * 0.7) * 0.12;
+    vira += (querVira - vira) * Math.min(1, dt * 8);
+    const querOlha = mouse.tem ? limite((paraMundo(mouse.px, piso0, null).x - x) * 0.16, -0.6, 0.6) : Math.sin(t * 0.9) * 0.22;
+    olha += (querOlha - olha) * Math.min(1, dt * 6);
+
+    bicho.position.set(x, 0.43 + Math.sin(t * (parada ? 2.4 : 19)) * 0.014, z);
     bicho.rotation.y = vira;
-    corpo.rotation.set(-0.2 + Math.sin(t * 2.4) * 0.012, 0, Math.sin(t * 7.5) * 0.02 * andando);
+    corpo.rotation.set(-0.2 + Math.sin(t * 2.4) * 0.012, 0, Math.sin(t * 9.5) * 0.02 * andando);
     cabeca.rotation.set(-0.1, olha, Math.sin(t * 0.8) * 0.06 * (1 - andando));
     const respira = 1 + Math.sin(t * 2.4) * 0.02;
     abdome.scale.set(respira, respira, 1);
-    abdome.rotation.y = -vel * 0.06;
+    abdome.rotation.y = -vel * 0.035;
     palpos.forEach((g, i) => {
-      g.rotation.x = Math.sin(t * 6.5 + i * 2.6) * 0.14;
+      g.rotation.x = Math.sin(t * 8 + i * 2.6) * 0.14;
     });
     bicho.updateMatrixWorld(true);
 
     const ocupada = [0, 1].map((g) => pernas.some((p) => p.turma === g && p.passo < 1));
+    const passada = limite(0.11 - Math.abs(vel) * 0.01, 0.048, 0.11);
     pernas.forEach((p, i) => {
       pouso(p, v1);
       if (p.passo >= 1) {
@@ -597,18 +630,18 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
         if (d > 0.2 && (!ocupada[1 - p.turma] || d > 0.6)) {
           p.de.copy(p.pe);
           p.para.copy(v1);
-          p.para.x += vel * 0.13; // pisa onde o corpo vai estar
+          p.para.x += vel * passada * 1.25; // pisa onde o corpo vai estar
           p.passo = 0;
           ocupada[p.turma] = true;
         }
       } else {
-        p.passo = Math.min(1, p.passo + dt / 0.11);
+        p.passo = Math.min(1, p.passo + dt / passada);
         p.pe.lerpVectors(p.de, p.para, p.passo);
         p.pe.y = Math.sin(Math.PI * p.passo) * 0.22;
       }
       // a perninha da frente, de vez em quando, dá um tchau
       const pe = v3.copy(p.pe);
-      if (chegou && i === (k % 2 ? 4 : 0)) {
+      if (parada && i === (k % 2 ? 4 : 0)) {
         const aceno = Math.max(0, Math.sin(t * 0.9)) ** 3;
         pe.y += aceno * (0.55 + Math.sin(t * 11) * 0.09);
       }
@@ -630,12 +663,12 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
       estica(p.gomos[2], fim, ponta, PATA);
     });
 
-    sol.position.set(x - 2.2, 5, lugares[k].z + 1.2);
-    sol.target.position.set(x, 0, lugares[k].z);
-    clarao.position.set(x, -0.01, lugares[k].z);
-    clarao.material.color.lerp(v5.set(CORES[k]), Math.min(1, dt * 4));
+    sol.position.set(x - 2.2, 5, z + 1.2);
+    sol.target.position.set(x, 0, z);
+    clarao.position.set(x, -0.01, z);
+    clarao.material.color.lerp(v5.set(CORES[k]), Math.min(1, dt * 6));
     clarao.material.opacity = 0.3 + 0.08 * Math.sin(t * 3);
-    aura.position.set(x, 0.5, lugares[k].z - 0.9);
+    aura.position.set(x, 0.5, z - 0.9);
     aura.material.color.copy(clarao.material.color);
     aura.material.opacity = 0.26 + 0.08 * Math.sin(t * 3.4);
   }
@@ -647,14 +680,14 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
     acesos.forEach((a, i) => {
       // o fio entre duas colunas acende quando a aranha está entre elas e fica aceso, mais calmo
       const entre = x > Math.min(lugares[i].x, lugares[i + 1].x) - 0.1 && x < Math.max(lugares[i].x, lugares[i + 1].x) + 0.1;
-      a.value = Math.max(a.value - dt * 0.12, entre && !chegou ? 1 : Math.min(a.value, 1));
+      a.value = Math.max(a.value - dt * 0.6, entre && !parada ? 1 : Math.min(a.value, 1));
     });
     if (reduceMotion) return;
-    const z = lugares[k].z - 0.5;
-    const costas = new Vector3(x - Math.sin(vira) * 0.75, 0.72, z);
-    disparo = Math.min(1, disparo + dt / 0.22);
-    raiosPorCor[qualCor(k)][0].traca(costas, pontas[k], disparo, chegou ? 0.8 : 1, dt, 0.2);
-    if (!chegou) raiosPorCor[qualCor(saiu)][1].traca(costas, pontas[saiu], 1, 0.7, dt, 0.2);
+    const fz = z - 0.5;
+    const costas = new Vector3(x - Math.sin(vira) * 0.75, 0.72, fz);
+    disparo = Math.min(1, disparo + dt / 0.14);
+    raiosPorCor[qualCor(k)][0].traca(costas, pontas[k], disparo, parada ? 0.8 : 1, dt, 0.2);
+    if (!parada && disparo < 1) raiosPorCor[qualCor(saiu)][1].traca(costas, pontas[saiu], 1, 0.7 * (1 - disparo), dt, 0.2);
     // faíscas curtas que escapam do corpo para todo lado
     escapes.forEach((e) => {
       e.t -= dt;
@@ -665,19 +698,9 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
         e.t = e.vida;
         e.fim.set(Math.cos(a) * l, Math.sin(a) * l * 0.8, -0.1);
       }
-      v2.set(x, 0.55, z);
+      v2.set(x, 0.55, fz);
       e.r.traca(v2, v3.copy(v2).add(e.fim), Math.min(1, (1 - e.t / e.vida) * 3), 0.7 * Math.min(1, (e.t / e.vida) * 2), dt, 0.22);
     });
-  }
-
-  function prende() {
-    const [px, py] = naTela(v2.set(x, 0.75, lugares[k].z));
-    const meio = balao.offsetWidth / 2;
-    const lado = (W < 700 ? 84 : 112) + meio;
-    const direita = px + lado + meio + 12 < W;
-    balao.classList.toggle('is-esquerda', !direita);
-    const bx = Math.max(meio + 12, direita ? px + lado : px - lado);
-    balao.style.transform = `translate(-50%, -50%) translate(${bx.toFixed(1)}px, ${(py + 6).toFixed(1)}px)`;
   }
 
   function desenha(dt) {
@@ -686,7 +709,6 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
     anda(dt);
     soltaRaios(dt);
     render.render(cena, camera);
-    prende();
   }
 
   function mede() {
@@ -696,7 +718,7 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
     render.setSize(W, H, false);
     const base = caixa.getBoundingClientRect();
     const c = chao.getBoundingClientRect();
-    const piso0 = c.top - base.top + c.height * 0.6;
+    piso0 = c.top - base.top + c.height * 0.6;
     // quantos pixels vale uma unidade: é o tamanho da aranha na tela
     const unidade = W < 700 ? 82 : Math.min(118, 78 + W * 0.028);
     const longe = H / (2 * Math.tan((camera.fov * Math.PI) / 360) * unidade);
@@ -710,9 +732,13 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
       return [r.left + r.width / 2 - base.left, r.bottom - base.top];
     });
     pontas = pes.map(([px, py]) => paraMundo(px, py, -0.9));
-    lugares = pes.map(([px]) => paraMundo(Math.min(W - 92, Math.max(92, px)), piso0, null));
+    // seis paradas por igual: embaixo de cada coluna ou, no celular, de um lado ao outro
+    const de = W < 700 ? 92 : pes[0][0];
+    const ate = W < 700 ? W - 92 : pes[5][0];
+    lugares = pes.map((_, i) => paraMundo(de + ((ate - de) * i) / 5, piso0, null));
     tece(pes);
     x = lugares[k].x;
+    z = lugares[k].z;
     vel = 0;
     pernas.forEach((p) => {
       pouso(p, p.pe);
@@ -728,12 +754,18 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
   if (!reduceMotion) {
     caixa.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
-      mouse.tem = true;
-      mouse.x = paraMundo(e.clientX - caixa.getBoundingClientRect().left, H * 0.8, null).x;
+      const r = caixa.getBoundingClientRect();
+      Object.assign(mouse, { px: e.clientX - r.left, py: e.clientY - r.top, tem: true });
+      presa = 0;
     });
     caixa.addEventListener('pointerleave', () => {
       mouse.tem = false;
     });
+    window.addEventListener('scroll', () => {
+      if (!visto) return;
+      rolou = t;
+      mouse.tem = false; // quem está rolando manda; mexeu o mouse, ele volta a mandar
+    }, { passive: true });
   }
 
   let visto = false;
@@ -746,19 +778,17 @@ export function criaAranha({ caixa, tela, colunas, chao, balao, aoChegar, reduce
     requestAnimationFrame(quadro);
   };
   return {
-    /** Manda a aranha até embaixo da coluna n. */
+    /** A pessoa escolheu a coluna n: corre para lá e espera um pouco. */
     vai(n) {
       if (n !== k) {
         saiu = k;
         k = n;
         disparo = 0;
-        chegou = false;
       }
-      if (reduceMotion) {
-        chegou = true;
-        mede();
-      }
-      if (chegou) aoChegar?.();
+      presa = t + 3;
+      mouse.tem = false;
+      if (reduceMotion) mede();
+      aoPassar?.(k);
     },
     liga(sim) {
       if (reduceMotion || sim === visto) return;

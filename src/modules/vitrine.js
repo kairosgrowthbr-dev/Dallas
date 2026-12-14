@@ -1,13 +1,17 @@
 import { t } from '../i18n.js';
 
 /**
- * "Quem já fechou com a gente": um cartão de vídeo por cliente, a Sigemec no meio, e efeitos no fundo.
+ * "Quem já fechou com a gente": um cartão de vídeo por cliente, a Sigemec no meio, e a poeira de luz no fundo.
  * Cartão com data-video preenchido toca sem som enquanto está na tela e abre grande, com som, ao tocar.
  * [data-open="id"] abre a janela com o que foi criado para o cliente.
  */
 export function initVitrine({ reduceMotion = false } = {}) {
   const root = document.getElementById('depoimentos');
   if (!root) return;
+  // enquanto o fundo não é escolhido: ?fundo=1, 2 ou 3 no endereço troca a versão
+  const escolha = new URLSearchParams(location.search).get('fundo');
+  if (['1', '2', '3'].includes(escolha)) root.dataset.fundo = escolha;
+  root.toggleAttribute('data-escuro', root.dataset.fundo !== '3'); // para o cabeçalho usar a logo certa
   const videoDialog = root.querySelector('#video-dialog');
   const player = videoDialog.querySelector('video');
 
@@ -50,45 +54,32 @@ export function initVitrine({ reduceMotion = false } = {}) {
     });
   });
   if (reduceMotion) return;
-  pontos(root.querySelector('#provas-pontos'));
+  poeira(root.querySelector('#provas-poeira'), root);
 }
 
-/** Um mar de pontos em perspectiva, azul, dourado e verde: ondula sozinho e corre quando a pessoa rola a página. */
-function pontos(tela) {
+/** A poeira de luz: pontinhos dourados e azuis que sobem devagar e piscam, como no ar de um estúdio. */
+function poeira(tela, root) {
   const ctx = tela.getContext('2d');
-  const cores = ['#2f6bff', '#6f9bff', '#e0ac3c', '#e8c46a', '#1fbf68', '#4b84ff'];
+  const graos = Array.from({ length: 130 }, () => ({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() ** 3 * 2.8, v: 0.012 + Math.random() * 0.03, f: Math.random() * 6.3 }));
   let visto = false;
   let antes = 0;
   let t = 0;
-  let rolagem = 0;
   const quadro = (agora) => {
     if (!visto) return;
     const dt = Math.min(0.05, (agora - antes) / 1000);
     antes = agora;
-    t += dt + Math.min(120, Math.abs(window.scrollY - rolagem)) * 0.004;
-    rolagem = window.scrollY;
+    t += dt;
     const { width: w, height: h } = tela;
+    const claro = root.dataset.fundo === '3';
     ctx.clearRect(0, 0, w, h);
-    const colunas = Math.round(Math.max(26, w / 26));
-    for (let l = 0; l < 30; l += 1) {
-      const perto = (l / 29) ** 1.5; // 0 lá no fundo, 1 na frente
-      const base = h * (0.2 + 0.76 * perto);
-      const abre = 1 + perto * 0.9;
-      for (let c = 0; c < colunas; c += 1) {
-        const f = c / (colunas - 1) - 0.5;
-        const onda = Math.sin(f * 9 + l * 0.34 + t * 1.1) + Math.sin(f * 4.5 - l * 0.5 + t * 0.7);
-        const x = w / 2 + f * w * 1.1 * abre;
-        if (x < -8 || x > w + 8) continue;
-        const r = (0.9 + perto * 2.5) * (1 + onda * 0.28);
-        // a cor passeia pela onda
-        const cor = Math.floor((((f + 0.5) * 3 + l * 0.05 + t * 0.12) % 1) * cores.length);
-        ctx.globalAlpha = (0.25 + perto * 0.45) * (0.65 + onda * 0.175);
-        ctx.fillStyle = cores[cor];
-        ctx.beginPath();
-        ctx.arc(x, base + onda * (10 + perto * 26), Math.max(0.4, r), 0, 6.3);
-        ctx.fill();
-      }
-    }
+    graos.forEach((g, i) => {
+      g.y = (g.y - g.v * dt + 1) % 1;
+      ctx.globalAlpha = 0.25 + 0.55 * Math.abs(Math.sin(t * 1.3 + g.f));
+      ctx.fillStyle = i % 3 ? (claro ? '#d79e2f' : '#ffe6ad') : (claro ? '#3567e8' : '#a8c4ff');
+      ctx.beginPath();
+      ctx.arc(g.x * w + Math.sin(t * 0.5 + g.f) * 18, g.y * h, g.r, 0, 6.3);
+      ctx.fill();
+    });
     requestAnimationFrame(quadro);
   };
   const mede = () => {
@@ -102,7 +93,6 @@ function pontos(tela) {
     visto = e.isIntersecting;
     if (!visto || era) return;
     antes = performance.now();
-    rolagem = window.scrollY;
     requestAnimationFrame(quadro);
   }).observe(tela);
 }

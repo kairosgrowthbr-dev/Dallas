@@ -274,7 +274,7 @@ body {
 }
 .lar__par {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 660px);
   align-items: center;
   gap: clamp(34px, 6vw, 96px);
 }
@@ -462,35 +462,6 @@ body {
   width: 16px;
   height: 16px;
 }
-/* o que o cliente está dizendo: acompanha a aranha */
-.mapa__balao {
-  position: absolute;
-  z-index: 1;
-  left: 0;
-  top: 0;
-  width: max-content;
-  max-width: min(250px, 60vw);
-  padding: 11px 17px;
-  border-radius: 20px 20px 20px 5px;
-  text-align: left;
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.35;
-  color: #0b1640;
-  background: #fff;
-  box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.7);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.mapa.is-3d .mapa__balao:not(.is-indo) {
-  opacity: 1;
-}
-
-.mapa__balao.is-esquerda {
-  border-radius: 20px 20px 5px 20px;
-}
-
 /* o palco: os passos em cima, o texto de um lado e os celulares girando, de ponta a ponta */
 @property --tinta-a {
   syntax: '<color>';
@@ -1211,10 +1182,6 @@ body {
   .meta__ver {
     height: 40px;
     margin: 0 10px 10px;
-  }
-  .mapa__balao {
-    max-width: min(190px, 44vw);
-    font-size: 14px;
   }
   .palco {
     --vao: 190px;
