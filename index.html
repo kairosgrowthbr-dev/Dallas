@@ -425,46 +425,60 @@
         <div class="wrap">
           <h2 class="impacto" id="provas-title" data-rise>Quem já fechou <span class="assinatura">com a gente</span></h2>
           <p class="provas__sub">Em vídeo, o cliente conta como foi.</p>
-          <!-- uma vitrine por cliente: coloque o caminho do vídeo em data-video (ex.: ./media/clientes/sigemec.mp4), de preferência em pé (9:16) -->
+          <!-- um cartão por cliente, a Sigemec no meio e maior. Quando o depoimento chegar, coloque o caminho em data-video
+               (ex.: ./media/clientes/sigemec.mp4), de preferência em pé (9:16): o "Vídeo em breve" vira "Assistir depoimento" sozinho -->
           <ul class="empresas">
-            <li class="empresa empresa--sigemec">
-              <img class="empresa__logo" src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" />
-              <div class="empresa__cel">
-                <button class="vid" type="button" data-video="" aria-label="Vídeo: Sigemec Group">
-                  <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
-                  <span class="vid__soon">Vídeo em breve</span>
-                </button>
+            <li class="empresa empresa--dragao">
+              <button class="vid" type="button" data-video="" aria-label="Vídeo: Black Dragon Suplementos">
+                <img class="empresa__marca" src="./images/clientes/black-dragon-emblema.webp" width="640" height="614" alt="" loading="lazy" />
+                <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                <span class="vid__soon">Vídeo em breve</span>
+              </button>
+              <div class="empresa__topo" aria-hidden="true">
+                <img src="./images/apps/perfil.webp" width="160" height="160" alt="" loading="lazy" />
+                <p><b>dalasmarketing</b><span>Black Dragon Suplementos</span></p>
+                <svg><use href="#i-ig" /></svg>
               </div>
               <div class="empresa__fala">
-                <h3>Já fechamos com uma das maiores empresas do Brasil.</h3>
+                <h3>Black Dragon Suplementos</h3>
+                <p>Loja de suplementos</p>
+                <p class="empresa__frase">A Black Dragon Suplementos também fechou com a Dalas.</p>
+              </div>
+            </li>
+            <li class="empresa empresa--sigemec">
+              <button class="vid" type="button" data-video="" aria-label="Vídeo: Sigemec Group">
+                <img class="empresa__foto" src="./images/clientes/sigemec-eder.webp" width="860" height="1291" alt="" loading="lazy" />
+                <img class="empresa__logo" src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" />
+                <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                <span class="vid__soon">Vídeo em breve</span>
+              </button>
+              <div class="empresa__topo" aria-hidden="true">
+                <img src="./images/apps/perfil.webp" width="160" height="160" alt="" loading="lazy" />
+                <p><b>dalasmarketing</b><span>Sigemec Group</span></p>
+                <svg><use href="#i-ig" /></svg>
+              </div>
+              <div class="empresa__fala">
+                <h3>Sigemec Group</h3>
+                <p>Eder Carlos Dalberto</p>
+                <p class="empresa__frase">Já fechamos com uma das maiores empresas do Brasil.</p>
                 <button class="btn btn--ouro" type="button" data-open="case-dialog">Ver o que criamos para eles</button>
               </div>
             </li>
-            <li class="empresa empresa--dragao">
-              <img class="empresa__logo" src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" loading="lazy" />
-              <div class="empresa__cel">
-                <button class="vid" type="button" data-video="" aria-label="Vídeo: Black Dragon Suplementos">
-                  <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
-                  <span class="vid__soon">Vídeo em breve</span>
-                </button>
-              </div>
-              <div class="empresa__fala">
-                <h3>A Black Dragon Suplementos também fechou com a Dalas.</h3>
-              </div>
-            </li>
             <li class="empresa empresa--central">
-              <img class="empresa__logo" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" loading="lazy" />
-              <div class="empresa__cel">
-                <button class="vid" type="button" data-video="" aria-label="Vídeo: Central de Negócios">
-                  <span class="cel__topo" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
-                  <span class="vid__soon">Vídeo em breve</span>
-                </button>
+              <button class="vid" type="button" data-video="" aria-label="Vídeo: Central de Negócios">
+                <img class="empresa__foto" src="./images/casa/nossa-casa-celular.webp" width="1100" height="825" alt="" loading="lazy" />
+                <span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg></span>
+                <span class="vid__soon">Vídeo em breve</span>
+              </button>
+              <div class="empresa__topo" aria-hidden="true">
+                <img src="./images/apps/perfil.webp" width="160" height="160" alt="" loading="lazy" />
+                <p><b>dalasmarketing</b><span>Central de Negócios</span></p>
+                <svg><use href="#i-ig" /></svg>
               </div>
               <div class="empresa__fala">
-                <h3>A Central de Negócios é cliente e divide a casa com a gente.</h3>
+                <h3>Central de Negócios</h3>
+                <p>Canela, Serra Gaúcha</p>
+                <p class="empresa__frase">A Central de Negócios é cliente e divide a casa com a gente.</p>
               </div>
             </li>
           </ul>

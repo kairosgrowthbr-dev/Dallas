@@ -72,94 +72,132 @@
     rotate: -14deg;
   }
 }
+/* a luz dourada atrás do cartão do meio */
+.provas__luz::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 860px;
+  height: 860px;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(255, 214, 120, 0.6), rgba(120, 165, 255, 0.3) 60%, transparent);
+  animation: respira 5s ease-in-out infinite alternate;
+}
+@keyframes respira {
+  to {
+    scale: 1.16;
+  }
+}
 .empresas {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(14px, 1.8vw, 26px);
-  margin: clamp(26px, 3vw, 42px) 0 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 2vw, 30px);
+  margin: clamp(26px, 3vw, 44px) 0 0;
   padding: 0;
   list-style: none;
 }
 .empresa {
-  --cor: 70, 130, 255;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  padding: 30px 24px 32px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 34px;
-  text-align: center;
-  color: #fff;
-  background: radial-gradient(90% 46% at 50% 62%, rgba(var(--cor), 0.75), transparent), linear-gradient(rgba(6, 13, 44, 0.8), rgba(6, 13, 44, 0.62));
-  box-shadow: 0 50px 70px -40px rgba(3, 8, 34, 0.9);
-  transition: translate 0.5s var(--ease), border-color 0.3s;
-}
-.empresa--dragao {
   --cor: 222, 168, 58;
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  border-radius: 30px;
+  color: #fff;
+  background: #070d24;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.24), 0 50px 70px -36px rgba(3, 8, 34, 0.95);
+  transition: translate 0.5s var(--ease);
+}
+.empresa:hover {
+  translate: 0 -10px;
 }
 .empresa--central {
   --cor: 46, 172, 98;
 }
-.empresa:hover {
-  translate: 0 -10px;
-  border-color: #fff;
+/* o destaque: maior, com a moldura dourada girando */
+.empresa--sigemec {
+  --cor: 70, 130, 255;
+  height: 720px;
+  border-radius: 36px;
+  box-shadow: 0 0 90px -10px rgba(255, 205, 100, 0.75), 0 60px 80px -36px rgba(3, 8, 34, 0.95);
 }
-/* o reflexo que atravessa o vidro, uma vitrine depois da outra */
-.empresa::after {
+.empresa--sigemec::after {
   content: '';
   position: absolute;
-  inset: -20% auto -20% -60%;
-  width: 34%;
-  rotate: 16deg;
+  inset: 0;
+  z-index: 3;
+  padding: 4px;
+  border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
-  animation: vidro 7s ease-in-out infinite;
+  background: conic-gradient(from var(--giro), #b8872f, #fff2c9 12%, #e0b552 26% 50%, #fff2c9 62%, #b8872f 78%, #e0b552);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: giro 8s linear infinite;
 }
-.empresa--dragao::after {
-  animation-delay: 0.5s;
-}
-.empresa--central::after {
-  animation-delay: 1s;
-}
-@keyframes vidro {
-  32%,
-  100% {
-    left: 135%;
-  }
-}
-.empresa__logo {
-  width: auto;
-  height: 78px;
-  max-width: 74%;
-  object-fit: contain;
-}
-.empresa--central .empresa__logo {
-  height: 92px;
-  margin: -7px 0;
-}
-.empresa__cel {
-  flex: none;
-  width: 196px;
-  height: 398px;
-  margin-top: 24px;
-  padding: 6px;
-  border-radius: 36px;
-  background: linear-gradient(140deg, #98a1bd, #0b1024 30%);
-  box-shadow: 0 34px 46px -18px rgba(0, 0, 0, 0.75), 0 0 70px rgba(var(--cor), 0.55), inset 0 0 0 1.5px rgba(255, 255, 255, 0.3);
-}
+/* o cartão inteiro é o vídeo */
 .empresa .vid {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   aspect-ratio: auto;
-  border-radius: 30px;
-  background: radial-gradient(90% 50% at 50% 52%, rgba(var(--cor), 0.95), transparent), linear-gradient(#0a1130, #060a1b);
+  border-radius: inherit;
+  background: radial-gradient(80% 50% at 50% 38%, rgba(var(--cor), 0.75), transparent), #070d24;
+}
+.empresa__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 0.9s var(--ease);
+}
+.empresa--central .empresa__foto {
+  object-position: 34% 50%;
+}
+.empresa--sigemec .empresa__foto {
+  object-position: 50% 0;
+}
+.empresa:hover .empresa__foto,
+.empresa:hover .empresa__marca {
+  scale: 1.05;
+}
+.empresa__marca {
+  position: absolute;
+  left: 23%;
+  top: 78px;
+  width: 54%;
+  height: auto;
+  transition: scale 0.9s var(--ease);
+}
+/* sombra em cima e embaixo, para o texto aparecer bem */
+.empresa .vid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(5, 9, 28, 0.82), transparent 24%, transparent 42%, rgba(5, 9, 28, 0.88) 74%, #05091c);
+}
+/* mais escuro em cima: a logo aparece no lugar do letreiro da parede */
+.empresa--sigemec .vid::after {
+  background: linear-gradient(#05091c 4%, rgba(5, 9, 28, 0.93) 17%, transparent 31%, transparent 42%, rgba(5, 9, 28, 0.88) 72%, #05091c);
 }
 .empresa .vid__play {
-  width: 70px;
-  height: 70px;
-  color: #0b1640;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 72px;
+  height: 72px;
+  translate: -50% -50%;
+  color: #fff;
+  background: rgb(var(--cor));
+  box-shadow: 0 0 0 10px rgba(var(--cor), 0.35);
+}
+.empresa--sigemec .vid__play {
+  width: 88px;
+  height: 88px;
+  color: #2b1f05;
+  background: linear-gradient(180deg, #fff0c2, #e9c368 60%, #d9ad4c);
+  box-shadow: 0 0 0 12px rgba(241, 212, 140, 0.35);
 }
 .empresa .vid__play::after {
   content: '';
@@ -176,34 +214,96 @@
   }
 }
 .empresa .vid__soon {
-  bottom: 34px;
+  top: calc(50% + 50px);
+  bottom: auto;
+  left: 50%;
+  translate: -50%;
+  padding: 8px 18px;
+  font-size: 14px;
+  white-space: nowrap;
 }
-/* as barrinhas de story no alto da tela */
-.cel__topo {
+.empresa--sigemec .vid__soon {
+  top: calc(50% + 60px);
+}
+.empresa .vid.has-video .vid__soon {
+  display: block;
+}
+.empresa .vid.has-video > img {
+  display: none;
+}
+.empresa__logo {
   position: absolute;
   z-index: 1;
-  inset: 16px 20px auto;
+  left: 50%;
+  top: 92px;
+  width: 62%;
+  height: auto;
+  translate: -50%;
+}
+/* como uma publicação: foto da Dalas, nome e o ícone do Instagram */
+.empresa__topo {
+  position: absolute;
+  z-index: 2;
+  inset: 20px 20px auto;
   display: flex;
-  gap: 5px;
+  align-items: center;
+  gap: 11px;
+  pointer-events: none;
 }
-.cel__topo i {
+.empresa__topo img {
+  width: 42px;
+  height: 42px;
+  padding: 2px;
+  border-radius: 50%;
+  background: conic-gradient(#f1d48c, #3f7dff, #41d980, #f1d48c);
+}
+.empresa__topo p {
   flex: 1;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.3);
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.25;
 }
-.cel__topo i:first-child {
-  background: linear-gradient(90deg, #fff 60%, rgba(255, 255, 255, 0.3) 0);
+.empresa__topo span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  color: #d5def5;
 }
-.empresa__fala h3 {
-  max-width: 17em;
-  margin: 26px auto 0;
-  font: 700 clamp(1.1rem, 1.45vw, 1.32rem) / 1.28 var(--impacto);
-  letter-spacing: -0.02em;
-  text-wrap: balance;
+.empresa__topo svg {
+  width: 26px;
+  height: 26px;
+}
+.empresa__fala {
+  position: absolute;
+  z-index: 2;
+  inset: auto 24px 24px;
+  pointer-events: none;
 }
 .empresa__fala .btn {
+  width: 100%;
+  justify-content: center;
   margin-top: 18px;
+  pointer-events: auto;
+}
+.empresa__fala h3 {
+  font: 800 clamp(1.25rem, 1.75vw, 1.55rem) / 1.15 var(--impacto);
+  letter-spacing: -0.03em;
+}
+.empresa--sigemec h3 {
+  font-size: clamp(1.6rem, 2.4vw, 2.15rem);
+}
+.empresa__fala p {
+  margin-top: 5px;
+  font-size: 0.95rem;
+  color: #cbd6f3;
+}
+.empresa__fala .empresa__frase {
+  margin-top: 12px;
+  font-size: 1.04rem;
+  line-height: 1.45;
+  color: #fff;
 }
 
 /* ---------- quem cuida: três retratos ligados pelas mesmas fitas de LED ---------- */
@@ -417,18 +517,22 @@
 }
 
 @media (max-width: 800px) {
-  /* no celular continuam lado a lado: é só passar com o dedo */
+  /* no celular continuam lado a lado, começando pela do meio: é só passar com o dedo */
   .empresas {
-    grid-template-columns: repeat(3, min(78vw, 320px));
+    grid-template-columns: min(70vw, 290px) min(82vw, 340px) min(70vw, 290px);
     overflow-x: auto;
     margin-inline: calc(var(--gutter) * -1);
-    padding: 12px var(--gutter) 20px;
+    padding: 40px var(--gutter) 70px;
+    margin-block: -14px -50px;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
   }
   .empresa {
+    height: 560px;
     scroll-snap-align: center;
+  }
+  .empresa--sigemec {
+    height: 660px;
   }
   .provas__luz i {
     width: 110vw;
@@ -458,6 +562,7 @@
   .fita path + path,
   .pessoa::after,
   .provas__luz i,
+  .provas__luz::after,
   .empresa::after,
   .empresa .vid__play::after {
     animation: none;

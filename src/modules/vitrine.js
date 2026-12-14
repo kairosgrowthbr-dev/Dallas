@@ -1,6 +1,8 @@
+import { t } from '../i18n.js';
+
 /**
- * "Quem já fechou com a gente": uma vitrine por empresa, lado a lado, com pontos de luz subindo no fundo.
- * Celular com data-video preenchido toca sem som enquanto está na tela e abre grande, com som, ao tocar.
+ * "Quem já fechou com a gente": um cartão por empresa, a do meio em destaque, com luzes no fundo.
+ * Cartão com data-video preenchido toca sem som enquanto está na tela e abre grande, com som, ao tocar.
  * [data-open="id"] abre a janela com o que foi criado para o cliente.
  */
 export function initVitrine({ reduceMotion = false } = {}) {
@@ -23,6 +25,12 @@ export function initVitrine({ reduceMotion = false } = {}) {
     Object.assign(preview, { src, muted: true, loop: true, playsInline: true, preload: 'metadata' });
     button.prepend(preview);
     button.classList.add('has-video');
+    const etiqueta = button.querySelector('.vid__soon');
+    etiqueta.textContent = t('Assistir depoimento');
+    preview.addEventListener('loadedmetadata', () => {
+      const s = Math.round(preview.duration);
+      etiqueta.textContent += ` · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    });
     if (!reduceMotion) seen.observe(button);
     button.addEventListener('click', () => {
       player.src = src;
@@ -41,6 +49,11 @@ export function initVitrine({ reduceMotion = false } = {}) {
       if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
     });
   });
+  // no celular a fila começa na empresa do meio
+  const fila = root.querySelector('.empresas');
+  const meio = fila.querySelector('.empresa--sigemec');
+  fila.scrollLeft = meio.offsetLeft - (fila.clientWidth - meio.offsetWidth) / 2;
+
   if (!reduceMotion) pontos(root.querySelector('#provas-pontos'));
 }
 
