@@ -2,27 +2,32 @@ import { gsap } from 'gsap';
 import { initSilk } from './hero-orbit.js';
 
 /**
- * "Como a Dalas trabalha": a explicação acompanha a roda. A barra da peça da vez
- * enche e, no fim, passa para a próxima; dá para tocar numa peça, na barra ou na
- * própria roda. Com o mouse em cima do texto, espera a leitura.
+ * "Como a Dalas trabalha": a roda e os cartões andam juntos. Um cartão por vez acende
+ * a sua peça na roda; o mouse, o toque ou o teclado escolhem, e aí a volta espera.
  */
 export function initMethod({ reduceMotion = false, lowPower = false } = {}) {
   const pecas = document.getElementById('pecas');
   const orbit = document.getElementById('orbit');
   if (!pecas || !orbit) return;
   const section = pecas.closest('.method');
-  const textos = [...pecas.querySelectorAll('.peca')];
-  const botoes = [...pecas.querySelectorAll('button')];
+  const cartoes = [...pecas.querySelectorAll('.peca')];
   const chips = [...orbit.querySelectorAll('.onode')];
 
+  let atual = 0;
+  let parado = false;
   const mostra = (k) => {
-    textos.forEach((el, j) => el.classList.toggle('is-on', j === k));
-    botoes.forEach((b, j) => b.setAttribute('aria-pressed', String(j === k)));
+    atual = k;
+    cartoes.forEach((el, j) => el.classList.toggle('is-on', j === k));
     orbit.dispatchEvent(new CustomEvent('acende', { detail: k }));
   };
-  botoes.forEach((b, k) => {
-    b.addEventListener('click', () => mostra(k));
-    b.addEventListener('animationend', () => mostra((k + 1) % botoes.length));
+  cartoes.forEach((el, k) => {
+    ['pointerenter', 'focus', 'click'].forEach((tipo) => el.addEventListener(tipo, () => {
+      parado = true;
+      mostra(k);
+    }));
+    ['pointerleave', 'blur'].forEach((tipo) => el.addEventListener(tipo, () => {
+      parado = false;
+    }));
   });
   chips.forEach((c, k) => c.addEventListener('click', () => mostra(k)));
 
@@ -31,9 +36,14 @@ export function initMethod({ reduceMotion = false, lowPower = false } = {}) {
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
   }).observe(section);
-  // a explicação só anda com a roda ou o texto à vista
-  section.classList.add('is-off');
-  new IntersectionObserver(([e]) => section.classList.toggle('is-off', !e.isIntersecting), { threshold: 0.3 }).observe(section);
+  // os raios do fundo param fora da tela
+  new IntersectionObserver(([e]) => section.classList.toggle('is-off', !e.isIntersecting), { threshold: 0.1 }).observe(section);
+  // a volta só anda com a seção na tela
+  if (!reduceMotion) {
+    setInterval(() => {
+      if (visible && !parado && !document.hidden) mostra((atual + 1) % cartoes.length);
+    }, 3600);
+  }
 
   const silkCanvas = document.getElementById('method-silk');
   const silk = silkCanvas && !lowPower && !reduceMotion ? initSilk(silkCanvas, 0.28) : null;

@@ -1,4 +1,5 @@
 import './styles/main.css';
+import './styles/pecas.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 

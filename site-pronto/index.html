@@ -60,8 +60,10 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="./assets/index-Cz7X7ryu.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/style-7e8BQARp.css">
+    <script type="module" crossorigin src="./assets/inicio-32I1qHZt.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/pecas-C65F_rQm.js">
+    <link rel="stylesheet" crossorigin href="./assets/pecas-BncIB5cE.css">
+    <link rel="stylesheet" crossorigin href="./assets/inicio-BPsB8iEZ.css">
   </head>
   <body>
     <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -241,25 +243,7 @@
           <div class="method__intro">
             <h2 class="h2 h2--xl" data-split>Como a Dalas <b>trabalha.</b></h2>
             <p class="p-lead" data-rise>A roda mostra tudo o que a gente cuida. Cada peça leva o seu cliente até a próxima, do primeiro anúncio até a venda.</p>
-            <!-- a explicação acompanha a roda (src/modules/method.js): a ordem aqui é a mesma dos chips da roda -->
-            <div class="pecas" id="pecas" data-rise>
-              <div class="pecas__tela">
-                <div class="peca is-on" style="--cor: #f1dca6; --cor-rgb: 241, 220, 166"><p class="peca__nome"><svg aria-hidden="true"><use href="#i-target" /></svg><span>Anúncios</span></p><h3>O cliente te encontra</h3><p>Criamos os anúncios e colocamos no Instagram, no Facebook e no Google, na frente de quem já procura o que você vende.</p></div>
-                <div class="peca" style="--cor: #7cc4ff; --cor-rgb: 124, 196, 255"><p class="peca__nome"><svg aria-hidden="true"><use href="#i-site" /></svg><span>Sites</span></p><h3>Ele confere quem você é</h3><p>O anúncio leva para um site rápido e bonito, que mostra logo na primeira tela por que escolher a sua empresa.</p></div>
-                <div class="peca" style="--cor: #ffb86b; --cor-rgb: 255, 184, 107"><p class="peca__nome"><svg aria-hidden="true"><use href="#i-funnel" /></svg><span>Funis</span></p><h3>Um passo puxa o outro</h3><p>Organizamos o caminho entre o interesse e a conversa, para o cliente não se perder nem desistir no meio.</p></div>
-                <div class="peca" style="--cor: #62e08f; --cor-rgb: 98, 224, 143"><p class="peca__nome"><svg aria-hidden="true"><use href="#i-wa" /></svg><span>WhatsApp</span></p><h3>A conversa começa</h3><p>Com um toque ele já está falando com você, com a mensagem pronta para enviar.</p></div>
-                <div class="peca" style="--cor: #b9a8ff; --cor-rgb: 185, 168, 255"><p class="peca__nome"><svg aria-hidden="true"><use href="#i-robot" /></svg><span>IA</span></p><h3>Ninguém fica esperando</h3><p>Um assistente responde as primeiras perguntas na hora, mesmo fora do horário, e depois passa o cliente para você.</p></div>
-                <div class="peca" style="--cor: #8fb0ff; --cor-rgb: 143, 176, 255"><p class="peca__nome"><svg aria-hidden="true"><use href="#i-bolt" /></svg><span>Automações</span></p><h3>Nenhum retorno é esquecido</h3><p>Lembretes e mensagens saem sozinhos para quem ainda não fechou. E você acompanha o que está trazendo venda.</p></div>
-              </div>
-              <div class="pecas__nav">
-                <button type="button" aria-label="Anúncios" aria-pressed="true" style="--cor: #f1dca6; --cor-rgb: 241, 220, 166"><i></i><svg aria-hidden="true"><use href="#i-target" /></svg><span>Anúncios</span></button>
-                <button type="button" aria-label="Sites" aria-pressed="false" style="--cor: #7cc4ff; --cor-rgb: 124, 196, 255"><i></i><svg aria-hidden="true"><use href="#i-site" /></svg><span>Sites</span></button>
-                <button type="button" aria-label="Funis" aria-pressed="false" style="--cor: #ffb86b; --cor-rgb: 255, 184, 107"><i></i><svg aria-hidden="true"><use href="#i-funnel" /></svg><span>Funis</span></button>
-                <button type="button" aria-label="WhatsApp" aria-pressed="false" style="--cor: #62e08f; --cor-rgb: 98, 224, 143"><i></i><svg aria-hidden="true"><use href="#i-wa" /></svg><span>WhatsApp</span></button>
-                <button type="button" aria-label="IA" aria-pressed="false" style="--cor: #b9a8ff; --cor-rgb: 185, 168, 255"><i></i><svg aria-hidden="true"><use href="#i-robot" /></svg><span>IA</span></button>
-                <button type="button" aria-label="Automações" aria-pressed="false" style="--cor: #8fb0ff; --cor-rgb: 143, 176, 255"><i></i><svg aria-hidden="true"><use href="#i-bolt" /></svg><span>Automações</span></button>
-              </div>
-            </div>
+            <a class="method__btn" href="./como-trabalhamos/" data-rise><span>Conhecer agora</span><i><svg aria-hidden="true"><use href="#i-ur" /></svg></i></a>
           </div>
         <div class="orbit" id="orbit" aria-hidden="true">
           <svg class="orbit__ring orbit__ring--a" id="orbit-a" viewBox="0 0 1000 1000"></svg>
@@ -290,11 +274,52 @@
           </div>
         </div>
         </div>
+        <div class="wrap">
+          <!-- um cartão por peça da roda, na mesma ordem dos chips (src/modules/method.js) -->
+          <ul class="pecas" id="pecas">
+            <li class="peca is-on" style="--cor: #f1dca6; --cor-rgb: 241, 220, 166" tabindex="0">
+              <div class="mock mock--anuncio" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Sua empresa</b><small>Patrocinado</small></div></div><div class="mock__arte"><b>Seu produto aqui</b><span>Para quem está perto e já procura</span></div><div class="mock__rodape"><span>Fale com a gente</span><span class="mock__botao">Enviar mensagem</span></div></div>
+              <p class="peca__nome"><svg aria-hidden="true"><use href="#i-target" /></svg><span>Anúncios</span></p>
+              <h3>O cliente te encontra</h3>
+              <p>Criamos os anúncios e colocamos no Instagram, no Facebook e no Google, na frente de quem já procura o que você vende.</p>
+            </li>
+            <li class="peca" style="--cor: #7cc4ff; --cor-rgb: 124, 196, 255" tabindex="0">
+              <div class="mock mock--site" aria-hidden="true"><div class="mock__barra"><i></i><i></i><i></i><span>suaempresa.com.br</span></div><div class="mock__capa"><b>Por que escolher a sua empresa</b><span class="mock__botao">Pedir orçamento</span></div><div class="mock__tres"><span>Serviços</span><span>Fotos</span><span>Contato</span></div></div>
+              <p class="peca__nome"><svg aria-hidden="true"><use href="#i-site" /></svg><span>Sites</span></p>
+              <h3>Ele confere quem você é</h3>
+              <p>O anúncio leva para um site rápido e bonito, que mostra logo na primeira tela por que escolher a sua empresa.</p>
+            </li>
+            <li class="peca" style="--cor: #ffb86b; --cor-rgb: 255, 184, 107" tabindex="0">
+              <div class="mock mock--funil" aria-hidden="true"><span>Viu o anúncio</span><span>Entrou no site</span><span>Chamou você</span><span>Comprou</span></div>
+              <p class="peca__nome"><svg aria-hidden="true"><use href="#i-funnel" /></svg><span>Funis</span></p>
+              <h3>Um passo puxa o outro</h3>
+              <p>Organizamos o caminho entre o interesse e a conversa, para o cliente não se perder nem desistir no meio.</p>
+            </li>
+            <li class="peca" style="--cor: #62e08f; --cor-rgb: 98, 224, 143" tabindex="0">
+              <div class="mock mock--wa" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Sua empresa</b><small>online</small></div></div><div class="mock__conversa"><p>Olá! Vi o anúncio e quero saber o preço.</p><p class="eu">Oi! Claro. Me conta o que você procura?</p><p>Quero um orçamento para esta semana.</p></div></div>
+              <p class="peca__nome"><svg aria-hidden="true"><use href="#i-wa" /></svg><span>WhatsApp</span></p>
+              <h3>A conversa começa</h3>
+              <p>Com um toque ele já está falando com você, com a mensagem pronta para enviar.</p>
+            </li>
+            <li class="peca" style="--cor: #b9a8ff; --cor-rgb: 185, 168, 255" tabindex="0">
+              <div class="mock mock--ia" aria-hidden="true"><div class="mock__topo"><i class="mock__av"></i><div><b>Assistente da sua empresa</b><small>22h40, fora do horário</small></div></div><div class="mock__conversa"><p>Vocês atendem na minha cidade?</p><p class="eu">Atendemos sim! Qual é o seu nome?</p><p class="eu">Anotei. A equipe fala com você de manhã.</p></div></div>
+              <p class="peca__nome"><svg aria-hidden="true"><use href="#i-robot" /></svg><span>IA</span></p>
+              <h3>Ninguém fica esperando</h3>
+              <p>Um assistente responde as primeiras perguntas na hora, mesmo fora do horário, e depois passa o cliente para você.</p>
+            </li>
+            <li class="peca" style="--cor: #8fb0ff; --cor-rgb: 143, 176, 255" tabindex="0">
+              <div class="mock mock--fluxo" aria-hidden="true"><p><i></i>Cliente pediu um orçamento</p><span></span><p><i></i>No dia seguinte, a mensagem sai sozinha</p><span></span><p><i></i>Você recebe o aviso para fechar</p></div>
+              <p class="peca__nome"><svg aria-hidden="true"><use href="#i-bolt" /></svg><span>Automações</span></p>
+              <h3>Nenhum retorno é esquecido</h3>
+              <p>Lembretes e mensagens saem sozinhos para quem ainda não fechou. E você acompanha o que está trazendo venda.</p>
+            </li>
+          </ul>
+        </div>
       </section>
 
       <!-- ================= CHAMADA PARA OS PROJETOS ================= -->
-      <!-- projetos, empresas e depoimentos, com a seda azul, dourada e verde atrás -->
-      <div class="seda" data-seda>
+      <!-- projetos, empresas e depoimentos: fundo branco com ondas azuis -->
+      <div class="claro">
       <section class="section pjcta" id="projetos-cta" aria-labelledby="pjcta-title">
         <div class="wrap">
           <div class="pjcta__card" data-rise>
@@ -303,6 +328,7 @@
               <h2 class="h2 h2--md" id="pjcta-title" data-split>Feito pela Dalas, <b>pronto para navegar.</b></h2>
               <p class="p-lead">Veja sites que a Dalas colocou no ar, demonstrações e referências do padrão que a gente busca.</p>
               <a class="btn btn--paper" href="./projetos/">Ver projetos<span class="btn__dot"><svg><use href="#i-ur" /></svg></span></a>
+              <a class="pjcta__mais" href="./como-trabalhamos/">Conhecer como a gente trabalha</a>
             </div>
             <a class="pjcta__shots" href="./projetos/" aria-label="Ver os projetos">
               <img class="pjcta__shot pjcta__shot--a" src="./images/work/cento-cinco-cover.jpg" alt="Site da Cento&amp;Cinco Burger" width="1200" height="750" loading="lazy" />

@@ -1,0 +1,280 @@
+/* Os seis serviços, cada um com um exemplo desenhado de como é na prática.
+   Usado na página inicial ("Como a Dalas trabalha") e em como-trabalhamos/. */
+.mock {
+  position: relative;
+  height: 244px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: left;
+  color: #14204a;
+  background: #eef3ff;
+  user-select: none;
+}
+.mock p,
+.mock span,
+.mock b {
+  margin: 0;
+}
+.mock__topo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  background: #fff;
+  border-bottom: 1px solid #dfe6f7;
+}
+.mock__av {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3f7dff, #0f2c9c);
+}
+.mock__topo b {
+  display: block;
+  font-size: 12.5px;
+}
+.mock__topo small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #67719a;
+}
+.mock__botao {
+  display: inline-block;
+  width: fit-content;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #fff;
+  background: #1b46c4;
+}
+
+/* anúncio: uma publicação patrocinada */
+.mock__arte {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(70% 90% at 85% 10%, rgba(255, 206, 110, 0.75), transparent 70%), linear-gradient(150deg, #1b46c4, #0b1c63);
+}
+.mock__arte b {
+  font-size: 21px;
+  line-height: 1.15;
+}
+.mock__arte span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+.mock__rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: #fff;
+}
+
+/* site: uma janela de navegador */
+.mock__barra {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 11px;
+  background: #dfe6f7;
+}
+.mock__barra i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9fadd6;
+}
+.mock__barra span {
+  flex: 1;
+  margin-left: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #4a557f;
+  background: #fff;
+}
+.mock__capa {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  gap: 9px;
+  padding: 0 18px;
+  color: #fff;
+  background: linear-gradient(120deg, #0b1c63, #1b46c4);
+}
+.mock__capa b {
+  max-width: 11em;
+  font-size: 19px;
+  line-height: 1.15;
+}
+.mock__capa .mock__botao {
+  color: #2b1f05;
+  background: #e9c368;
+}
+.mock__tres {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 11px;
+  background: #fff;
+}
+.mock__tres span {
+  padding: 9px 4px;
+  border-radius: 9px;
+  font-size: 10.5px;
+  text-align: center;
+  background: #eef3ff;
+}
+
+/* funil: cada etapa mais estreita que a de cima */
+.mock--funil {
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 14px;
+}
+.mock--funil span {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  text-align: center;
+  color: #fff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 13px) 100%, 13px 100%);
+}
+.mock--funil span:nth-child(1) {
+  width: 100%;
+  background: #7d9df0;
+}
+.mock--funil span:nth-child(2) {
+  width: 82%;
+  background: #4a74e4;
+}
+.mock--funil span:nth-child(3) {
+  width: 64%;
+  background: #1b46c4;
+}
+.mock--funil span:nth-child(4) {
+  width: 46%;
+  color: #2b1f05;
+  background: #e9c368;
+}
+
+/* conversas: WhatsApp e assistente */
+.mock__conversa {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px;
+  background: #e9eef9;
+}
+.mock__conversa p {
+  max-width: 82%;
+  padding: 8px 11px;
+  border-radius: 12px 12px 12px 3px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(20, 32, 74, 0.08);
+}
+.mock__conversa p.eu {
+  align-self: flex-end;
+  border-radius: 12px 12px 3px 12px;
+  background: #d5f5df;
+}
+.mock--wa .mock__topo {
+  color: #fff;
+  background: #128c5e;
+  border-color: #128c5e;
+}
+.mock--wa .mock__topo small {
+  color: #d6f5e5;
+}
+.mock--wa .mock__av {
+  background: #fff;
+}
+.mock--ia .mock__av {
+  background: linear-gradient(135deg, #e9c368, #1b46c4);
+}
+.mock--ia .mock__conversa p.eu {
+  background: #d9e4ff;
+}
+
+/* automações: um passo dispara o outro */
+.mock--fluxo {
+  justify-content: center;
+  padding: 14px 16px;
+}
+.mock--fluxo p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(20, 32, 74, 0.09);
+}
+.mock--fluxo p i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1b46c4;
+}
+.mock--fluxo p:nth-of-type(2) i {
+  background: #d6a63e;
+}
+.mock--fluxo p:nth-of-type(3) i {
+  background: #2f9e5a;
+}
+.mock--fluxo > span {
+  width: 2px;
+  height: 18px;
+  margin-left: 17px;
+  background: linear-gradient(#1b46c4 40%, transparent 40%) 0 0 / 2px 7px;
+}
+
+/* na peça da vez, as linhas entram uma depois da outra */
+.is-on .mock__conversa p,
+.is-on .mock--funil span,
+.is-on .mock--fluxo p {
+  animation: mock-entra 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.is-on .mock__conversa p:nth-child(2),
+.is-on .mock--funil span:nth-child(2),
+.is-on .mock--fluxo p:nth-of-type(2) {
+  animation-delay: 0.3s;
+}
+.is-on .mock__conversa p:nth-child(3),
+.is-on .mock--funil span:nth-child(3),
+.is-on .mock--fluxo p:nth-of-type(3) {
+  animation-delay: 0.6s;
+}
+.is-on .mock--funil span:nth-child(4) {
+  animation-delay: 0.9s;
+}
+@keyframes mock-entra {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-on .mock * {
+    animation: none !important;
+  }
+}

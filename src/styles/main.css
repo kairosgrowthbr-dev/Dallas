@@ -613,11 +613,6 @@ svg use {
   margin-inline: auto;
   padding: 0 14px 0 20px;
   border-radius: 22px;
-  /* vidro: dá para ver o site passando por trás */
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(10, 21, 54, 0.16);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5) brightness(0.86);
-  backdrop-filter: blur(14px) saturate(1.5) brightness(0.86);
   transition:
     height 0.5s var(--ease),
     background 0.5s,
@@ -637,16 +632,25 @@ svg use {
 
 .nav.is-solid .nav__bar {
   height: 64px;
-  background: rgba(10, 21, 54, 0.36);
-  /* escurece o que passa atrás, para o texto continuar legível sobre partes claras */
-  -webkit-backdrop-filter: blur(16px) saturate(1.5) brightness(0.62);
-  backdrop-filter: blur(16px) saturate(1.5) brightness(0.62);
-  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, 0.7);
+}
+/* a barra não aparece: a sombra segura a leitura, e sobre as partes brancas o nome fica azul */
+.nav__bar .brand-word,
+.nav__bar .nav__brand img {
+  filter: drop-shadow(0 1px 8px rgba(6, 13, 34, 0.75));
+  transition: color 0.3s, filter 0.3s;
+}
+.nav.is-claro .nav__bar .brand-word,
+.nav.is-claro .nav__bar .nav__brand img {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.95));
+}
+.nav.is-claro .nav__bar .brand-word,
+.nav.is-claro .nav__bar .brand-word small {
+  color: #0f2c9c;
+}
+.nav.is-claro .nav__cta {
+  background-color: #0f1a3f;
 }
 
-.nav.is-solid .nav__bar::after {
-  opacity: 1;
-}
 
 .nav__brand {
   display: inline-flex;
@@ -5052,7 +5056,7 @@ svg use {
 }
 .proof {
   padding: clamp(56px, 7vw, 88px) 0;
-  color: #fff;
+  color: var(--ink-900);
 }
 .proof__head,
 .proof__mais {
@@ -5067,7 +5071,7 @@ svg use {
   letter-spacing: -0.015em;
   text-transform: uppercase;
   text-wrap: balance;
-  color: #fff;
+  color: #0f2c9c;
 }
 .assinatura {
   display: block;
@@ -5078,14 +5082,14 @@ svg use {
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--gold-2);
+  color: #a47a26;
 }
 
 .proof__sub {
   margin: 16px 0 0;
   font-size: 18px;
   line-height: 1.55;
-  color: #dbe4fb;
+  color: #3a4468;
 }
 .proof__mais {
   margin: clamp(56px, 6vw, 84px) 0 0;
@@ -5095,7 +5099,7 @@ svg use {
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.035em;
-  color: #fff;
+  color: var(--ink-900);
 }
 
 /* destaque: caixa escura com LED e um celular que flutua para fora dela */
@@ -5321,7 +5325,7 @@ svg use {
   margin-top: -34px;
   text-align: center;
   font-size: 15px;
-  color: #dbe4fb;
+  color: #3a4468;
   pointer-events: none;
 }
 .vcard__who b {
@@ -5330,7 +5334,7 @@ svg use {
   font-stretch: 125%;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--ink-900);
 }
 .vcard__av {
   flex: none;
@@ -5802,12 +5806,11 @@ svg use {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   text-wrap: balance;
-  color: #fff;
+  color: #0f2c9c;
 }
 .clients__faixa {
   padding: 22px 0;
-  border-block: 1px solid rgba(241, 220, 166, 0.45);
-  background: rgba(6, 13, 34, 0.72);
+  background: linear-gradient(90deg, #0d2585, #1b46c4 50%, #0d2585);
 }
 .clients__view {
   -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -6232,127 +6235,25 @@ svg use {
   }
 }
 
-/* ---------- Como a Dalas trabalha: a explicação acompanha a roda (src/modules/method.js) ---------- */
-.pecas {
-  margin-top: clamp(26px, 3vw, 40px);
-}
-.pecas__tela {
-  display: grid;
-}
-/* as seis explicações ocupam o mesmo lugar: a altura não muda na troca */
-.peca {
-  grid-area: 1 / 1;
-  visibility: hidden;
-  opacity: 0;
-  translate: 0 14px;
-  filter: blur(8px);
-  transition: opacity 0.35s, translate 0.35s, filter 0.35s, visibility 0s 0.35s;
-}
-.peca.is-on {
-  visibility: visible;
-  opacity: 1;
-  translate: none;
-  filter: none;
-  transition: opacity 0.6s 0.25s, translate 0.8s 0.25s var(--ease), filter 0.6s 0.25s;
-}
-.peca__nome {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  padding: 8px 16px 8px 10px;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--cor);
-  background: rgba(var(--cor-rgb), 0.14);
-  box-shadow: 0 0 34px -6px rgba(var(--cor-rgb), 0.6);
-}
-.peca__nome svg {
-  width: 20px;
-  height: 20px;
-}
-.peca h3 {
-  margin: 14px 0 0;
-  font-size: clamp(1.6rem, 2.7vw, 2.3rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  color: #fff;
-  text-shadow: 0 0 34px rgba(var(--cor-rgb), 0.45);
-}
-.peca > p:last-child {
-  margin: 12px 0 0;
-  max-width: 46ch;
-  font-size: clamp(1rem, 1.25vw, 1.1rem);
-  line-height: 1.6;
-  color: #cfd6ea;
-}
-.pecas__nav {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 560px;
-  margin-top: 26px;
-}
-.pecas__nav button {
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 0 0 6px;
-  border: 0;
-  font: inherit;
-  font-size: 12.5px;
-  color: #93a0c4;
-  background: none;
-  cursor: pointer;
-  transition: color 0.3s;
-}
-.pecas__nav button:hover,
-.pecas__nav [aria-pressed='true'] {
-  color: #fff;
-}
-.pecas__nav svg {
-  width: 20px;
-  height: 20px;
-  margin-top: 4px;
-}
-.pecas__nav [aria-pressed='true'] svg {
-  color: var(--cor);
-}
-.pecas__nav i {
-  position: relative;
-  overflow: clip;
-  width: 100%;
-  height: 4px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.14);
-}
-/* a barra enche e, no fim, passa para a próxima peça */
-.pecas__nav i::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--cor);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.pecas__nav [aria-pressed='true'] i::after {
-  animation: peca-tempo 5.5s linear both;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 @keyframes peca-tempo {
   to { transform: none; }
 }
-.method.is-off .pecas__nav i::after,
-.pecas:has(:focus-visible) .pecas__nav i::after {
-  animation-play-state: paused;
-}
-@media (hover: hover) {
-  .pecas:hover .pecas__nav i::after {
-    animation-play-state: paused;
-  }
-}
+
 /* luz que sai da asa e corre até a peça da vez */
 .orbit__links .orbit__raio {
   stroke: rgb(var(--cor-rgb, 241, 220, 166));
@@ -6397,19 +6298,8 @@ svg use {
   .method__intro {
     width: 100%;
   }
-  .pecas {
-    width: 100%;
-    text-align: center;
-  }
-  .peca > p:last-child,
-  .pecas__nav {
-    margin-inline: auto;
-  }
-}
-@media (max-width: 480px) {
-  .pecas__nav span {
-    display: none;
-  }
+
+
 }
 @media (prefers-reduced-motion: reduce) {
   .serra__asa,
@@ -6419,10 +6309,7 @@ svg use {
   .orbit__raio.is-indo {
     animation: none;
   }
-  .pecas__nav [aria-pressed='true'] i::after {
-    animation: none;
-    transform: none;
-  }
+
 }
 
 /* ---------- abertura: vídeo em tela cheia, até atrás do cabeçalho ----------
@@ -6673,4 +6560,154 @@ svg use {
 /* texto mais claro: aqui ele fica em cima das fitas */
 .kairos .p-lead {
   color: var(--fog-50);
+}
+
+/* ---------- projetos, empresas e depoimentos: branco com ondas azuis que andam devagar ---------- */
+.claro {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(40% 9% at 0 46%, rgba(63, 125, 255, 0.16), transparent),
+    radial-gradient(40% 9% at 100% 62%, rgba(63, 125, 255, 0.16), transparent),
+    #fff;
+}
+.claro::before,
+.claro::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  background-repeat: repeat-x, repeat-x, no-repeat;
+  background-size: 1440px 160px, 1440px 160px, 100% calc(100% - 148px);
+  animation: claro-mar 38s linear infinite;
+}
+.claro::before {
+  top: 0;
+  height: 470px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%2314359f' d='M0 0H1440V78C1200 138 960 18 720 78S240 18 0 78Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%23a9c1ff' d='M0 30H1440V104C1200 164 960 44 720 104S240 44 0 104Z'/%3E%3C/svg%3E"),
+    linear-gradient(#0a1536, #14359f);
+  background-position: 0 calc(100% + 4px), 420px calc(100% + 4px), 0 0;
+}
+.claro::after {
+  bottom: 0;
+  height: 400px;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%2314359f' d='M0 160H1440V82C1200 22 960 142 720 82S240 142 0 82Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%23a9c1ff' d='M0 130H1440V56C1200 -4 960 116 720 56S240 116 0 56Z'/%3E%3C/svg%3E"),
+    linear-gradient(#14359f, #0a1536);
+  background-position: 0 -4px, 420px -4px, 0 100%;
+}
+@keyframes claro-mar {
+  to {
+    background-position-x: 1440px, -1020px, 0;
+  }
+}
+
+/* ---------- Como a Dalas trabalha: o botão e um cartão com exemplo para cada serviço ---------- */
+.method__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 30px;
+  padding: 12px 12px 12px 30px;
+  border-radius: 999px;
+  font-size: 19px;
+  font-weight: 800;
+  color: #2b1f05;
+  background: linear-gradient(180deg, #fff0c2, #e9c368 60%, #d9ad4c);
+  box-shadow: 0 5px 0 var(--gold-deep), 0 0 44px -6px rgba(255, 206, 110, 0.6);
+  transition: translate 0.15s;
+}
+.method__btn:hover {
+  translate: 0 -3px;
+}
+.method__btn i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--gold-2);
+  background: var(--ink-950);
+}
+.method__btn svg {
+  width: 19px;
+  height: 19px;
+}
+.pecas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: clamp(30px, 4vw, 54px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.peca {
+  padding: 12px 12px 22px;
+  border: 1px solid rgba(var(--cor-rgb), 0.24);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(20, 36, 90, 0.94), rgba(12, 23, 58, 0.94));
+  transition: translate 0.4s var(--ease), border-color 0.4s, box-shadow 0.4s;
+}
+.peca.is-on {
+  translate: 0 -6px;
+  border-color: var(--cor);
+  box-shadow: 0 26px 60px -30px rgba(var(--cor-rgb), 0.75);
+}
+.peca__nome {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 10px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--cor);
+}
+.peca__nome svg {
+  width: 24px;
+  height: 24px;
+}
+.peca h3 {
+  margin: 8px 10px 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+}
+.peca > p:last-child {
+  margin: 6px 10px 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #cfd6ea;
+}
+.pjcta__mais {
+  display: block;
+  width: fit-content;
+  margin-top: 18px;
+  font-weight: 700;
+  color: var(--blue-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1000px) {
+  .pecas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  .pecas {
+    grid-template-columns: minmax(0, 1fr);
+    text-align: left;
+  }
+  .pjcta__mais {
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .claro::before,
+  .claro::after {
+    animation: none;
+  }
 }

@@ -9,6 +9,7 @@ export default defineConfig({
   build: {
     target: 'es2020',
     assetsInlineLimit: 0,
-    cssCodeSplit: false,
+    // a página "como trabalhamos" tem o estilo dela, separado do da inicial
+    rollupOptions: { input: { inicio: 'index.html', como: 'como-trabalhamos/index.html' } },
   },
 });
