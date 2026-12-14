@@ -16,7 +16,7 @@ import { initMethod } from './modules/method.js';
 import { initFaq } from './modules/faq.js';
 import { initFinal } from './modules/final.js';
 import { initFloating } from './modules/floating.js';
-import { initVidro } from './modules/vidro.js';
+import { initSeda } from './modules/seda.js';
 import { initDiag } from './modules/diag.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -33,7 +33,7 @@ initContact(siteConfig);
 initNav();
 initDiag(siteConfig, opts);
 initFloating(opts);
-initVidro(opts);
+initSeda(opts);
 
 // recortes no formato de uma imagem: a máscara usa o endereço já resolvido da imagem vizinha
 document.querySelectorAll('[data-mask-from]').forEach((el) => {

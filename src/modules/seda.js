@@ -1,69 +1,9 @@
 /**
- * Fundos que se mexem sozinhos, uma tela por parte com [data-vidro]:
- * "seda", fitas azuis, douradas e verdes ondulando sobre o marinho do site;
- * "escuro", vidro canelado com luzes azul, celeste e dourada passando por trás.
- * A tela fica parada enquanto a parte rola; o mouse acende um ponto.
+ * Fitas de seda azuis, douradas e verdes ondulando sozinhas sobre o marinho do site,
+ * uma tela por parte com [data-seda]. A tela fica parada enquanto a parte rola;
+ * o mouse acende um ponto.
  */
 const VERT = 'attribute vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }';
-const VIDRO = `
-precision highp float;
-uniform vec2 uRes;
-uniform vec2 uMouse;
-uniform float uTime, uCana, uCalma;
-
-float bola(vec2 p, vec2 c, float r) {
-  float d = length(p - c) / (r * clamp(uRes.x / uRes.y, 0.5, 1.0)); // tela estreita, luz menor
-  return exp(-d * d * 1.6);
-}
-void main() {
-  vec2 p = gl_FragCoord.xy / uRes.y;
-  float asp = uRes.x / uRes.y;
-
-  // cada cana do vidro é uma lente: estica e inverte o que está atrás
-  float k = p.x / uCana;
-  float f = fract(k) - 0.5;
-  float lente = f * (1.0 - 1.1 * f * f);
-  vec2 q = p;
-  q.x -= lente * uCana * 4.6;
-  q.y += f * f * 0.22;
-
-  // as luzes dão a volta na tela em uns 20 segundos
-  float a = uTime * 0.31;
-  vec2 m = vec2(asp * 0.5, 0.5);
-  vec2 orb = vec2(asp * 0.52, 0.5);
-  float azul = bola(q, m + orb * vec2(cos(a), sin(a * 1.1)), 0.62);
-  float ceu = bola(q, m + orb * vec2(cos(a + 3.9), sin(a * 0.9 + 3.6)), 0.56);
-  float ouro = bola(q, m + orb * vec2(cos(a + 2.1), sin(a + 2.3)), 0.54);
-  float luz = bola(q, uMouse * vec2(asp, 1.0), 0.26);
-
-  // cada cor acende e apaga no seu ritmo, de 5 a 7 segundos
-  azul *= 0.78 + 0.22 * sin(uTime * 1.2);
-  ceu *= 0.78 + 0.22 * sin(uTime * 0.95 + 2.1);
-  ouro *= 0.8 + 0.2 * sin(uTime * 1.05 + 4.2);
-
-  // azul e dourado não se misturam (viraria cinza): onde se encontram, fica branco
-  float frio = max(azul, ceu);
-  float choque = min(frio, ouro);
-  azul = max(azul - choque, 0.0);
-  ceu = max(ceu - choque, 0.0);
-  ouro = max(ouro - choque, 0.0);
-
-  // no meio, atrás do texto, as cores ficam mais leves
-  float lado = mix(uCalma, 1.0, smoothstep(0.1, 0.46, abs(p.x / asp - 0.5)));
-  float brilho = pow(abs(f) * 2.0, 5.0);
-
-  vec3 escuro = vec3(0.039, 0.082, 0.212);
-  escuro += vec3(0.05, 0.24, 0.95) * azul * 0.85 * lado;
-  escuro += vec3(0.08, 0.42, 0.8) * ceu * 0.55 * lado;
-  escuro = mix(escuro, vec3(0.92, 0.62, 0.16), ouro * 0.7 * lado);
-  escuro += vec3(0.5, 0.42, 0.25) * luz * 0.25 * lado;
-  escuro *= 1.0 - 0.3 * smoothstep(-0.1, 0.5, f);
-  escuro += brilho * vec3(0.05, 0.07, 0.13) * (0.4 + azul + ouro);
-
-  vec3 cor = escuro + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
-  gl_FragColor = vec4(cor, 1.0);
-}`;
-
 const SEDA = `
 precision highp float;
 uniform vec2 uRes;
@@ -102,14 +42,14 @@ void main() {
 
 function monta(host, { reduceMotion, lowPower }) {
   const layer = document.createElement('div');
-  layer.className = 'vidro';
+  layer.className = 'seda__tela';
   layer.setAttribute('aria-hidden', 'true');
   const canvas = document.createElement('canvas');
   layer.append(canvas);
   const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl) return; // sem WebGL fica o degradê do CSS
   const prog = gl.createProgram();
-  for (const [tipo, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, host.dataset.vidro === 'seda' ? SEDA : VIDRO]]) {
+  for (const [tipo, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, SEDA]]) {
     const sh = gl.createShader(tipo);
     gl.shaderSource(sh, src);
     gl.compileShader(sh);
@@ -123,7 +63,7 @@ function monta(host, { reduceMotion, lowPower }) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0);
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['uRes', 'uMouse', 'uTime', 'uCana', 'uCalma'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['uRes', 'uMouse', 'uTime', 'uCalma'].map((n) => [n, gl.getUniformLocation(prog, n)]));
   host.prepend(layer);
 
   const escala = lowPower ? 0.75 : Math.min(window.devicePixelRatio || 1, 1.25);
@@ -141,8 +81,6 @@ function monta(host, { reduceMotion, lowPower }) {
     canvas.height = Math.max(1, Math.round(h * escala));
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(u.uRes, canvas.width, canvas.height);
-    const canas = w < 700 ? 9 : Math.round(w / 96);
-    gl.uniform1f(u.uCana, w / h / canas);
     gl.uniform1f(u.uCalma, w < 700 ? 0.2 : 0.3);
   }
   function desenha(t) {
@@ -180,6 +118,6 @@ function monta(host, { reduceMotion, lowPower }) {
   }, { rootMargin: '120px' }).observe(host);
 }
 
-export function initVidro(opts = {}) {
-  document.querySelectorAll('[data-vidro]').forEach((host) => monta(host, opts));
+export function initSeda(opts = {}) {
+  document.querySelectorAll('[data-seda]').forEach((host) => monta(host, opts));
 }

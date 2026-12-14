@@ -5874,24 +5874,19 @@ svg use {
   }
 }
 
-/* ---------- fundos em movimento (src/modules/vidro.js) ----------
-   .seda: fitas azuis, douradas e verdes ondulando sobre o marinho do site;
-   .kairos: vidro canelado com luzes passando por trás */
-.seda,
-.kairos {
+/* ---------- fundo em movimento (src/modules/seda.js): fitas azuis, douradas e verdes ---------- */
+.seda {
   position: relative;
   isolation: isolate;
-}
-.seda {
   background: linear-gradient(180deg, var(--ink-950), #10245c 30% 70%, var(--ink-950));
 }
-.vidro {
+.seda__tela {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.vidro canvas {
+.seda__tela canvas {
   position: sticky;
   top: 0;
   display: block;
@@ -5900,7 +5895,7 @@ svg use {
   height: 100lvh;
   max-height: 100%;
 }
-.vidro {
+.seda__tela {
   /* as bordas somem no fundo das partes vizinhas */
   -webkit-mask: linear-gradient(180deg, transparent, #000 220px calc(100% - 220px), transparent);
   mask: linear-gradient(180deg, transparent, #000 220px calc(100% - 220px), transparent);
@@ -6671,4 +6666,8 @@ svg use {
     left: 32%;
     width: 36%;
   }
+}
+/* texto mais claro: aqui ele fica em cima das fitas */
+.kairos .p-lead {
+  color: var(--fog-50);
 }
