@@ -354,9 +354,6 @@
   gap: 9px;
   padding: 8px 11px 20px;
 }
-.srv .chat__campo {
-  padding-bottom: 10px;
-}
 .chat__campo > svg {
   margin-bottom: 6px;
 }
@@ -609,20 +606,11 @@
   order: -1;
   font-size: 13.5px;
 }
-.srv .trava {
-  padding-top: 22px;
-}
-.srv .trava b {
-  font-size: 46px;
-}
 .avisos {
   display: grid;
   gap: 7px;
   margin-top: auto !important;
   padding: 12px 10px 34px;
-}
-.srv .avisos {
-  padding-bottom: 12px;
 }
 .aviso {
   display: flex;

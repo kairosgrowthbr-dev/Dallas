@@ -1,7 +1,7 @@
 import { t } from '../i18n.js';
 
 /**
- * "Quem já fechou com a gente": um cartão por empresa, a do meio em destaque, com luzes no fundo.
+ * "Quem já fechou com a gente": a Sigemec em destaque, os outros vídeos embaixo e luzes no fundo.
  * Cartão com data-video preenchido toca sem som enquanto está na tela e abre grande, com som, ao tocar.
  * [data-open="id"] abre a janela com o que foi criado para o cliente.
  */
@@ -26,7 +26,7 @@ export function initVitrine({ reduceMotion = false } = {}) {
     button.prepend(preview);
     button.classList.add('has-video');
     const etiqueta = button.querySelector('.vid__soon');
-    etiqueta.textContent = t('Assistir depoimento');
+    etiqueta.textContent = t('Assistir');
     preview.addEventListener('loadedmetadata', () => {
       const s = Math.round(preview.duration);
       etiqueta.textContent += ` · ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -49,11 +49,6 @@ export function initVitrine({ reduceMotion = false } = {}) {
       if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
     });
   });
-  // no celular a fila começa na empresa do meio
-  const fila = root.querySelector('.empresas');
-  const meio = fila.querySelector('.empresa--sigemec');
-  fila.scrollLeft = meio.offsetLeft - (fila.clientWidth - meio.offsetWidth) / 2;
-
   if (!reduceMotion) pontos(root.querySelector('#provas-pontos'));
 }
 

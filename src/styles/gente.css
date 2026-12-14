@@ -1,6 +1,6 @@
 /* As duas seções de confiança da página inicial: quem já fechou com a Dalas e quem cuida do projeto. */
 
-/* ---------- quem já fechou: três vitrines iguais, lado a lado, com as luzes no fundo ---------- */
+/* ---------- quem já fechou: a Sigemec no centro, o muro de sites atrás e os outros vídeos embaixo ---------- */
 .provas {
   position: relative;
   isolation: isolate;
@@ -23,6 +23,50 @@
   text-align: center;
   font-size: 1.1rem;
   color: #dbe4fb;
+}
+/* o muro: duas filas de sites andando em sentidos contrários, inclinadas e tingidas de azul */
+.provas__muro {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: grid;
+  align-content: center;
+  gap: 26px;
+  opacity: 0.62;
+  rotate: -5deg;
+  scale: 1.12;
+}
+.provas__muro p {
+  display: flex;
+  gap: 26px;
+  width: max-content;
+  margin: 0;
+  animation: muro 90s linear infinite;
+}
+.provas__muro p + p {
+  animation-direction: reverse;
+}
+@keyframes muro {
+  to {
+    transform: translateX(calc(-50% - 13px));
+  }
+}
+.provas__muro img {
+  width: 560px;
+  height: 400px;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 20px;
+}
+.provas__muro img[src*='celular'] {
+  width: 200px;
+}
+.provas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(#0b1f6b 4%, rgba(11, 31, 107, 0.82) 20%, rgba(16, 44, 150, 0.5) 45%, rgba(20, 56, 180, 0.72) 70%, #1a45c6 96%);
 }
 .provas__luz,
 .provas__luz canvas {
@@ -89,19 +133,11 @@
     scale: 1.16;
   }
 }
-.empresas {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(14px, 2vw, 30px);
-  margin: clamp(26px, 3vw, 44px) 0 0;
-  padding: 0;
-  list-style: none;
-}
 .empresa {
   --cor: 222, 168, 58;
   position: relative;
-  height: 600px;
+  width: min(100%, 440px);
+  margin: clamp(24px, 2.6vw, 38px) auto 0;
   overflow: hidden;
   border-radius: 30px;
   color: #fff;
@@ -112,8 +148,15 @@
 .empresa:hover {
   translate: 0 -10px;
 }
-.empresa--central {
-  --cor: 46, 172, 98;
+@property --giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes giro {
+  to {
+    --giro: 360deg;
+  }
 }
 /* o destaque: maior, com a moldura dourada girando */
 .empresa--sigemec {
@@ -152,23 +195,11 @@
   object-fit: cover;
   transition: scale 0.9s var(--ease);
 }
-.empresa--central .empresa__foto {
-  object-position: 34% 50%;
-}
 .empresa--sigemec .empresa__foto {
   object-position: 50% 0;
 }
-.empresa:hover .empresa__foto,
-.empresa:hover .empresa__marca {
+.empresa:hover .empresa__foto {
   scale: 1.05;
-}
-.empresa__marca {
-  position: absolute;
-  left: 23%;
-  top: 78px;
-  width: 54%;
-  height: auto;
-  transition: scale 0.9s var(--ease);
 }
 /* sombra em cima e embaixo, para o texto aparecer bem */
 .empresa .vid::after {
@@ -306,201 +337,184 @@
   color: #fff;
 }
 
-/* ---------- quem cuida: três retratos ligados pelas mesmas fitas de LED ---------- */
-.gente {
-  position: relative;
-  overflow: hidden;
-  padding: var(--respiro) 0;
-  background: radial-gradient(50% 60% at 50% 46%, #16327f, transparent), #070e26;
-}
-.gente .wrap {
-  position: relative;
-}
-.gente .h2 {
+/* os outros vídeos, menores, embaixo do principal */
+.outros__titulo {
+  margin: clamp(40px, 4vw, 60px) 0 18px;
   text-align: center;
-  font-size: clamp(2rem, 4.4vw, 4rem);
+  font: 700 1.5rem / 1.2 var(--impacto);
+  letter-spacing: -0.02em;
   color: #fff;
 }
-.gente .h2 b,
-.gente .h2 b .w {
-  color: var(--gold-2);
-}
-.gente__leds {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.fita {
-  --led: #f1c765;
-  fill: none;
-  stroke: var(--led);
-  stroke-linecap: round;
-}
-.fita--azul {
-  --led: #4f8bff;
-}
-.fita--verde {
-  --led: #41d980;
-}
-.fita path {
-  stroke-width: 2.5;
-  opacity: 0.5;
-}
-/* a luz que passa: brilho largo, brilho médio e o fio aceso no meio */
-.fita path + path {
-  stroke-width: 46;
-  opacity: 0.16;
-  stroke-dasharray: 26 74;
-  animation: fita 6s linear infinite;
-}
-.fita path:nth-child(3) {
-  stroke-width: 18;
-  opacity: 0.4;
-}
-.fita path:nth-child(4) {
-  stroke: #fff;
-  stroke-width: 5;
-  opacity: 0.95;
-}
-.fita--azul path + path {
-  animation-delay: -2s;
-}
-.fita--verde path + path {
-  animation-delay: -4s;
-}
-@keyframes fita {
-  from {
-    stroke-dashoffset: 100;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.gente__trio {
+.outros {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(14px, 2vw, 28px);
-  margin-top: clamp(34px, 4.4vw, 62px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
-@property --giro {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
+.outros li {
+  height: 230px;
 }
-.pessoa {
-  --cor: 241, 199, 101;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 560px;
-  overflow: hidden;
-  border-radius: 30px;
-  color: #fff;
-  background: #050a1c;
-  box-shadow: 0 40px 80px -30px rgba(var(--cor), 0.5);
+.outros .vid {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 40%, #3f7dff, #0a1536 78%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 30px 40px -26px rgba(3, 8, 34, 0.95);
 }
-.pessoa--ouro {
-  height: 620px;
+.outros .vid--ouro {
+  background: radial-gradient(circle at 50% 40%, #b98a2c, #0a1536 78%);
 }
-.pessoa--azul {
-  --cor: 79, 139, 255;
-  /* sem foto, o cartão deixa ver as luzes passando por trás */
-  background: rgba(5, 10, 28, 0.55);
+.outros .vid--verde {
+  background: radial-gradient(circle at 50% 40%, #2b9150, #0a1536 78%);
 }
-.pessoa--verde {
-  --cor: 65, 217, 128;
-}
-/* o LED que corre pela borda; os três giram juntos, um logo depois do outro */
-.pessoa::after {
+.outros .vid > img,
+.outros .vid::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
-  padding: 3px;
-  border-radius: inherit;
-  pointer-events: none;
-  background: conic-gradient(from var(--giro), rgba(var(--cor), 0.28) 0 52%, rgb(var(--cor)) 78%, #fff 88%, rgba(var(--cor), 0.28) 92%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-  animation: giro 6s linear infinite;
-}
-.pessoa--ouro::after {
-  animation-delay: -5.4s;
-}
-.pessoa--verde::after {
-  animation-delay: -4.8s;
-}
-@keyframes giro {
-  to {
-    --giro: 360deg;
-  }
-}
-.pessoa__foto,
-.pessoa__foto::after {
-  position: absolute;
-  inset: 0;
-}
-.pessoa__foto img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 40% 0;
-  filter: grayscale(1) brightness(1.25) contrast(1.05);
 }
-.pessoa--verde img {
-  object-position: 63% 0;
+.outros .vid::after {
+  background: linear-gradient(rgba(5, 9, 28, 0.1) 40%, rgba(5, 9, 28, 0.92));
 }
-.pessoa__foto::after {
-  content: '';
-  background: linear-gradient(transparent 34%, rgba(5, 10, 28, 0.82) 64%, #050a1c 90%), radial-gradient(90% 50% at 100% 0, rgba(var(--cor), 0.38), transparent);
+.outros .vid.has-video > img {
+  display: none;
 }
-.pessoa__letra {
+.outros .vid__play {
+  width: 54px;
+  height: 54px;
+  margin-bottom: 34px;
+  color: #2b1f05;
+  background: linear-gradient(180deg, #fff0c2, #d9ad4c);
+}
+.outros .vid b {
   position: absolute;
-  inset: 0 0 24%;
+  z-index: 1;
+  inset: auto 12px 46px;
+  font-size: 1rem;
+}
+.outros .vid .vid__soon {
+  display: block;
+  bottom: 12px;
+  padding: 4px 12px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.outros__voce {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 20px;
+  padding: 16px;
+  text-align: center;
+  border: 2px dashed rgba(241, 220, 166, 0.75);
+  border-radius: 22px;
+  color: #fff;
+  background: rgba(8, 18, 60, 0.75);
+}
+.outros__voce b {
+  font: 700 1.35rem / 1.2 var(--impacto);
+  letter-spacing: -0.02em;
+}
+
+/* ---------- quem cuida da sua conta: os retratos redondos com os anéis girando ---------- */
+.gente {
+  padding: var(--respiro) 0;
+  background: var(--nevoa);
+}
+.gente .h2 {
+  text-align: center;
+}
+.gente__par {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.4vw, 32px);
+  margin-top: clamp(30px, 4vw, 52px);
+}
+.pessoa {
+  --cor: 241, 212, 140;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 38px);
+  padding: clamp(24px, 3vw, 42px);
+  border-radius: 32px;
+  color: #fff;
+  background: radial-gradient(60% 90% at 0 50%, rgba(var(--cor), 0.2), transparent 75%), linear-gradient(125deg, #0a1536, #1a3fa8);
+  box-shadow: 0 50px 70px -50px rgba(15, 44, 156, 0.9);
+}
+.pessoa--verde {
+  --cor: 98, 224, 143;
+}
+.pessoa__orbe {
+  position: relative;
   display: grid;
   place-items: center;
-  font: 800 clamp(200px, 24vw, 330px) / 1 var(--impacto);
-  color: transparent;
-  -webkit-text-stroke: 3px rgb(var(--cor));
-  filter: drop-shadow(0 0 22px rgba(var(--cor), 0.85));
+  width: clamp(180px, 18vw, 250px);
+  aspect-ratio: 1;
 }
-.pessoa__texto {
-  position: relative;
-  z-index: 2;
-  padding: 26px;
+.pessoa__orbe img {
+  width: 81%;
+  height: 81%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 0;
+  box-shadow: 0 0 0 3px rgba(var(--cor), 0.9), 0 0 60px rgba(var(--cor), 0.4);
+}
+.pessoa__orbe i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(var(--cor), 0.9) 0deg 1.1deg, transparent 1.1deg 6deg);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 93%, #000 94%);
+  mask: radial-gradient(circle closest-side, transparent 93%, #000 94%);
+  animation: anel 50s linear infinite;
+}
+.pessoa__orbe i + i {
+  inset: 4.5%;
+  background: conic-gradient(rgba(156, 192, 255, 0.95), transparent 35% 50%, rgba(var(--cor), 0.95) 65%, transparent 85%);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 97.5%, #000 98%);
+  mask: radial-gradient(circle closest-side, transparent 97.5%, #000 98%);
+  animation-duration: 12s;
+  animation-direction: reverse;
+}
+@keyframes anel {
+  to {
+    rotate: 360deg;
+  }
 }
 .pessoa h3 {
-  font: 800 clamp(1.7rem, 2.7vw, 2.5rem) / 0.98 var(--impacto);
-  letter-spacing: -0.04em;
+  font: 700 clamp(1.5rem, 2.1vw, 2rem) / 1.1 var(--impacto);
+  letter-spacing: -0.03em;
 }
 .pessoa__cargo {
-  margin: 12px 0 0;
+  margin: 6px 0 14px;
   font-weight: 700;
   font-size: 14.5px;
   color: rgb(var(--cor));
 }
 .pessoa__cargo + p {
-  margin-top: 10px;
   font-size: 15px;
-  line-height: 1.5;
-  color: #dbe3f8;
+  line-height: 1.6;
+  color: #d3dcf6;
 }
 .pessoa__links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 20px;
 }
 .gente__lista {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px clamp(20px, 3vw, 44px);
-  margin-top: clamp(32px, 4vw, 54px);
-  color: #dbe3f8;
+  margin-top: clamp(28px, 3vw, 44px);
+  color: var(--texto);
 }
 .gente__lista li {
   display: flex;
@@ -517,50 +531,45 @@
 }
 
 @media (max-width: 800px) {
-  /* no celular continuam lado a lado, começando pela do meio: é só passar com o dedo */
-  .empresas {
-    grid-template-columns: min(70vw, 290px) min(82vw, 340px) min(70vw, 290px);
-    overflow-x: auto;
-    margin-inline: calc(var(--gutter) * -1);
-    padding: 40px var(--gutter) 70px;
-    margin-block: -14px -50px;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .empresa {
-    height: 560px;
-    scroll-snap-align: center;
-  }
   .empresa--sigemec {
-    height: 660px;
+    height: 640px;
   }
   .provas__luz i {
     width: 110vw;
     margin-left: -55vw;
   }
+  .outros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .outros li:first-child,
+  .outros .outros__voce {
+    grid-column: 1 / -1;
+  }
+  .outros .outros__voce {
+    height: auto;
+    padding: 32px 16px;
+  }
 }
 @media (max-width: 1000px) {
-  .pessoa,
-  .pessoa--ouro {
-    height: 520px;
+  .pessoa {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
   }
-  .pessoa__texto {
-    padding: 18px;
+  .pessoa__links {
+    justify-content: center;
   }
 }
-@media (max-width: 800px) {
-  .gente__trio,
+@media (max-width: 560px) {
+  .gente__par,
   .gente__lista {
     grid-template-columns: minmax(0, 1fr);
   }
-  .pessoa,
-  .pessoa--ouro {
-    height: 480px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fita path + path,
-  .pessoa::after,
+  .provas__muro p,
+  .pessoa__orbe i,
   .provas__luz i,
   .provas__luz::after,
   .empresa::after,

@@ -13,10 +13,8 @@ import { initNav } from './modules/nav.js';
 import { initAbertura } from './modules/abertura.js';
 import { initAsa } from './modules/asa.js';
 import { initReveals } from './modules/reveals.js';
-import { initMural } from './modules/mural.js';
 import { initObras } from './modules/obras.js';
 import { initVitrine } from './modules/vitrine.js';
-import { initCasa } from './modules/casa.js';
 import { initApps } from './modules/apps.js';
 import { initMethod } from './modules/method.js';
 import { initFinal } from './modules/final.js';
@@ -44,10 +42,8 @@ runIntro(opts).then(() => initAbertura(opts));
 
 document.fonts.ready.then(() => {
   initReveals(opts);
-  initMural(opts);
   initObras(opts);
   initVitrine(opts);
-  initCasa(opts);
   initAsa(opts);
   initApps(opts);
   initMethod(opts);

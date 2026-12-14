@@ -211,8 +211,9 @@ export function initApps({ reduceMotion = false } = {}) {
 
   async function anda(el, app) {
     app.rodando = true;
+    const { volta } = app;
     const espera = (ms) => new Promise((segue, para) => {
-      setTimeout(() => (app.visto ? segue() : para(new Error('fora da tela'))), ms);
+      setTimeout(() => (app.visto && app.volta === volta ? segue() : para(new Error('fora da tela'))), ms);
     });
     try {
       while (app.visto) await app.cena(el, espera);
@@ -232,7 +233,11 @@ export function initApps({ reduceMotion = false } = {}) {
       parada(el, nome);
       return;
     }
-    vivos.set(el, { cena: CENAS[nome] || ((_, espera) => espera(60000)), visto: false, rodando: false });
+    vivos.set(el, { cena: CENAS[nome] || ((_, espera) => espera(60000)), visto: false, rodando: false, volta: 0 });
+    // quem mostra a tela pode pedir para a cena recomeçar (src/modules/method.js)
+    el.addEventListener('recomeca', () => {
+      vivos.get(el).volta += 1;
+    });
     olho.observe(el);
   });
 }
