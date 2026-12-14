@@ -34,7 +34,7 @@ initNav();
 initDiag(siteConfig, opts);
 initFloating(opts);
 initVidro(opts);
-initCanela({ reduceMotion });
+initCanela();
 
 // recortes no formato de uma imagem: a máscara usa o endereço já resolvido da imagem vizinha
 document.querySelectorAll('[data-mask-from]').forEach((el) => {

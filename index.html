@@ -426,35 +426,26 @@
       </section>
       </div>
 
-      <!-- ================= SERRA GAÚCHA ================= -->
-      <section class="serra" id="serra" aria-labelledby="serra-title">
+      <!-- ================= SERRA GAÚCHA =================
+           data-nome="atras": CANELA passa atrás da torre; data-nome="frente": fica na frente da igreja -->
+      <section class="serra" id="serra" data-nome="atras" aria-labelledby="serra-title">
+        <div class="serra__foto">
+          <img src="./images/canela/catedral.webp" width="1600" height="977" loading="lazy" decoding="async" alt="Catedral de Pedra de Canela com o céu alaranjado" />
+          <div class="serra__nome" aria-hidden="true">
+            <p><span><i style="--n:0">C</i><i style="--n:1">A</i><i style="--n:2">N</i></span><span><i style="--n:3">E</i><i style="--n:4">L</i><i style="--n:5">A</i></span></p>
+            <p><span>Rio Grande</span><span>do Sul</span></p>
+          </div>
+          <img class="serra__torre" src="./images/canela/torre.webp" width="1600" height="977" loading="lazy" decoding="async" alt="" />
+        </div>
         <div class="serra__in">
           <div class="serra__texto">
             <img class="serra__asa" src="./images/brand/wing-sm.webp" alt="" width="129" height="160" loading="lazy" decoding="async" />
             <h2 class="serra__title" id="serra-title">Estamos na <span class="assinatura">Serra Gaúcha</span></h2>
             <p>Ficamos no centro de Canela, em parceria com a Central de Negócios. Daqui, atendemos <b>Canela</b>, <b>Gramado</b> e <b>todo o Brasil</b>.</p>
-            <p>Fazemos sites, funis e anúncios para o seu negócio ser visto e procurado, na cidade ao lado ou do outro lado do país.</p>
-            <a class="canela__btn" href="#diagnostico" data-diag><span>Solicitar diagnóstico grátis</span><svg aria-hidden="true"><use href="#i-ur" /></svg></a>
           </div>
-          <!-- catedral: rosa.webp é a foto original; as outras cores e o recorte (torre.webp) ficam em public/images/canela -->
-          <div class="canela" id="canela" data-luz="ouro">
-            <div class="canela__arco"><div class="canela__foto">
-              <img data-cor="rosa" src="./images/canela/rosa.webp" width="853" height="853" loading="lazy" decoding="async" alt="" />
-              <img data-cor="azul" src="./images/canela/azul.webp" width="853" height="853" loading="lazy" decoding="async" alt="" />
-              <img data-cor="verde" src="./images/canela/verde.webp" width="853" height="853" loading="lazy" decoding="async" alt="" />
-              <img class="on" data-cor="ouro" src="./images/canela/ouro.webp" width="853" height="853" loading="lazy" decoding="async" alt="Catedral de Pedra de Canela acesa à noite" />
-            </div></div>
-            <p class="canela__word" aria-hidden="true"><span><i style="--n:0">C</i><i style="--n:1">A</i><i style="--n:2">N</i></span><span><i style="--n:3">E</i><i style="--n:4">L</i><i style="--n:5">A</i></span></p>
-            <div class="canela__arco canela__arco--torre" aria-hidden="true"><div class="canela__foto">
-              <img data-cor="rosa" src="./images/canela/rosa.webp" width="853" height="853" loading="lazy" decoding="async" alt="" />
-              <img data-cor="azul" src="./images/canela/azul.webp" width="853" height="853" loading="lazy" decoding="async" alt="" />
-              <img data-cor="verde" src="./images/canela/verde.webp" width="853" height="853" loading="lazy" decoding="async" alt="" />
-              <img class="on" data-cor="ouro" src="./images/canela/ouro.webp" width="853" height="853" loading="lazy" decoding="async" alt="" />
-            </div></div>
-            <figure class="gramado">
-              <video src="./media/serra/gramado.mp4" poster="./media/serra/gramado.jpg" width="420" height="560" muted loop playsinline preload="none" aria-label="Igreja de Gramado acesa à noite, vista do alto"></video>
-              <figcaption>Gramado</figcaption>
-            </figure>
+          <div class="serra__texto">
+            <p>Fazemos sites, funis e anúncios para o seu negócio ser visto e procurado, na cidade ao lado ou do outro lado do país.</p>
+            <a class="serra__btn" href="#diagnostico" data-diag><span>Solicitar diagnóstico grátis</span><svg aria-hidden="true"><use href="#i-ur" /></svg></a>
           </div>
         </div>
       </section>
