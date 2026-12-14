@@ -1,6 +1,6 @@
 /**
- * Vidro canelado, como o de uma vitrine: atrás dele passam luzes azul, dourada
- * e verde. Elas passam sozinhas, devagar, acendendo e apagando de leve (a rolagem
+ * Vidro canelado, como o de uma vitrine: atrás dele passam luzes azul, celeste
+ * e dourada. Elas passam sozinhas, acendendo e apagando de leve (a rolagem
  * não mexe nelas); o mouse acende um ponto.
  * Uma tela por parte com [data-vidro="claro" | "escuro"], parada enquanto a parte rola.
  */
@@ -27,40 +27,44 @@ void main() {
   q.x -= lente * uCana * 4.6;
   q.y += f * f * 0.22;
 
-  // as luzes dão a volta na tela bem devagar (pouco mais de um minuto)
-  float a = uTime * 0.085;
+  // as luzes dão a volta na tela em uns 20 segundos
+  float a = uTime * 0.31;
   vec2 m = vec2(asp * 0.5, 0.5);
   vec2 orb = vec2(asp * 0.52, 0.5);
   float azul = bola(q, m + orb * vec2(cos(a), sin(a * 1.1)), 0.62);
-  float azul2 = bola(q, m + orb * vec2(cos(a + 3.5), sin(a * 0.9 + 3.3)), 0.5);
-  float ouro = bola(q, m + orb * vec2(cos(a + 1.9), sin(a + 2.2)), 0.52);
-  float verde = bola(q, m + orb * vec2(cos(a + 4.9), sin(a + 5.1)), 0.28);
+  float ceu = bola(q, m + orb * vec2(cos(a + 3.9), sin(a * 0.9 + 3.6)), 0.56);
+  float ouro = bola(q, m + orb * vec2(cos(a + 2.1), sin(a + 2.3)), 0.54);
   float luz = bola(q, uMouse * vec2(asp, 1.0), 0.26);
 
-  // cada cor acende e apaga no seu ritmo, de 11 a 16 segundos
-  azul *= 0.6 + 0.4 * sin(uTime * 0.55);
-  azul2 *= 0.6 + 0.4 * sin(uTime * 0.43 + 2.1);
-  ouro *= 0.6 + 0.4 * sin(uTime * 0.5 + 4.2);
-  verde *= 0.6 + 0.4 * sin(uTime * 0.39 + 1.2);
+  // cada cor acende e apaga no seu ritmo, de 5 a 7 segundos
+  azul *= 0.78 + 0.22 * sin(uTime * 1.2);
+  ceu *= 0.78 + 0.22 * sin(uTime * 0.95 + 2.1);
+  ouro *= 0.8 + 0.2 * sin(uTime * 1.05 + 4.2);
+
+  // azul e dourado não se misturam (viraria cinza): onde se encontram, fica branco
+  float frio = max(azul, ceu);
+  float choque = min(frio, ouro);
+  azul = max(azul - choque, 0.0);
+  ceu = max(ceu - choque, 0.0);
+  ouro = max(ouro - choque, 0.0);
 
   // no meio, atrás do texto, as cores ficam mais leves
   float lado = mix(uCalma, 1.0, smoothstep(0.1, 0.46, abs(p.x / asp - 0.5)));
   float brilho = pow(abs(f) * 2.0, 5.0);
 
-  vec3 claro = vec3(0.965, 0.976, 1.0);
-  claro = mix(claro, vec3(0.35, 0.8, 0.58), verde * 0.4 * lado);
-  claro = mix(claro, vec3(0.93, 0.76, 0.43), ouro * 0.9 * lado);
-  claro = mix(claro, vec3(0.1, 0.25, 0.78), azul * 0.95 * lado);
-  claro = mix(claro, vec3(0.3, 0.47, 0.95), azul2 * 0.75 * lado);
-  claro = mix(claro, vec3(0.97, 0.86, 0.6), luz * 0.3 * lado);
-  claro *= 1.0 - vec3(0.085, 0.07, 0.04) * smoothstep(0.0, 0.5, f);
+  vec3 claro = vec3(0.985, 0.99, 1.0);
+  claro = mix(claro, vec3(1.0, 0.76, 0.2), ouro * 0.95 * lado);
+  claro = mix(claro, vec3(0.36, 0.74, 1.0), ceu * 0.85 * lado);
+  claro = mix(claro, vec3(0.07, 0.27, 1.0), azul * 0.95 * lado);
+  claro = mix(claro, vec3(1.0, 0.88, 0.55), luz * 0.25 * lado);
+  claro *= 1.0 - vec3(0.07, 0.05, 0.015) * smoothstep(0.0, 0.5, f);
   claro = mix(claro, vec3(1.0), brilho * 0.45);
 
   vec3 escuro = vec3(0.039, 0.082, 0.212);
-  escuro += vec3(0.1, 0.26, 0.85) * (azul + azul2 * 0.8) * 0.75 * lado;
-  escuro += vec3(0.9, 0.6, 0.2) * ouro * 0.6 * lado;
-  escuro += vec3(0.08, 0.5, 0.28) * verde * 0.6 * lado;
-  escuro += vec3(0.5, 0.42, 0.25) * luz * 0.3 * lado;
+  escuro += vec3(0.05, 0.24, 0.95) * azul * 0.85 * lado;
+  escuro += vec3(0.08, 0.42, 0.8) * ceu * 0.55 * lado;
+  escuro = mix(escuro, vec3(0.92, 0.62, 0.16), ouro * 0.7 * lado);
+  escuro += vec3(0.5, 0.42, 0.25) * luz * 0.25 * lado;
   escuro *= 1.0 - 0.3 * smoothstep(-0.1, 0.5, f);
   escuro += brilho * vec3(0.05, 0.07, 0.13) * (0.4 + azul + ouro);
 

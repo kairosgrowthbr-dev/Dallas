@@ -58,6 +58,7 @@
   --gold: #d6b46a;
   --gold-2: #f1dca6;
   --gold-deep: #8d6b2c;
+  --impacto: 'Anton', 'Archivo', 'Arial Narrow', sans-serif;
   --blue: #3f7dff;
   --blue-2: #9cc0ff;
   --blue-deep: #1b3f9c;
@@ -5550,16 +5551,15 @@ svg use {
   text-align: center;
 }
 .proof__title {
-  max-width: 13em;
   margin-inline: auto;
-  font-family: var(--titulo);
-  font-stretch: 125%;
-  font-size: clamp(2rem, 4.6vw, 3.7rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.045em;
+  font-family: var(--impacto);
+  font-size: clamp(3.3rem, 7vw, 6.4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
   text-wrap: balance;
-  color: var(--blue-deep);
+  color: #0f2c9c;
 }
 .proof__sub {
   margin: 16px 0 0;
@@ -6809,13 +6809,14 @@ svg use {
 .clients__title {
   margin: 0 var(--gutter) clamp(18px, 2vw, 26px);
   text-align: center;
-  font-family: var(--destaque);
-  font-stretch: 125%;
-  font-size: clamp(1.35rem, 2.4vw, 2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  color: var(--blue-deep);
+  font-family: var(--impacto);
+  font-size: clamp(2.3rem, 4.4vw, 4rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #0f2c9c;
 }
 .clients__faixa {
   padding: 22px 0;
@@ -6890,7 +6891,7 @@ svg use {
 }
 
 /* ---------- vidro canelado em movimento (src/modules/vidro.js) ----------
-   como a vitrine da Central: luzes azul, dourada e verde passam devagar
+   como a vitrine da Central: luzes azul, celeste e dourada passam
    por trás do vidro, acendendo e apagando */
 .claro,
 .kairos {
