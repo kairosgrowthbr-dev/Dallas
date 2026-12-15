@@ -7,28 +7,27 @@
  */
 
 /* [segundo do vídeo, posição da palavra em #hero-rot]
-   0 sites, 1 funis, 2 automações, 3 assistentes, 4 anúncios, 5 conversas */
+   0 sites, 1 funis, 2 assistentes, 3 anúncios, 4 conversas */
 const CENAS = [
   [0, 0],
   [2.2, 1],
-  [4.3, 4], // "já fechou contrato"
-  [7.1, 5], // a conversa na mesa
-  [10.5, 3], // "nosso lar"
+  [4.3, 3], // "já fechou contrato"
+  [7.1, 4], // a conversa na mesa
+  [10.5, 2], // "nosso lar"
   [12.8, 1],
-  [14.7, 4],
+  [14.7, 3],
   [16.4, 0], // "Sites · Sistemas · Cardápios"
-  [17.9, 2], // "Portfólios · Automações"
-  [19.2, 3],
-  [21.1, 4], // Canela
+  [19.2, 2],
+  [21.1, 3], // Canela
   [23.6, 1],
-  [25.8, 5], // "na Serra Gaúcha"
+  [25.8, 4], // "na Serra Gaúcha"
   [28.2, 0],
-  [30.6, 3], // Gramado
+  [30.6, 2], // Gramado
   [33, 1],
-  [35.5, 4], // "todo o Brasil"
+  [35.5, 3], // "todo o Brasil"
   [38.7, 2], // "na palma da sua mão"
   [41.6, 0], // "Precisou de um site?"
-  [44, 5],
+  [44, 4],
 ];
 /* em tela larga sobra altura: estas cenas mostram o topo ou a base do vídeo */
 const MENSAGEM_NO_TOPO = [0, 4.3];

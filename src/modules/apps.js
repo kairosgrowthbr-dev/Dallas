@@ -2,7 +2,7 @@ import { lang, t } from '../i18n.js';
 
 /**
  * Os exemplos que parecem o aplicativo de verdade, com tudo acontecendo sozinho: Instagram,
- * site, compra, WhatsApp, direct, assistente e lembretes. Cada [data-app="nome"] vira uma tela
+ * site, compra, WhatsApp, direct, assistente. Cada [data-app="nome"] vira uma tela
  * e só anda enquanto está visível. Usado na página inicial e em como-trabalhamos/.
  * Para mudar uma conversa, é só mexer em CONVERSAS (e na tradução, em src/i18n/).
  */
@@ -113,8 +113,6 @@ const TELAS = {
       <div class="chat__falas">${balao('eu', t('Quero o Mantiqueira de Minas, 250 g.'), '14:01')}${balao('ele', t('Ótima escolha! Segue o link para pagar.'), '14:01')}${balao('eu', t('Paguei!'), '14:02')}</div></div>
     <div class="etapa etapa--pago">${status('14:02')}<i>${I.certo}</i><b>${t('Compra aprovada')}</b><p>Mantiqueira de Minas, 250 g</p><strong>R$ 52,00</strong><small>${t('Chega na sua casa na sexta.')}</small></div>
     <i class="toque"></i>`,
-  lembretes: () => `<div class="trava"><b>09:00</b><span>${t('segunda-feira, 14 de dezembro')}</span></div>
-    <div class="avisos">${AVISOS.map(([tipo, app, titulo, texto]) => `<div class="aviso"><i class="aviso__${tipo}"></i><div><small>${app}<span>${t('agora')}</span></small><b>${t(titulo)}</b><p>${t(texto)}</p></div></div>`).join('')}</div>`,
 };
 
 /* ---------- o que acontece em cada tela ---------- */
@@ -175,16 +173,6 @@ const CENAS = {
         el.classList.remove('tocou');
       }
     }
-  },
-  async lembretes(el, espera) {
-    const avisos = [...el.querySelectorAll('.aviso')];
-    avisos.forEach((a) => a.classList.remove('is-on'));
-    await espera(700);
-    for (const a of avisos) {
-      a.classList.add('is-on');
-      await espera(1700);
-    }
-    await espera(3200);
   },
 };
 

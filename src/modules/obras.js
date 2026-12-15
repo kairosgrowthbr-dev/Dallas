@@ -4,6 +4,7 @@
  * Setas, nomes, teclado, arrastar ou tocar num site do lado também trocam.
  */
 const TEMPO = 2800; // cada site fica quase 3 segundos na frente (o mesmo tempo da rolagem em claro.css)
+// quem tem vídeo (data-tempo no <li>) fica mais tempo: o vídeo segue de onde parou na vez anterior
 
 export function initObras({ reduceMotion = false } = {}) {
   const palco = document.getElementById('obras-palco');
@@ -18,6 +19,15 @@ export function initObras({ reduceMotion = false } = {}) {
   let passou = 0;
   let antes = 0;
   let arrastou = false;
+  const tempoDe = () => Number(sites[atual].dataset.tempo) || TEMPO;
+
+  // o vídeo do site da frente toca; os outros (e tudo fora da tela) ficam parados
+  const toca = () => sites.forEach((el) => {
+    const v = el.querySelector('video');
+    if (!v) return;
+    if (el.classList.contains('is-frente') && visto && !reduceMotion) v.play().catch(() => {});
+    else v.pause();
+  });
 
   const mostra = (k) => {
     atual = (k + n) % n;
@@ -29,12 +39,14 @@ export function initObras({ reduceMotion = false } = {}) {
       el.classList.toggle('is-frente', d === 0);
       el.classList.toggle('is-longe', Math.abs(d) > 2);
       // quem está atrás não recebe foco nem é lido
-      el.querySelector('.site__abrir').tabIndex = d === 0 ? 0 : -1;
+      const abrir = el.querySelector('.site__abrir');
+      if (abrir) abrir.tabIndex = d === 0 ? 0 : -1;
       el.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
     });
     nomes.forEach((b, i) => b.setAttribute('aria-pressed', String(i === atual)));
     secao.style.setProperty('--tom', sites[atual].dataset.tom);
     secao.style.setProperty('--luz', sites[atual].dataset.luz);
+    toca();
     const fila = nomes[atual].parentElement;
     fila.scrollTo({ left: nomes[atual].offsetLeft - (fila.clientWidth - nomes[atual].offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
@@ -89,14 +101,15 @@ export function initObras({ reduceMotion = false } = {}) {
     if (!visto) return;
     if (!parado) passou += Math.min(1000, agora - antes); // pelo relógio: em aparelho lento o tempo é o mesmo
     antes = agora;
-    secao.style.setProperty('--passou', (passou / TEMPO).toFixed(3));
-    if (passou > TEMPO) mostra(atual + 1);
+    secao.style.setProperty('--passou', (passou / tempoDe()).toFixed(3));
+    if (passou > tempoDe()) mostra(atual + 1);
     requestAnimationFrame(quadro);
   };
   new IntersectionObserver(([e]) => {
     const era = visto;
     visto = e.isIntersecting;
     secao.classList.toggle('is-viva', visto);
+    toca();
     if (visto && !era && !reduceMotion) {
       antes = performance.now();
       requestAnimationFrame(quadro);

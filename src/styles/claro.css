@@ -440,7 +440,7 @@ body {
 /* a vitrine: uma coluna por serviço, com o que a pessoa quer e o botão Ver */
 .mapa__metas {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(10px, 1.2vw, 18px);
   margin: 0;
   padding: 0;
@@ -574,13 +574,10 @@ body {
 .palco[data-passo='4'] {
   --tinta-a: #4b7dff;
 }
-.palco[data-passo='5'] {
-  --tinta-a: #17784a;
-}
 .palco__passos {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding-top: 22px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
@@ -680,6 +677,18 @@ body {
 .palco__lado .btn {
   margin-top: 28px;
 }
+/* o botão diz o que a pessoa quer, conforme o serviço que está na frente */
+.palco__pedido {
+  display: none;
+}
+.palco__pedido.is-on {
+  display: inline;
+}
+.palco__quero {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
 /* os exemplos de sites passando, só quando o passo é Sites */
 .palco__vitrine {
   width: 100%;
@@ -698,7 +707,7 @@ body {
 .palco__trilho {
   display: flex;
   width: max-content;
-  animation: clients-run 30s linear infinite;
+  animation: clients-run 52s linear infinite;
 }
 .palco__vitrine:hover .palco__trilho,
 .palco__vitrine:focus-within .palco__trilho {
@@ -943,6 +952,13 @@ body {
   width: 100%;
   height: auto;
 }
+.site__tela video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
 /* enquanto está na frente (TEMPO, em obras.js), o site rola sozinho */
 .is-viva .is-frente .site__tela img {
   animation: site-rola 2.4s cubic-bezier(0.45, 0, 0.3, 1) 0.35s both;
@@ -999,8 +1015,7 @@ body {
   top: -7%;
   width: 18%;
 }
-.site--cento .site__solto--1,
-.site--vertice .site__solto--2 {
+.site--cento .site__solto--1 {
   width: 27%;
 }
 .is-frente .site__cel,
@@ -1378,4 +1393,33 @@ body {
 .lar__rota {
   flex: 1 1 214px;
   justify-content: center;
+}
+
+/* cinco objetivos: em tela menor, três em cima e dois embaixo; no celular, dois a dois e o último inteiro */
+@media (max-width: 1000px) {
+  .mapa .mapa__metas {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .mapa__metas .meta {
+    grid-column: span 2;
+  }
+  .mapa__metas .meta:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 800px) {
+  .mapa__metas .meta {
+    grid-column: span 3;
+  }
+  .mapa__metas .meta:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .palco .palco__quero {
+    gap: 8px;
+    padding-inline: 18px 7px;
+    font-size: 14.5px;
+  }
 }

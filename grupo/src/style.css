@@ -1494,3 +1494,28 @@ main {
 .co__screen:hover .co__view video {
   transform: none;
 }
+
+/* cinco serviços: três em cima e dois embaixo */
+.fr-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.fr-grid > .fr {
+  grid-column: span 2;
+}
+.fr-grid > .fr:nth-child(n + 4) {
+  grid-column: span 3;
+}
+@media (max-width: 980px) {
+  .fr-grid > .fr {
+    grid-column: span 3;
+  }
+  .fr-grid > .fr:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .fr-grid > .fr,
+  .fr-grid > .fr:nth-child(n + 4) {
+    grid-column: 1 / -1;
+  }
+}

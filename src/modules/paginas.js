@@ -8,7 +8,11 @@ export function initCorrida() {
 /** As telas (.janela e .celular--mini) só rolam enquanto estão visíveis. */
 export function initRola({ reduceMotion = false } = {}) {
   if (reduceMotion) return;
-  const olho = new IntersectionObserver((vistos) => vistos.forEach((v) => v.target.classList.toggle('is-viva', v.isIntersecting)), { threshold: 0.3 });
+  const olho = new IntersectionObserver((vistos) => vistos.forEach((v) => {
+    v.target.classList.toggle('is-viva', v.isIntersecting);
+    // o vídeo do site só toca enquanto a tela está à vista
+    v.target.querySelectorAll('video').forEach((video) => (v.isIntersecting ? video.play().catch(() => {}) : video.pause()));
+  }), { threshold: 0.3 });
   document.querySelectorAll('.janela, .celular--mini').forEach((el) => olho.observe(el));
 }
 

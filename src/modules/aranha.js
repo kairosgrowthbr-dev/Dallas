@@ -16,7 +16,7 @@ import {
 const OURO = 0xf1d48c;
 const AZUL = 0x7caaff;
 const VERDE = 0x2dff7e; // neon
-const CORES = [OURO, AZUL, OURO, VERDE, AZUL, VERDE];
+const CORES = [OURO, AZUL, OURO, VERDE, AZUL];
 const INCLINA = 0.6; // o quanto a câmera olha de cima, em radianos
 
 function textura(tam, pinta) {
@@ -566,7 +566,7 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
   /* para onde ir agora: a coluna escolhida, o mouse, a rolagem ou a patrulha */
   function alvo() {
     const x0 = lugares[0].x;
-    const x1 = lugares[5].x;
+    const x1 = lugares[lugares.length - 1].x;
     const funda = lugares[0].z;
     if (t < presa) return { x: lugares[k].x, z: funda, pressa: 6 };
     if (mouse.tem) {
@@ -594,7 +594,8 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
     z += (a.z - z) * Math.min(1, dt * 6);
     parada = Math.abs(falta) < 0.06 && Math.abs(vel) < 0.3;
 
-    const nova = limite(Math.round(((x - lugares[0].x) / (lugares[5].x - lugares[0].x)) * 5), 0, 5);
+    const ultima = lugares.length - 1;
+    const nova = limite(Math.round(((x - lugares[0].x) / (lugares[ultima].x - lugares[0].x)) * ultima), 0, ultima);
     if (t >= presa && nova !== k) {
       saiu = k;
       k = nova;
@@ -732,10 +733,10 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
       return [r.left + r.width / 2 - base.left, r.bottom - base.top];
     });
     pontas = pes.map(([px, py]) => paraMundo(px, py, -0.9));
-    // seis paradas por igual: embaixo de cada coluna ou, no celular, de um lado ao outro
+    // paradas por igual, uma por coluna: embaixo de cada coluna ou, no celular, de um lado ao outro
     const de = W < 700 ? 92 : pes[0][0];
-    const ate = W < 700 ? W - 92 : pes[5][0];
-    lugares = pes.map((_, i) => paraMundo(de + ((ate - de) * i) / 5, piso0, null));
+    const ate = W < 700 ? W - 92 : pes[pes.length - 1][0];
+    lugares = pes.map((_, i) => paraMundo(de + ((ate - de) * i) / (pes.length - 1), piso0, null));
     tece(pes);
     x = lugares[k].x;
     z = lugares[k].z;

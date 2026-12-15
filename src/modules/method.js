@@ -5,7 +5,7 @@
  */
 
 // quanto cada passo fica na frente do palco, o bastante para a cena do celular acontecer
-const TEMPOS = [7600, 9500, 12500, 15000, 15000, 8000];
+const TEMPOS = [7600, 9500, 12500, 15000, 15000];
 
 export function initMethod(opts = {}) {
   const palco = initPalco(opts);
@@ -64,6 +64,7 @@ function initPalco({ reduceMotion = false }) {
   if (!palco) return null;
   const passos = [...palco.querySelectorAll('.palco__passos button')];
   const textos = [...palco.querySelectorAll('.palco__texto')];
+  const pedidos = [...palco.querySelectorAll('.palco__pedido')];
   const celulares = [...palco.querySelectorAll('.palco__cels .celular')];
   const total = passos.length;
 
@@ -72,7 +73,7 @@ function initPalco({ reduceMotion = false }) {
   let visto = false;
   const mostra = (k) => {
     atual = (k + total) % total;
-    [passos, textos].forEach((grupo) => grupo.forEach((el, j) => {
+    [passos, textos, pedidos].forEach((grupo) => grupo.forEach((el, j) => {
       el.classList.toggle('is-on', j === atual);
     }));
     celulares.forEach((el, j) => {
