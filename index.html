@@ -38,7 +38,7 @@
       // a tela de carregamento aparece uma vez por visita e quando a pessoa recarrega a página
       try {
         var recarregou = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
-        if (sessionStorage.getItem('dalas-intro') && !recarregou) document.documentElement.classList.add('no-intro');
+        if (sessionStorage.getItem('dalas-intro') && !recarregou && !/[?&]abertura=/.test(location.search)) document.documentElement.classList.add('no-intro');
       } catch (e) {}
     </script>
     <script type="application/ld+json">

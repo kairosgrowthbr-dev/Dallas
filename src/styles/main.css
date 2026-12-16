@@ -507,17 +507,7 @@ svg use {
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  translate: 0 115%;
-  transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.intro__ramos .is-on {
-  translate: 0 0;
-}
-
-.intro__ramos .is-out,
-.is-nome .intro__ramos span {
-  translate: 0 -115%;
+  opacity: 0;
 }
 
 .intro__name {
@@ -586,6 +576,72 @@ svg use {
 
 .is-simples .intro__ramos {
   display: none;
+}
+
+/* começo 1: o nome do serviço bate junto com a pena */
+.intro--1 .intro__ramos {
+  overflow: visible;
+  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+}
+.intro--1 .intro__ramos span {
+  scale: 2.4;
+  transition: opacity 0.1s, scale 0.26s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.intro--1 .intro__ramos .is-on {
+  opacity: 1;
+  scale: 1;
+}
+.intro--1 .intro__ramos .is-out,
+.intro--1.intro .is-nome .intro__ramos span {
+  opacity: 0;
+  scale: 0.7;
+}
+
+/* começo 2: só a luz desenhando */
+.intro--2 .intro__ramos {
+  display: none;
+}
+
+/* começo 3: os serviços enormes no meio da tela, letra por letra */
+.intro--3 .intro__ramos {
+  position: fixed;
+  inset: 0;
+  place-content: center;
+  overflow: visible;
+  padding: 0;
+  font-size: min(15vw, 13rem);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+.intro--3 .intro__ramos span {
+  place-self: center;
+  background: none;
+  color: var(--gold-2);
+  white-space: nowrap;
+  transition: scale 0.3s linear, opacity 0.08s;
+  scale: 0.92;
+}
+.intro--3 .intro__ramos i {
+  font-style: normal;
+  opacity: 0;
+}
+.intro--3 .intro__ramos .is-on {
+  opacity: 1;
+  scale: 1.04;
+}
+.intro--3 .intro__ramos .is-on i {
+  opacity: 1;
+  text-shadow:
+    0 0 18px rgba(241, 220, 166, 0.85),
+    0 0 60px rgba(214, 180, 106, 0.55),
+    0 0 110px rgba(63, 125, 255, 0.5);
+  transition: opacity 0.05s calc(var(--i) * 18ms);
+}
+.intro--3 .intro__ramos .is-out,
+.intro--3.intro .is-nome .intro__ramos span {
+  opacity: 0;
+  scale: 1.5;
+  transition: scale 0.2s ease-in, opacity 0.14s;
 }
 
 /* a batida leva o nome embora */
