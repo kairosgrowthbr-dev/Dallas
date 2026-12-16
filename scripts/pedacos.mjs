@@ -22,7 +22,7 @@ export function pedacos() {
         return html.replace(/<!-- pedaco:(\w+) -->/g, (_, nome) => {
           const parte = inicial.match(PARTES[nome]);
           if (!parte) throw new Error(`pedaço "${nome}" não encontrado no index.html`);
-          return parte[0].replace(/(src|poster)="\.\//g, '$1="/').replace(/href="\.\//g, 'href="../');
+          return parte[0].replace(/(src|poster|data-poster)="\.\//g, '$1="/').replace(/href="\.\//g, 'href="../');
         });
       },
     },

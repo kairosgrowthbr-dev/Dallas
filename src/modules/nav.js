@@ -31,8 +31,9 @@ export function initNav() {
       const claro = !!atras && !atras.closest('[data-escuro]');
       nav.classList.toggle('is-claro', claro);
     };
+    // olhar o que está atrás custa caro no meio da rolagem: dez vezes por segundo chega
     const agenda = () => {
-      pedido ||= requestAnimationFrame(clareia);
+      pedido ||= setTimeout(clareia, 100);
     };
     clareia();
     window.addEventListener('scroll', agenda, { passive: true });

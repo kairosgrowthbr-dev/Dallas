@@ -39,13 +39,15 @@ export function buildLanguagePages(outDir) {
     const dict = JSON.parse(readFileSync(resolve('src/i18n', `${code}.json`), 'utf8'));
     let html = translate(base, dict);
     // caminhos relativos: a página fica uma pasta abaixo
-    html = html.replace(/\b(href|src|poster|content|srcset|data-video)="\.\//g, '$1="../');
+    html = html.replace(/\b(href|src|poster|content|srcset|data-video|data-poster)="\.\//g, '$1="../');
     html = html.replace(/<html lang="[^"]*"/, `<html lang="${meta.html}"`);
     html = html.replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${SITE}${code}/"`);
     html = html.replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${SITE}${code}/"`);
     html = html.replace(/<meta property="og:locale" content="[^"]*"/, `<meta property="og:locale" content="${meta.locale}"`);
     // seletor: o idioma atual fica marcado
     html = html.replace(/(<a[^>]*data-lang=")(pt|en|es)("[^>]*?)( aria-current="true")?>/g, (m, a, l, b) => `${a}${l}${b}${l === code ? ' aria-current="true"' : ''}>`);
+    // os textos que o JavaScript monta vão junto só na página do idioma (src/i18n.js)
+    html = html.replace('</head>', () => `<script type="application/json" id="dicionario">${JSON.stringify(dict).replace(/</g, '\\u003c')}</script></head>`);
     mkdirSync(resolve(outDir, code), { recursive: true });
     writeFileSync(resolve(outDir, code, 'index.html'), html);
   }

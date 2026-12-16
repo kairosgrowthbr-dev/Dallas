@@ -1,12 +1,13 @@
 import { t } from '../i18n.js';
 import { initOuro } from './ouro.js';
+import { quandoPerto } from './perto.js';
 
 /**
  * "Quem já fechou com a gente": um cartão de vídeo por cliente, a Sigemec no meio, e o fundo dourado de ouro.js.
  * Cartão com data-video preenchido toca sem som enquanto está na tela e abre grande, com som, ao tocar.
  * [data-open="id"] abre a janela com o que foi criado para o cliente.
  */
-export function initVitrine({ reduceMotion = false } = {}) {
+export function initVitrine({ reduceMotion = false, lowPower = false } = {}) {
   const root = document.getElementById('depoimentos');
   if (!root) return;
   const videoDialog = root.querySelector('#video-dialog');
@@ -50,5 +51,5 @@ export function initVitrine({ reduceMotion = false } = {}) {
       if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();
     });
   });
-  initOuro(root, { reduceMotion });
+  quandoPerto(root, () => initOuro(root, { reduceMotion, lowPower }), 700);
 }

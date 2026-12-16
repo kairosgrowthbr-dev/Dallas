@@ -435,16 +435,31 @@ svg use {
   overflow: hidden;
   background: radial-gradient(60% 60% at 50% 41%, #0b1638 0%, #040919 100%);
   /* se o código da página não chegar, a tela sai sozinha */
-  animation: intro-sai 0.5s 8s forwards;
+  animation: intro-sai 0.5s 5s forwards;
 }
 
 .intro.is-vivo {
   animation: none;
 }
 
-/* a asa abre um buraco no desenho: o fundo não pode tampar o site */
-.intro.is-gl {
-  background: none;
+.no-intro .intro {
+  display: none;
+}
+
+.intro__marca {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: min(54vh, 96vw, 520px);
+  margin: auto;
+  animation: marca-entra 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes marca-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 }
 
 @keyframes intro-sai {
@@ -454,105 +469,15 @@ svg use {
   }
 }
 
-.no-intro .intro {
-  display: none;
-}
-
-.intro__tela {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.intro__mark {
-  position: absolute;
-  left: 50%;
-  top: 41%;
-  width: auto;
-  height: min(50vh, 92vw);
-  translate: -50% -50%;
+/* a marca cresce um pouco e a tela some: por baixo, o site já está no lugar */
+.intro.is-saindo {
   opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease-out;
 }
-
-.intro__texto {
-  position: absolute;
-  inset: 70% 0 auto;
-  display: grid;
-  justify-items: center;
-  text-align: center;
-}
-
-.intro__name {
-  display: flex;
-  gap: 0.32em;
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: clamp(2.5rem, 5vw, 4.2rem);
-  line-height: 1.15;
-  color: #fff;
-}
-
-.intro__name span {
-  opacity: 0;
-  translate: 0 0.5em;
-  transition: opacity 0.4s, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.intro__name span:nth-child(2) {
-  transition-delay: 0.05s;
-}
-.intro__name span:nth-child(3) {
-  transition-delay: 0.1s;
-}
-.intro__name span:nth-child(4) {
-  transition-delay: 0.15s;
-}
-.intro__name span:nth-child(5) {
-  transition-delay: 0.2s;
-}
-
-.intro__sub {
-  margin-top: 12px;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.62em;
-  text-indent: 0.62em;
-  text-transform: uppercase;
-  color: var(--fog-200);
-  opacity: 0;
-  transition: opacity 0.4s 0.2s;
-}
-
-.intro__sub i {
-  width: 44px;
-  height: 1px;
-  background: var(--gold);
-}
-
-.is-nome .intro__name span,
-.is-nome .intro__sub,
-.is-simples .intro__mark,
-.is-simples .intro__name span,
-.is-simples .intro__sub {
-  opacity: 1;
-  translate: 0 0;
-}
-
-.is-simples .intro__mark {
-  translate: -50% -50%;
-  transition: opacity 0.5s;
-}
-
-/* a batida leva o nome embora */
-.intro__texto.is-fora {
-  opacity: 0;
-  scale: 1.25;
-  filter: blur(6px);
-  transition: opacity 0.28s, scale 0.4s ease-in, filter 0.28s;
+.is-saindo .intro__marca {
+  transform: scale(1.14);
+  transition: transform 0.42s cubic-bezier(0.4, 0, 0.8, 0.6);
 }
 
 /* ---------- navegação ---------- */
@@ -2666,7 +2591,6 @@ svg use {
     inset: -8%;
     width: 116%;
     height: 116%;
-    filter: blur(44px) saturate(1.4);
     opacity: 0.85;
   }
   .hero__veil {
@@ -2802,5 +2726,36 @@ svg use {
   .claro::before,
   .claro::after {
     animation: none;
+  }
+}
+
+/* ---------- leveza ---------- */
+/* seção fora da tela: as animações dela esperam (src/modules/perto.js) */
+.esta-longe,
+.esta-longe *,
+.esta-longe *::before,
+.esta-longe *::after {
+  animation-play-state: paused !important;
+}
+@media (max-width: 900px) {
+  /* desfocar enquanto anima pesa no celular: aqui só aparece e sobe */
+  .hero-fade {
+    filter: none;
+  }
+  .is-ready .hero-fade {
+    animation-name: hero-fade-leve;
+  }
+  .rot i.is-on {
+    animation-iteration-count: 1;
+  }
+}
+@keyframes hero-fade-leve {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

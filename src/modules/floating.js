@@ -57,6 +57,10 @@ export function initFloating({ reduceMotion = false } = {}) {
     let pedido = 0;
     const confere = () => {
       pedido = 0;
+      if (window.scrollY > window.innerHeight * 1.5) {
+        wa.classList.remove('is-fora'); // os botões já ficaram para trás
+        return;
+      }
       const a = acoes.getBoundingClientRect();
       const b = wa.getBoundingClientRect();
       wa.classList.toggle('is-fora', a.left < b.right && a.right > b.left && a.top < b.bottom + 8 && a.bottom > b.top - 8);

@@ -28,11 +28,12 @@
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="preload" href="./fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./images/brand/abertura.webp" as="image" type="image/webp" fetchpriority="high" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500..800&family=Great+Vibes&family=Grand+Hotel&family=Cinzel:wght@500;600;700&family=JetBrains+Mono:wght@400&display=swap"
-      rel="stylesheet"
+      rel="stylesheet" media="print" onload="this.media='all'"
     />
     <script>
       // a tela de carregamento aparece uma vez por visita e quando a pessoa recarrega a página
@@ -60,10 +61,10 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="./assets/inicio-Co5tFvPv.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/rolagem-DggBc5tJ.js">
-    <link rel="modulepreload" crossorigin href="./assets/apps-CBXxYkMF.js">
-    <link rel="stylesheet" crossorigin href="./assets/rolagem-BjCVAvcF.css">
+    <script type="module" crossorigin src="./assets/inicio-YmHBCxQO.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/rolagem-CoUDbXcr.js">
+    <link rel="modulepreload" crossorigin href="./assets/apps-DbLwNlBd.js">
+    <link rel="stylesheet" crossorigin href="./assets/rolagem-CQp7Q3wO.css">
     <link rel="stylesheet" crossorigin href="./assets/inicio-DHW67QbD.css">
   </head>
   <body>
@@ -116,12 +117,7 @@
 
     <!-- abertura -->
     <div class="intro" id="intro" data-escuro aria-hidden="true">
-      <canvas class="intro__tela"></canvas>
-      <img class="intro__mark" src="./images/brand/wing.webp" alt="" width="516" height="640" fetchpriority="high" />
-      <div class="intro__texto">
-        <p class="intro__name"><span>D</span><span>A</span><span>L</span><span>A</span><span>S</span></p>
-        <p class="intro__sub"><i></i>Marketing<i></i></p>
-      </div>
+      <img class="intro__marca" src="./images/brand/abertura.webp" alt="" width="720" height="860" fetchpriority="high" />
     </div>
 
     <!-- navegação -->
@@ -152,12 +148,12 @@
     <main id="conteudo">
       <!-- ================= HERO: A MARCA E O MAPA ================= -->
       <section class="hero is-topo" id="top" data-escuro aria-label="Abertura">
-        <canvas class="hero__luz" id="hero-luz" width="32" height="18" aria-hidden="true"></canvas>
+        <canvas class="hero__luz" id="hero-luz" width="36" height="54" aria-hidden="true"></canvas>
         <div class="hero__veil" aria-hidden="true"></div>
         <!-- VÍDEO DE ABERTURA: para trocar, substitua os arquivos em public/media/inicio/ e refaça
              os tempos das cenas em src/modules/abertura.js -->
         <div class="hero__tela" id="hero-tela">
-          <video class="hero__video" id="hero-video" muted loop playsinline preload="auto" poster="./media/inicio/abertura.webp" aria-label="Vídeo de apresentação do Grupo Kairos">
+          <video class="hero__video" id="hero-video" muted loop playsinline preload="metadata" poster="./media/inicio/abertura.webp" aria-label="Vídeo de apresentação do Grupo Kairos">
             <source src="./media/inicio/abertura-celular.mp4" type="video/mp4" media="(max-width: 900px)" />
             <source src="./media/inicio/abertura.mp4" type="video/mp4" />
           </video>
@@ -306,7 +302,7 @@
             </li>
             <li class="site site--real-drip" data-tom="#eadff5" data-luz="#8a3fd1" data-tempo="8000">
               <div class="site__cena">
-                <div class="site__pc"><div class="site__tela"><video src="./media/vitrine/real-drip.mp4" poster="./images/vitrine/real-drip.webp" width="1040" height="650" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div>
+                <div class="site__pc"><div class="site__tela"><video src="./media/vitrine/real-drip.mp4" data-poster="./images/vitrine/real-drip.webp" width="1040" height="650" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div>
               </div>
               <div class="site__nome"><div><h3>Real Drip</h3><p>Loja de tênis e streetwear</p></div><a class="btn btn--azul btn--sm site__abrir" href="./#diagnostico" data-diag>Quero um site assim<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a></div>
             </li>
@@ -320,13 +316,13 @@
             </li>
             <li class="site site--black-dragon" data-tom="#e4e6ea" data-luz="#5b6270" data-tempo="8000">
               <div class="site__cena">
-                <div class="site__pc"><div class="site__tela"><video src="./media/vitrine/black-dragon.mp4" poster="./images/vitrine/black-dragon.webp" width="1040" height="650" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div>
+                <div class="site__pc"><div class="site__tela"><video src="./media/vitrine/black-dragon.mp4" data-poster="./images/vitrine/black-dragon.webp" width="1040" height="650" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div>
               </div>
               <div class="site__nome"><div><h3>Black Dragon Suplementos</h3><p>Loja de suplementos com atendimento no WhatsApp</p></div><a class="btn btn--azul btn--sm site__abrir" href="./#diagnostico" data-diag>Quero um site assim<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a></div>
             </li>
             <li class="site site--sigemec" data-tom="#f6ecd3" data-luz="#c8921a" data-tempo="8000">
               <div class="site__cena">
-                <div class="site__pc"><div class="site__tela"><video src="./media/vitrine/sigemec.mp4" poster="./images/vitrine/sigemec.webp" width="1040" height="650" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div>
+                <div class="site__pc"><div class="site__tela"><video src="./media/vitrine/sigemec.mp4" data-poster="./images/vitrine/sigemec.webp" width="1040" height="650" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div></div>
               </div>
               <div class="site__nome"><div><h3>Sigemec</h3><p>Site institucional e aplicativo</p></div><a class="btn btn--azul btn--sm site__abrir" href="./#diagnostico" data-diag>Quero um site assim<span class="btn__dot"><svg aria-hidden="true"><use href="#i-ur" /></svg></span></a></div>
             </li>
@@ -354,36 +350,36 @@
         <div class="clients__view">
           <div class="clients__track">
             <ul class="clients__group">
-              <li><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="Sigemec Group" decoding="async" /></li>
-              <li><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="Cheiro de Canela Bistrot" decoding="async" /></li>
-              <li><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="Black Dragon Suplementos" decoding="async" /></li>
-              <li><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="L’Essence Perfumaria" decoding="async" /></li>
-              <li><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="Central de Negócios" decoding="async" /></li>
-              <li><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="Corpo &amp; Mente dos Sonhos" decoding="async" /></li>
-              <li><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="BK Financeiro Controladoria" decoding="async" /></li>
-              <li aria-hidden="true"><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="" decoding="async" /></li>
+              <li><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="Sigemec Group" loading="lazy" decoding="async" /></li>
+              <li><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="Cheiro de Canela Bistrot" loading="lazy" decoding="async" /></li>
+              <li><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="Black Dragon Suplementos" loading="lazy" decoding="async" /></li>
+              <li><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="L’Essence Perfumaria" loading="lazy" decoding="async" /></li>
+              <li><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="Central de Negócios" loading="lazy" decoding="async" /></li>
+              <li><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="Corpo &amp; Mente dos Sonhos" loading="lazy" decoding="async" /></li>
+              <li><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="BK Financeiro Controladoria" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="" loading="lazy" decoding="async" /></li>
             </ul>
             <ul class="clients__group" aria-hidden="true">
-              <li aria-hidden="true"><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="" decoding="async" /></li>
-              <li aria-hidden="true"><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="" decoding="async" /></li>
+              <li aria-hidden="true"><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img src="./images/clientes/sigemec-claro.svg" width="457" height="120" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/cheiro-de-canela.webp" width="256" height="256" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img src="./images/clientes/black-dragon-claro.webp" width="900" height="237" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/lessence-claro.webp" width="362" height="360" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="central" src="./images/clientes/central-claro.webp" width="560" height="460" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="selo" src="./images/clientes/corpo-mente-claro.webp" width="364" height="360" alt="" loading="lazy" decoding="async" /></li>
+              <li aria-hidden="true"><img class="central" src="./images/clientes/bk-claro.webp" width="565" height="320" alt="" loading="lazy" decoding="async" /></li>
             </ul>
           </div>
         </div>
@@ -553,7 +549,7 @@
         <div class="final__dial" aria-hidden="true">
           <svg class="final__ring final__ring--a" id="dial-a" viewBox="0 0 1000 1000"></svg>
           <svg class="final__ring final__ring--b" id="dial-b" viewBox="0 0 1000 1000"></svg>
-          <img class="final__mark" src="./images/brand/wing-outline.png" alt="" width="588" height="730" />
+          <img class="final__mark" src="./images/brand/wing-outline.png" alt="" loading="lazy" width="588" height="730" />
         </div>
         <div class="final__in">
           <h2 class="final__title" data-split>Sua próxima venda <b>começa agora.</b></h2>

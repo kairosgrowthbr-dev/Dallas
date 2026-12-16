@@ -11,7 +11,7 @@ const FITAS = [
   { y: 0.87, inclina: -0.16, amp: 60, abre: 170, onda: 1.3, vel: 0.85, fase: 4.2 },
 ];
 
-export function initOuro(secao, { reduceMotion = false } = {}) {
+export function initOuro(secao, { reduceMotion = false, lowPower = false } = {}) {
   const tela = secao.querySelector('#provas-ouro');
   const c = tela.getContext('2d');
   const brilho = desenhaBrilho();
@@ -166,12 +166,14 @@ export function initOuro(secao, { reduceMotion = false } = {}) {
 
   let visto = false;
   let antes = 0;
+  const intervalo = lowPower ? 30 : 0; // no celular, 30 desenhos por segundo bastam para as fitas
   const quadro = (agora) => {
     if (!visto) return;
+    requestAnimationFrame(quadro);
+    if (agora - antes < intervalo) return;
     const dt = Math.max(0, Math.min(0.05, (agora - antes) / 1000));
     antes = agora;
     desenha(dt);
-    requestAnimationFrame(quadro);
   };
   new IntersectionObserver(([e]) => {
     const era = visto;

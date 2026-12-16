@@ -3,6 +3,8 @@
  * flutuando em volta; os outros esperam dos lados, em perspectiva, e a fila passa sozinha.
  * Setas, nomes, teclado, arrastar ou tocar num site do lado também trocam.
  */
+import { quandoPerto } from './perto.js';
+
 const TEMPO = 2800; // cada site fica quase 3 segundos na frente (o mesmo tempo da rolagem em claro.css)
 // quem tem vídeo (data-tempo no <li>) fica mais tempo: o vídeo segue de onde parou na vez anterior
 
@@ -19,6 +21,10 @@ export function initObras({ reduceMotion = false } = {}) {
   let passou = 0;
   let antes = 0;
   let arrastou = false;
+  // a imagem de espera dos vídeos só é baixada quando a vitrine está chegando
+  quandoPerto(palco, () => palco.querySelectorAll('[data-poster]').forEach((v) => {
+    v.poster = v.dataset.poster;
+  }), 1200);
   const tempoDe = () => Number(sites[atual].dataset.tempo) || TEMPO;
 
   // o vídeo do site da frente toca; os outros (e tudo fora da tela) ficam parados
@@ -30,6 +36,7 @@ export function initObras({ reduceMotion = false } = {}) {
   });
 
   const mostra = (k) => {
+    nomes[atual].style.removeProperty('--passou');
     atual = (k + n) % n;
     passou = 0;
     sites.forEach((el, i) => {
@@ -101,7 +108,7 @@ export function initObras({ reduceMotion = false } = {}) {
     if (!visto) return;
     if (!parado) passou += Math.min(1000, agora - antes); // pelo relógio: em aparelho lento o tempo é o mesmo
     antes = agora;
-    secao.style.setProperty('--passou', (passou / tempoDe()).toFixed(3));
+    nomes[atual].style.setProperty('--passou', (passou / tempoDe()).toFixed(3));
     if (passou > tempoDe()) mostra(atual + 1);
     requestAnimationFrame(quadro);
   };

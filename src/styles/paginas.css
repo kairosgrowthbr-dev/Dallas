@@ -548,6 +548,22 @@ body {
     width: 90%;
   }
 }
+/* celular bem estreito: a marca e o botão cabem lado a lado */
+@media (max-width: 360px) {
+  .topo {
+    gap: 8px;
+  }
+  .topo .nav__brand {
+    gap: 8px;
+  }
+  .topo .brand-word {
+    font-size: 17px;
+  }
+  .topo__links .btn {
+    padding-inline: 14px;
+    font-size: 13px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .corrida ul {
     animation: none;

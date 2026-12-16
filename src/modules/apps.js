@@ -102,13 +102,13 @@ const AVISOS = [
 
 const TELAS = {
   insta: () => post('dalasmarketing', ['apps/anuncio-canela.webp', 'apps/anuncio-voar.webp'], 'Enviar mensagem', 'Seu negócio na Serra Gaúcha está prestes a ganhar asas.'),
-  site: () => `${status('13:59')}${navegador('dalasmarketing.com.br')}<div class="app__rola"><img src="${img('apps/dalas-celular.webp')}" alt="" /></div>`,
+  site: () => `${status('13:59')}${navegador('dalasmarketing.com.br')}<div class="app__rola"><img src="${img('apps/dalas-celular.webp')}" alt="" loading="lazy" /></div>`,
   zap: () => chat('zap'),
   direct: () => chat('direct'),
   ia: () => chat('ia'),
   funil: () => `
     <div class="etapa etapa--ig">${post('nordicacafe', ['vitrine/nordica-a.webp'], 'Comprar agora', 'Torrado na terça, na sua xícara na sexta.')}</div>
-    <div class="etapa">${status('13:59')}${navegador('nordicacafe.com.br')}<div class="app__rola"><img src="${img('vitrine/nordica-celular.webp')}" alt="" /></div></div>
+    <div class="etapa">${status('13:59')}${navegador('nordicacafe.com.br')}<div class="app__rola"><img src="${img('vitrine/nordica-celular.webp')}" alt="" loading="lazy" /></div></div>
     <div class="etapa etapa--zap">${status('14:01')}<div class="chat__topo">${I.volta}<img src="${img('vitrine/nordica-a.webp')}" alt="" /><div><b>Nórdica Café</b><small>online</small></div>${I.video}${I.fone}</div>
       <div class="chat__falas">${balao('eu', t('Quero o Mantiqueira de Minas, 250 g.'), '14:01')}${balao('ele', t('Ótima escolha! Segue o link para pagar.'), '14:01')}${balao('eu', t('Paguei!'), '14:02')}</div></div>
     <div class="etapa etapa--pago">${status('14:02')}<i>${I.certo}</i><b>${t('Compra aprovada')}</b><p>Mantiqueira de Minas, 250 g</p><strong>R$ 52,00</strong><small>${t('Chega na sua casa na sexta.')}</small></div>

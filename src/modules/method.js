@@ -12,7 +12,7 @@ export function initMethod(opts = {}) {
   initMapa(opts, palco);
 }
 
-function initMapa({ reduceMotion = false, lowPower = false }, palco) {
+function initMapa({ reduceMotion = false, lowPower = false, entrou = Promise.resolve() }, palco) {
   const mapa = document.getElementById('mapa');
   if (!mapa) return;
   const metas = [...mapa.querySelectorAll('.meta')];
@@ -43,7 +43,7 @@ function initMapa({ reduceMotion = false, lowPower = false }, palco) {
     perto.disconnect();
     try {
       const { criaAranha } = await import('./aranha.js');
-      aranha = criaAranha({ caixa: mapa, tela: mapa.querySelector('canvas'), colunas: metas, chao: mapa.querySelector('.mapa__chao'), aoPassar: marca, reduceMotion, leve: lowPower });
+      aranha = await criaAranha({ caixa: mapa, tela: mapa.querySelector('canvas'), colunas: metas, chao: mapa.querySelector('.mapa__chao'), aoPassar: marca, reduceMotion, leve: lowPower });
       mapa.classList.add('is-3d');
       aranha.liga(visto);
     } catch (erro) {
@@ -51,7 +51,8 @@ function initMapa({ reduceMotion = false, lowPower = false }, palco) {
       console.warn('Aranha em 3D indisponível:', erro.message);
     }
   }, { rootMargin: '1600px' }); // cedo, para não engasgar na chegada
-  perto.observe(mapa);
+  // no celular ela fica logo abaixo do topo: espera o site entrar e assentar antes de montar
+  entrou.then(() => setTimeout(() => perto.observe(mapa), 1400));
   new IntersectionObserver(([e]) => {
     visto = e.isIntersecting;
     aranha?.liga(visto);

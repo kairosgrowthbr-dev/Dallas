@@ -59,18 +59,42 @@ export function initAbertura({ reduceMotion = false, lowPower = false } = {}) {
     palavras[n].classList.add('is-on');
   };
 
+  // a luz só aparece no celular; no computador o vídeo já ocupa a tela toda. O desfoque é feito
+  // encolhendo o quadro até poucos pontos e esticando de volta: um filtro de desfoque na tela
+  // inteira, refeito a cada quadro do vídeo, travava o iPhone na entrada
+  const mini = [[32, 18], [5, 7], [12, 18]].map(([w, h]) => {
+    const c = document.createElement('canvas');
+    c.width = w;
+    c.height = h;
+    const x = c.getContext('2d');
+    x.imageSmoothingQuality = 'high';
+    return x;
+  });
+  luz.imageSmoothingQuality = 'high';
+  let acesa = false;
   const ilumina = () => {
-    // a luz só aparece no celular; no computador o vídeo já ocupa a tela toda
-    if (video.readyState > 1 && tecido.offsetParent) luz.drawImage(video, 0, 0, 32, 18);
+    if (video.readyState < 2 || !tecido.offsetParent) return;
+    let de = video;
+    for (const x of mini) {
+      x.drawImage(de, 0, 0, x.canvas.width, x.canvas.height);
+      de = x.canvas;
+    }
+    // cada quadro entra por cima do anterior aos poucos, sem degraus
+    luz.globalAlpha = acesa ? 0.45 : 1;
+    luz.drawImage(de, 0, 0, tecido.width, tecido.height);
+    luz.globalAlpha = 1;
+    acesa = true;
   };
 
   let querSom = true; // vira falso quando a pessoa desliga o som pelo botão
+  // celular nunca deixa começar com som: tentar e ser recusado só atrasa o vídeo
+  const podeSom = () => !matchMedia('(pointer: coarse)').matches || navigator.userActivation?.hasBeenActive !== false;
   const mudo = (sim) => {
     video.muted = sim;
     som.setAttribute('aria-pressed', String(!sim));
   };
   const toca = async () => {
-    mudo(!querSom);
+    mudo(!querSom || !podeSom());
     try {
       await video.play();
     } catch (e) {

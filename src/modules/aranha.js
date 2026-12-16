@@ -258,10 +258,14 @@ function criaRaio(cor, largura) {
   };
 }
 
-export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion = false, leve = false }) {
+/** Devolve a vez ao navegador: montada em pedaços, a aranha não segura a rolagem. */
+const folga = () => new Promise((segue) => requestAnimationFrame(() => setTimeout(segue)));
+
+export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion = false, leve = false }) {
   const render = new WebGLRenderer({ canvas: tela, alpha: true, antialias: true });
   // o pelo é fino: em tela comum desenha em dobro para não serrilhar
-  render.setPixelRatio(leve ? Math.min(window.devicePixelRatio || 1, 2) : 2);
+  let nitidez = leve ? Math.min(window.devicePixelRatio || 1, 1.75) : 2;
+  render.setPixelRatio(nitidez);
   render.shadowMap.enabled = true;
   render.shadowMap.type = PCFShadowMap;
   const cena = new Scene();
@@ -273,8 +277,8 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
   // só para a sombra: o pelo tem a própria luz
   const sol = new DirectionalLight(0xffffff, 1);
   sol.castShadow = true;
-  sol.shadow.mapSize.set(1024, 1024);
-  sol.shadow.radius = 9;
+  sol.shadow.mapSize.setScalar(leve ? 512 : 1024);
+  sol.shadow.radius = leve ? 4.5 : 9;
   sol.shadow.bias = -0.002;
   Object.assign(sol.shadow.camera, { left: -2.4, right: 2.4, top: 2.4, bottom: -2.4, near: 0.5, far: 14 });
   cena.add(sol, sol.target);
@@ -287,6 +291,8 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
   clarao.position.y = -0.01;
   clarao.scale.setScalar(6);
   cena.add(clarao);
+
+  await folga();
 
   /* ---------- o corpo ---------- */
   const CAMADAS = leve ? 11 : 18;
@@ -316,10 +322,12 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
     else q[0] *= 1 + q[2] * 0.35;
   });
   peca('cabeca', gCabeca, { comprimento: 0.05, penteia: [0, -0.1, -0.8] }, [0, 0, 0], cabeca);
+  await folga();
   const gAbdome = bola(0.33, 0.29, 0.46, 0.95, (q) => {
     q[0] *= 1 - Math.max(0, -q[2]) * 0.5;
   });
   const abdome = peca('abdome', gAbdome, { comprimento: 0.065, densidade: 56, penteia: [0, -0.3, -0.9] }, [0, 0.12, -0.72], corpo);
+  await folga();
   const gPresa = bola(0.085, 0.15, 0.08);
   [-1, 1].forEach((l) => {
     peca('presa', gPresa, { comprimento: 0.035, densidade: 80, penteia: [0, -0.9, 0.1] }, [l * 0.092, -0.215, 0.3], cabeca).rotation.z = l * 0.06;
@@ -338,6 +346,7 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
     cabeca.add(g);
     return g;
   });
+  await folga();
   // os olhos: vidro preto com o céu e a janela refletidos
   const vidro = new ShaderMaterial({
     vertexShader: `
@@ -374,6 +383,8 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
     cabeca.add(o);
   }));
 
+  await folga();
+
   /* ---------- as pernas ---------- */
   const COXA = 0.56;
   const CANELA = 0.58;
@@ -395,6 +406,8 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
       pe: new Vector3(), de: new Vector3(), para: new Vector3(), passo: 1,
     });
   }));
+
+  await folga();
 
   /* ---------- as luzes dela ---------- */
   const raiosPorCor = [AZUL, OURO, VERDE].map((c) => [criaRaio(c, 0.13), criaRaio(c, 0.11)]);
@@ -747,7 +760,22 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
     });
     desenha(0);
   }
+  // a placa de vídeo prepara tudo em segundo plano; sem isso a página trava no primeiro desenho
+  await folga();
+  await render.compileAsync(cena, camera).catch(() => {});
+  await folga();
+  // e o primeiro desenho é feito peça por peça, uma por quadro
+  const pecas = [];
+  cena.traverse((o) => {
+    if (o.isMesh || o.isSprite) pecas.push(o);
+  });
+  pecas.forEach((o) => o.layers.disable(0));
   mede();
+  for (let i = 0; i < pecas.length; i += 6) {
+    await folga();
+    pecas.slice(i, i + 6).forEach((o) => o.layers.enable(0));
+    render.render(cena, camera);
+  }
   new ResizeObserver(() => {
     if (caixa.clientWidth !== W || caixa.clientHeight !== H) mede();
   }).observe(caixa);
@@ -771,11 +799,26 @@ export function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion 
 
   let visto = false;
   let antes = 0;
+  let soma40 = 0;
+  let quantos = 0;
   const quadro = (agora) => {
     if (!visto) return;
-    const dt = Math.min(0.04, (agora - antes) / 1000);
+    const passou = agora - antes;
     antes = agora;
-    desenha(dt);
+    desenha(Math.min(0.04, passou / 1000));
+    // aparelho que não acompanha: desenha com menos pontos, até ficar liso
+    if (passou < 200) {
+      soma40 += passou;
+      quantos += 1;
+    }
+    if (quantos === 40) {
+      if (soma40 > 40 * 24 && nitidez > 1) {
+        nitidez = Math.max(1, nitidez - 0.35);
+        render.setPixelRatio(nitidez);
+      }
+      soma40 = 0;
+      quantos = 0;
+    }
     requestAnimationFrame(quadro);
   };
   return {
