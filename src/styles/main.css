@@ -2423,6 +2423,10 @@ svg use {
 .clients__group .central {
   height: 104px;
 }
+/* logos redondas: o nome fica dentro do círculo, então precisam de mais altura */
+.clients__group .selo {
+  height: 118px;
+}
 @keyframes clients-run {
   to {
     transform: translateX(-50%);
@@ -2452,6 +2456,9 @@ svg use {
   }
   .clients__group .central {
     height: 80px;
+  }
+  .clients__group .selo {
+    height: 92px;
   }
   .clients__group .alta {
     height: 48px;
