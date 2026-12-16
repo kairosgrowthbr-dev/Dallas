@@ -1,15 +1,15 @@
 /**
- * Tela de carregamento: a passagem para o site. A asa da Dalas aparece pronta, bate uma vez,
- * o vídeo do início surge dentro dela e a câmera atravessa a pena até o site tomar a tela.
+ * Tela de carregamento: a passagem para o site. A asa da Dalas já surge batendo, o vídeo do
+ * início aparece dentro dela e a câmera atravessa a pena até o site tomar a tela. Nada antes
+ * da batida: até o desenho ficar pronto, a tela é só o fundo azul.
  *
- * A asa é uma imagem no HTML (aparece antes de este código chegar); daqui em diante quem
- * desenha é a placa de vídeo, só com o necessário: um fundo, a asa e o sopro da batida.
+ * Quem desenha é a placa de vídeo, só com o necessário: um fundo, a asa e o sopro da batida.
+ * A imagem da asa no HTML serve de desenho para ela (e aparece parada onde não há placa).
  * Um toque, clique ou tecla adianta tudo. Aparece na primeira página da visita e quando a
  * pessoa recarrega; quem pediu menos movimento no aparelho entra direto no site.
  */
 
-const PARADA = 0.25; // segundos da asa parada antes de bater, contando de quando ela aparece
-const LIMITE = 2; // com internet lenta, a batida não espera o vídeo mais do que isto
+const LIMITE = 2; // se a imagem da asa não chegar nisto, o site entra sem a passagem bonita
 const BATE = 0.62;
 const VOO = 0.95; // a travessia
 
@@ -60,7 +60,7 @@ void main() {
 const ASA_F = `
 precision highp float;
 uniform sampler2D uImg, uRecorte;
-uniform float uModo, uJanela, uBrilho, uContorno;
+uniform float uModo, uJanela, uBrilho, uContorno, uSurge;
 varying vec2 vUv; varying float vD;
 void main() {
   vec4 t = texture2D(uImg, vUv);
@@ -71,7 +71,7 @@ void main() {
   if (uModo < 1.5) {
     float faixa = (vUv.x + vUv.y) * 0.5;
     vec3 c = t.rgb + t.a * ouro * exp(-pow((faixa - uBrilho) * 9.0, 2.0)) * 0.85;
-    gl_FragColor = vec4(c, t.a) * (1.0 - aberto);
+    gl_FragColor = vec4(c, t.a) * (1.0 - aberto) * uSurge;
     return;
   }
   float borda = 4.0 * r * (1.0 - r);
@@ -303,22 +303,17 @@ export function runIntro({ reduceMotion, lowPower }) {
     addEventListener('pointerdown', adianta, { signal });
     addEventListener('keydown', adianta, { signal });
 
-    /* há quanto tempo a asa está na tela: conta desde antes de este código chegar */
-    const chegou = performance.getEntriesByName(img.currentSrc)[0]?.responseEnd || performance.now();
-    const pintou = performance.getEntriesByName('first-contentful-paint')[0]?.startTime || performance.now();
-    const apareceu = Math.max(chegou, pintou);
-    const naTela = () => (performance.now() - apareceu) / 1000;
-
     /* aparelho sem placa de vídeo: a asa parada e uma passagem curta */
     const simples = () => {
+      intro.classList.add('is-simples');
       setTimeout(() => {
         pronto();
         abre();
         intro.animate({ opacity: [1, 0] }, { duration: 450, fill: 'forwards' }).onfinish = fim;
-      }, Math.max(0, PARADA - naTela()) * 1000);
+      }, 600);
     };
 
-    const comeca = async () => {
+    const comeca = () => {
       let desenha;
       try {
         gl = tela.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -344,13 +339,10 @@ export function runIntro({ reduceMotion, lowPower }) {
         v.uCentro = [0, 0];
         zoomFinal = (Math.hypot(w, h) * 1.3) / (v.uAltura * 0.14);
       };
-      // a asa termina de surgir antes de trocar de mãos
-      await Promise.all(img.getAnimations().map((a) => a.finished)).catch(() => {});
-      if (saiu) return;
       mede();
       addEventListener('resize', mede, { signal });
 
-      let t = 0; // desde a troca
+      let t = 0; // desde a primeira pintura
       let b = 0; // a batida, de 0 a 1 (e segue contando)
       let ultimo = performance.now();
       let abriuJa = false;
@@ -370,9 +362,7 @@ export function runIntro({ reduceMotion, lowPower }) {
           nitidez = 1;
           mede();
         }
-        const tempo = naTela();
-        const videoPronto = !video || video.readyState > 2 || tempo > LIMITE;
-        if (b > 0 || pressa || (tempo > PARADA && videoPronto)) b += dt / BATE;
+        b += (dt / BATE) * (pressa ? 3 : 1); // um toque adianta
 
         const voo = prende(((b - 0.62) * BATE) / VOO);
         // recolhe, bate com força e volta
@@ -384,6 +374,7 @@ export function runIntro({ reduceMotion, lowPower }) {
         desenha({
           ...v,
           uT: t,
+          uSurge: prende(t / 0.12),
           uBate: bate + Math.sin(t * 2.4) * 0.04 * (1 - voo),
           uBrilho: -0.3 + 1.7 * prende(t / 0.75),
           uJanela: janela,

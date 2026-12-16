@@ -450,10 +450,6 @@ svg use {
 .intro.is-gl {
   background: none;
 }
-.is-gl .intro__mark {
-  visibility: hidden;
-}
-
 @keyframes intro-sai {
   to {
     opacity: 0;
@@ -468,7 +464,7 @@ svg use {
   height: 100%;
 }
 
-/* a asa já chega pronta; o tamanho e o lugar são os mesmos de mede(), em intro.js */
+/* só aparece onde não há placa de vídeo; tamanho e lugar são os mesmos de mede(), em intro.js */
 .intro__mark {
   --alto: min(50vh, 92vw);
   position: absolute;
@@ -477,12 +473,11 @@ svg use {
   width: auto;
   height: var(--alto);
   translate: -50% -50%;
-  animation: asa-chega 0.2s ease-out both;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-@keyframes asa-chega {
-  from {
-    opacity: 0;
-  }
+.is-simples .intro__mark {
+  opacity: 1;
 }
 
 /* ---------- navegação ---------- */
