@@ -40,24 +40,27 @@ initDiag(siteConfig, opts);
 initRolagem(opts);
 initFloating(opts);
 
-// o vídeo começa do zero quando a tela de carregamento sai
-const entrou = runIntro(opts);
-entrou.then(() => initAbertura(opts));
+// tudo que prepara a página acontece com a asa ainda parada, para nada disputar com o movimento dela
+const { abriu, acabou } = runIntro(opts);
+initReveals(opts);
+initObras(opts);
+initVitrine(opts);
+initApps(opts);
+initMethod({ ...opts, entrou: acabou });
+initFaq(opts);
 
-document.fonts.ready.then(() => {
-  initReveals(opts);
-  initObras(opts);
-  initVitrine(opts);
-  initApps(opts);
-  initMethod({ ...opts, entrou });
-  initFaq(opts);
-  ScrollTrigger.refresh();
-});
+// o vídeo começa do zero, já dentro da asa
+abriu.then(() => initAbertura(opts));
+
 // os fundos desenhados na placa de vídeo só nascem depois da entrada e quando estão chegando
-entrou.then(() => {
+acabou.then(() => {
   quandoPerto(document.getElementById('time'), () => initHalo(opts));
   quandoPerto(document.getElementById('contato'), () => initFinal(opts));
   descansaLonge(document.querySelectorAll('main > *'));
+  // as posições da página são medidas de novo com as letras e imagens no lugar;
+  // true: se a pessoa estiver rolando, espera ela parar
+  const remede = () => ScrollTrigger.refresh(true);
+  document.fonts.ready.then(remede);
+  if (document.readyState === 'complete') remede();
+  else window.addEventListener('load', remede);
 });
-// true: se a pessoa estiver rolando, espera ela parar
-window.addEventListener('load', () => ScrollTrigger.refresh(true));

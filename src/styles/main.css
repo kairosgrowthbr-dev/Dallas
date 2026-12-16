@@ -5,6 +5,12 @@
    ========================================================================== */
 
 /* fontes locais: funcionam sem internet */
+/* só as letras de DALAS, dentro do próprio arquivo: o nome da abertura não espera a internet */
+@font-face {
+  font-family: 'Cinzel Marca';
+  font-weight: 600;
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAQcAA8AAAAAB3QAAAPDAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgS4cKAZgP1NUQVQcAFQRCAqEAIMmCw4AATYCJAMYBCAFg2oHIBsFBsgEHvpvzj8rSdkbqXjowCLqoRo8BBEJNfVnXyYWnrjv/38/+S8AdzxKeGo/8q7bIksnVvRxD7e2BplOCLcMr7rAXahEAqzwfhmJAdW5BwShJCM757rc2Ic7lo0iB2od5q8oGepZMopfQFpKFRk/fzsCQ2Kz1HyyUfGq8a3xAbrL+AMvG/9OakamklYFClFJJMxWBaYUEkrYhBmoIpxw+RSCZsCSkYE8Itdj6pD3yPXAIk9EaiVZigXGXcK5HwrRFyWvlFeUl/IwOjXKy//vQy3Ky9IyHY4Wx6Vf5fuJWYcLfkAs03azamVf/zJJXl8QlGKzUh1UKdx5YscOqegU4cRFDdDBxAHjM+Nh40HjLuOWLgN6uYRkGEwkYHaIUyROAztvfqGJWZ3YLIP7EqoarkwTjtSGtbbVnTbNOjRwOuxaiwWrZNnrf9LhEW7p1OkUJp6KuN6/7eTZmy7OdNdbhva+8cam118XtT56yN+0+UEhZtSqlr3j45t9PuF1F2FnyiUbYs/9s0r+wMChvU+EHZ9umSXcYrNvz+tzTj0QVXvPG3Nef13s8T0bfebqVX/LpTfemPfUuLT51mzPvb7Ai+PjSUsxOQ9hcrYkxX4YS9cL+u7vhjfM9BOBQpv64ft70/f/kbGHpWc3WDXxqtBmHlj0zedTpr444XZt5uMj9jc5ct+SG9xN531N526oXdIlbA6nFu1wO6zak2Fjx8pGXXl7H8zb63W5KH0g6YFPhc3h1KI1p8Mmpgmbw6m5dqQsCE1y/ovlmakpVzZvylEl83KRMj9nmTNHzLLf9vCBPWGuQLlpw9BImMv6d3DNrHePaclR1ZXx7a8sLEoN+HHq7bveC3fHJSSUe+LYfeoG7+fXh332tom5v/kpypdU4rnWC7O8g+9kJKvG5//vM5UoL5+lRe5A3TckNc34/P8JppLz/xzM0q8ky88ZXytpJMoeEmWdVP6eDM3MKJNYwaQuoAwd0FhyE+2qRoUv8HaklQjgfq2MnRu1CqmsWVSrtSYctGvNBFCssZOO1SnJ9/JQHT0M0Ec/y6zmZYyxlGwS2FtL6WIJA4yxjKXE418NMEw8XpbQRwIVzMVFCQOMsoYehomjhh5GGKAYL8N046GHJZ0OeRlFJ5l4EuWBIJlDORUKX4qnGAir3t3HcobpYEkz43p5CV7GWA2eWhsxMSRaaDpu+ulB715cyRK8DBLoahosYvmeEKvdvBSdyP0J9jFQ+ehyOomnCy8jJFCOkwXUUILFPZRSTcIkEPXn4MI24xzJ6AA=) format('woff2');
+}
 @font-face {
   font-family: 'Manrope';
   font-style: normal;
@@ -446,20 +452,12 @@ svg use {
   display: none;
 }
 
-.intro__marca {
-  position: absolute;
-  inset: 0;
-  width: auto;
-  height: min(54vh, 96vw, 520px);
-  margin: auto;
-  animation: marca-entra 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+/* a asa abre um buraco no desenho: o fundo não pode tampar o site */
+.intro.is-gl {
+  background: none;
 }
-
-@keyframes marca-entra {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
+.is-gl .intro__mark {
+  visibility: hidden;
 }
 
 @keyframes intro-sai {
@@ -469,15 +467,96 @@ svg use {
   }
 }
 
-/* a marca cresce um pouco e a tela some: por baixo, o site já está no lugar */
-.intro.is-saindo {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease-out;
+.intro__tela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.is-saindo .intro__marca {
-  transform: scale(1.14);
-  transition: transform 0.42s cubic-bezier(0.4, 0, 0.8, 0.6);
+
+/* a asa já chega pronta; o tamanho e o lugar são os mesmos de mede(), em intro.js */
+.intro__mark {
+  --alto: min(50vh, 92vw);
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: auto;
+  height: var(--alto);
+  translate: -50% -50%;
+  animation: asa-chega 0.35s ease-out both;
+}
+@keyframes asa-chega {
+  from {
+    opacity: 0;
+  }
+}
+
+.intro__texto {
+  position: absolute;
+  inset: calc(44.5% + min(25vh, 46vw)) 0 auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.intro__name {
+  display: flex;
+  gap: 0.32em;
+  font-family: 'Cinzel Marca', var(--serif);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.15;
+  color: #fff;
+}
+
+/* o nome desce, letra por letra */
+.intro__name span {
+  animation: letra-desce 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+.intro__name span:nth-child(2) {
+  animation-delay: 0.25s;
+}
+.intro__name span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.intro__name span:nth-child(4) {
+  animation-delay: 0.35s;
+}
+.intro__name span:nth-child(5) {
+  animation-delay: 0.4s;
+}
+@keyframes letra-desce {
+  from {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+}
+
+.intro__sub {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.62em;
+  text-indent: 0.62em;
+  text-transform: uppercase;
+  color: var(--fog-200);
+  animation: letra-desce 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+}
+
+.intro__sub i {
+  width: 44px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* a batida leva o nome embora */
+.intro__texto.is-fora {
+  opacity: 0;
+  transform: scale(1.25);
+  transition: opacity 0.28s, transform 0.4s ease-in;
 }
 
 /* ---------- navegação ---------- */
