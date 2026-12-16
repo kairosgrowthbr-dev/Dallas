@@ -35,9 +35,10 @@
       rel="stylesheet"
     />
     <script>
-      // a abertura aparece uma vez por visita
+      // a tela de carregamento aparece uma vez por visita e quando a pessoa recarrega a página
       try {
-        if (sessionStorage.getItem('dalas-intro')) document.documentElement.classList.add('no-intro');
+        var recarregou = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+        if (sessionStorage.getItem('dalas-intro') && !recarregou) document.documentElement.classList.add('no-intro');
       } catch (e) {}
     </script>
     <script type="application/ld+json">
@@ -59,10 +60,10 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="../assets/inicio-VfZ73Bdv.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/rolagem-BR5El2Za.js">
+    <script type="module" crossorigin src="../assets/inicio-Dft9E5kl.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/rolagem-BY7g_EkD.js">
     <link rel="modulepreload" crossorigin href="../assets/apps-CBXxYkMF.js">
-    <link rel="stylesheet" crossorigin href="../assets/rolagem-zjDHuVFa.css">
+    <link rel="stylesheet" crossorigin href="../assets/rolagem-DCmtquGK.css">
     <link rel="stylesheet" crossorigin href="../assets/inicio-DHW67QbD.css">
   </head>
   <body>
@@ -115,11 +116,12 @@
 
     <!-- abertura -->
     <div class="intro" id="intro" data-escuro aria-hidden="true">
-      <div class="intro__in">
-        <img class="intro__mark" src="../images/brand/wing.webp" alt="" width="516" height="640" />
+      <canvas class="intro__tela"></canvas>
+      <img class="intro__mark" src="../images/brand/wing.webp" alt="" width="516" height="640" fetchpriority="high" />
+      <div class="intro__texto">
+        <p class="intro__ramos"><span>Ads</span><span>Websites</span><span>Funnels</span><span>WhatsApp</span><span>AI</span></p>
         <p class="intro__name"><span>D</span><span>A</span><span>L</span><span>A</span><span>S</span></p>
         <p class="intro__sub"><i></i>Marketing<i></i></p>
-        <i class="intro__streak"></i>
       </div>
     </div>
 

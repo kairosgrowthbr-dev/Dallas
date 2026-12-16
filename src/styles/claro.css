@@ -1394,6 +1394,14 @@ body {
   flex: 1 1 214px;
   justify-content: center;
 }
+/* um embaixo do outro, a largura de 214px viraria altura: botão de tamanho normal */
+@media (max-width: 560px) {
+  .lar__rota {
+    flex: 0 0 auto;
+    min-height: 48px;
+    font-size: 15px;
+  }
+}
 
 /* cinco objetivos: em tela menor, três em cima e dois embaixo; no celular, dois a dois e o último inteiro */
 @media (max-width: 1000px) {
@@ -1421,5 +1429,16 @@ body {
     gap: 8px;
     padding-inline: 18px 7px;
     font-size: 14.5px;
+  }
+}
+
+/* celular: o botão do WhatsApp não tampa nada */
+.wa-float.is-fora {
+  opacity: 0;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  .footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
   }
 }

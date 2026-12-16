@@ -427,76 +427,173 @@ svg use {
   color: var(--fog-300);
 }
 
-/* ---------- abertura ---------- */
+/* ---------- tela de carregamento (src/modules/intro.js) ---------- */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 90;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(40% 40% at 50% 50%, #111e3d 0%, var(--ink-950) 70%);
+  overflow: hidden;
+  background: radial-gradient(60% 60% at 50% 41%, #0b1638 0%, #040919 100%);
+  /* se o código da página não chegar, a tela sai sozinha */
+  animation: intro-sai 0.5s 8s forwards;
+}
+
+.intro.is-vivo {
+  animation: none;
+}
+
+/* a asa abre um buraco no desenho: o fundo não pode tampar o site */
+.intro.is-gl {
+  background: none;
+}
+
+@keyframes intro-sai {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 .no-intro .intro {
   display: none;
 }
 
-.intro__in {
-  position: relative;
-  display: grid;
-  justify-items: center;
+.intro__tela {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .intro__mark {
-  width: 96px;
-  height: auto;
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: auto;
+  height: min(50vh, 92vw);
+  translate: -50% -50%;
   opacity: 0;
-  filter: drop-shadow(0 10px 40px rgba(63, 125, 255, 0.25));
+}
+
+.intro__texto {
+  position: absolute;
+  inset: 70% 0 auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+}
+
+.intro__ramos,
+.intro__name {
+  grid-area: 1 / 1;
+}
+
+.intro__ramos {
+  display: grid;
+  overflow: hidden;
+  padding: 0 0.3em 0.12em;
+  font-family: var(--impacto);
+  font-weight: 700;
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.intro__ramos span {
+  grid-area: 1 / 1;
+  justify-self: center;
+  padding: 0 0.08em;
+  background: linear-gradient(100deg, var(--gold-2), var(--gold) 55%, var(--blue-2));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  translate: 0 115%;
+  transition: translate 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.intro__ramos .is-on {
+  translate: 0 0;
+}
+
+.intro__ramos .is-out,
+.is-nome .intro__ramos span {
+  translate: 0 -115%;
 }
 
 .intro__name {
-  margin-top: 26px;
   display: flex;
   gap: 0.32em;
   font-family: var(--serif);
   font-weight: 600;
-  font-size: 34px;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.15;
   color: #fff;
 }
 
 .intro__name span {
-  display: inline-block;
   opacity: 0;
+  translate: 0 0.5em;
+  transition: opacity 0.4s, translate 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.intro__name span:nth-child(2) {
+  transition-delay: 0.05s;
+}
+.intro__name span:nth-child(3) {
+  transition-delay: 0.1s;
+}
+.intro__name span:nth-child(4) {
+  transition-delay: 0.15s;
+}
+.intro__name span:nth-child(5) {
+  transition-delay: 0.2s;
 }
 
 .intro__sub {
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 10px;
+  gap: 16px;
+  font-size: 12px;
   font-weight: 500;
   letter-spacing: 0.62em;
+  text-indent: 0.62em;
   text-transform: uppercase;
-  color: var(--fog-300);
+  color: var(--fog-200);
   opacity: 0;
+  transition: opacity 0.4s 0.2s;
 }
 
 .intro__sub i {
-  width: 34px;
+  width: 44px;
   height: 1px;
-  background: var(--gold-deep);
+  background: var(--gold);
 }
 
-.intro__streak {
-  position: absolute;
-  left: 50%;
-  bottom: -40px;
-  width: 260px;
-  height: 1px;
-  margin-left: -130px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
-  transform: scaleX(0);
+.is-nome .intro__name span,
+.is-nome .intro__sub,
+.is-simples .intro__mark,
+.is-simples .intro__name span,
+.is-simples .intro__sub {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.is-simples .intro__mark {
+  translate: -50% -50%;
+  transition: opacity 0.5s;
+}
+
+.is-simples .intro__ramos {
+  display: none;
+}
+
+/* a batida leva o nome embora */
+.intro__texto.is-fora {
+  opacity: 0;
+  scale: 1.25;
+  filter: blur(6px);
+  transition: opacity 0.28s, scale 0.4s ease-in, filter 0.28s;
 }
 
 /* ---------- navegação ---------- */

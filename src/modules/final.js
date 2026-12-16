@@ -1,5 +1,4 @@
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const NS = 'http://www.w3.org/2000/svg';
 
@@ -9,7 +8,11 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
 
 // fumaça sedosa em tons de prata: ruído com dobras (domain warping)
 const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 uRes;
 uniform float uTime;
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -118,18 +121,22 @@ export function initFinal({ reduceMotion = false, lowPower = false } = {}) {
   const uTime = gl.getUniformLocation(prog, 'uTime');
 
   // resolução baixa: a fumaça é suave, ninguém percebe e custa pouco
-  const scale = lowPower ? 0.35 : 0.5;
+  // no celular a tela é pequena: dá para desenhar um pouco mais nítido
+  const scale = canvas.clientWidth < 700 ? 0.6 : lowPower ? 0.35 : 0.5;
   let w = 0;
   let h = 0;
   function size() {
-    w = Math.max(1, Math.round(canvas.clientWidth * scale));
-    h = Math.max(1, Math.round(canvas.clientHeight * scale));
+    const nw = Math.max(1, Math.round(canvas.clientWidth * scale));
+    const nh = Math.max(1, Math.round(canvas.clientHeight * scale));
+    if (nw === w && nh === h) return false;
+    w = nw;
+    h = nh;
     canvas.width = w;
     canvas.height = h;
     gl.viewport(0, 0, w, h);
+    return true;
   }
   size();
-  window.addEventListener('resize', size);
 
   let time = 7;
   let acc = 0;
@@ -140,6 +147,8 @@ export function initFinal({ reduceMotion = false, lowPower = false } = {}) {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
   draw();
+  // mudar o tamanho apaga o desenho (a barra do navegador do celular faz isso): desenha de novo
+  new ResizeObserver(() => size() && draw()).observe(canvas);
   canvas.classList.add('is-on');
   gsap.ticker.add((_t, dt) => {
     if (!on || reduceMotion) return;
@@ -149,12 +158,7 @@ export function initFinal({ reduceMotion = false, lowPower = false } = {}) {
     acc = 0;
     draw();
   });
-  ScrollTrigger.create({
-    trigger: section,
-    start: 'top bottom',
-    end: 'bottom top',
-    onToggle: (self) => {
-      on = self.isActive;
-    },
-  });
+  new IntersectionObserver(([e]) => {
+    on = e.isIntersecting;
+  }).observe(section);
 }

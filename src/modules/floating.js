@@ -50,7 +50,28 @@ export function initFloating({ reduceMotion = false } = {}) {
   }
 
   const wa = document.getElementById('wa-float');
-  if (!wa || reduceMotion) return;
+  if (!wa) return;
+  // em celular baixo o WhatsApp cairia em cima dos botões da abertura: some enquanto eles estão ali
+  const acoes = document.querySelector('.hero__actions');
+  if (acoes) {
+    let pedido = 0;
+    const confere = () => {
+      pedido = 0;
+      const a = acoes.getBoundingClientRect();
+      const b = wa.getBoundingClientRect();
+      wa.classList.toggle('is-fora', a.left < b.right && a.right > b.left && a.top < b.bottom + 8 && a.bottom > b.top - 8);
+    };
+    const agenda = () => {
+      if (!pedido) pedido = requestAnimationFrame(confere);
+    };
+    window.addEventListener('scroll', agenda, { passive: true });
+    window.addEventListener('resize', agenda);
+    acoes.addEventListener('animationend', agenda);
+    acoes.addEventListener('transitionend', agenda);
+    agenda();
+    setTimeout(agenda, 1500);
+  }
+  if (reduceMotion) return;
   let start = null;
   let moved = false;
   wa.addEventListener('pointerdown', (e) => {
