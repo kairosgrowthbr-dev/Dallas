@@ -1,15 +1,14 @@
 /**
- * Tela de carregamento: uma vinheta curta. A asa da Dalas já aparece pronta, o nome desce,
- * ela bate uma vez, o vídeo do início surge dentro dela e a câmera atravessa a pena até o
- * site tomar a tela.
+ * Tela de carregamento: a passagem para o site. A asa da Dalas aparece pronta, bate uma vez,
+ * o vídeo do início surge dentro dela e a câmera atravessa a pena até o site tomar a tela.
  *
- * A asa e o nome são HTML e CSS (aparecem antes de este código chegar); daqui em diante quem
+ * A asa é uma imagem no HTML (aparece antes de este código chegar); daqui em diante quem
  * desenha é a placa de vídeo, só com o necessário: um fundo, a asa e o sopro da batida.
  * Um toque, clique ou tecla adianta tudo. Aparece na primeira página da visita e quando a
  * pessoa recarrega; quem pediu menos movimento no aparelho entra direto no site.
  */
 
-const NOME = 1.05; // segundos da asa com o nome, contando de quando ela aparece
+const PARADA = 0.25; // segundos da asa parada antes de bater, contando de quando ela aparece
 const LIMITE = 2; // com internet lenta, a batida não espera o vídeo mais do que isto
 const BATE = 0.62;
 const VOO = 0.95; // a travessia
@@ -272,7 +271,6 @@ export function runIntro({ reduceMotion, lowPower }) {
 
   const tela = intro.querySelector('canvas');
   const img = intro.querySelector('img');
-  const texto = intro.querySelector('.intro__texto');
   const video = document.getElementById('hero-video');
   intro.classList.add('is-vivo');
   document.body.style.overflow = 'hidden';
@@ -317,7 +315,7 @@ export function runIntro({ reduceMotion, lowPower }) {
         pronto();
         abre();
         intro.animate({ opacity: [1, 0] }, { duration: 450, fill: 'forwards' }).onfinish = fim;
-      }, Math.max(0, NOME - naTela()) * 1000);
+      }, Math.max(0, PARADA - naTela()) * 1000);
     };
 
     const comeca = async () => {
@@ -343,7 +341,7 @@ export function runIntro({ reduceMotion, lowPower }) {
         v.uTela = [w, h];
         // as mesmas medidas de .intro__mark: o desenho entra no lugar da imagem sem ninguém notar
         v.uAltura = Math.min(h * 0.5, w * 0.92);
-        v.uCentro = [0, h * 0.09];
+        v.uCentro = [0, 0];
         zoomFinal = (Math.hypot(w, h) * 1.3) / (v.uAltura * 0.14);
       };
       // a asa termina de surgir antes de trocar de mãos
@@ -374,7 +372,7 @@ export function runIntro({ reduceMotion, lowPower }) {
         }
         const tempo = naTela();
         const videoPronto = !video || video.readyState > 2 || tempo > LIMITE;
-        if (b > 0 || pressa || (tempo > NOME && videoPronto)) b += dt / BATE;
+        if (b > 0 || pressa || (tempo > PARADA && videoPronto)) b += dt / BATE;
 
         const voo = prende(((b - 0.62) * BATE) / VOO);
         // recolhe, bate com força e volta
@@ -399,7 +397,6 @@ export function runIntro({ reduceMotion, lowPower }) {
 
         if (janela > 0 && !abriuJa) {
           abriuJa = true;
-          texto.classList.add('is-fora');
           // o vídeo começa já dentro da asa e assenta enquanto a câmera passa
           if (!lowPower) document.getElementById('hero-tela')?.animate({ scale: [1.22, 1] }, { duration: 1500, easing: 'cubic-bezier(.2,.7,.2,1)' });
           abre();
