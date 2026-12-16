@@ -38,7 +38,7 @@
       // a tela de carregamento aparece uma vez por visita e quando a pessoa recarrega a página
       try {
         var recarregou = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
-        if (sessionStorage.getItem('dalas-intro') && !recarregou && !/[?&]abertura=/.test(location.search)) document.documentElement.classList.add('no-intro');
+        if (sessionStorage.getItem('dalas-intro') && !recarregou) document.documentElement.classList.add('no-intro');
       } catch (e) {}
     </script>
     <script type="application/ld+json">
@@ -60,10 +60,10 @@
         }
       }
     </script>
-    <script type="module" crossorigin src="../assets/inicio-2RZSZbn3.js"></script>
-    <link rel="modulepreload" crossorigin href="../assets/rolagem-CvV7Nlx2.js">
+    <script type="module" crossorigin src="../assets/inicio-DMqdUNJk.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/rolagem-uRumpFe0.js">
     <link rel="modulepreload" crossorigin href="../assets/apps-CBXxYkMF.js">
-    <link rel="stylesheet" crossorigin href="../assets/rolagem-CD8PjAca.css">
+    <link rel="stylesheet" crossorigin href="../assets/rolagem-B4LO7Lpj.css">
     <link rel="stylesheet" crossorigin href="../assets/inicio-DHW67QbD.css">
   </head>
   <body>
@@ -119,7 +119,6 @@
       <canvas class="intro__tela"></canvas>
       <img class="intro__mark" src="../images/brand/wing.webp" alt="" width="516" height="640" fetchpriority="high" />
       <div class="intro__texto">
-        <p class="intro__ramos"><span>Ads</span><span>Websites</span><span>Funnels</span><span>WhatsApp</span><span>AI</span></p>
         <p class="intro__name"><span>D</span><span>A</span><span>L</span><span>A</span><span>S</span></p>
         <p class="intro__sub"><i></i>Marketing<i></i></p>
       </div>

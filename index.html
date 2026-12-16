@@ -38,7 +38,7 @@
       // a tela de carregamento aparece uma vez por visita e quando a pessoa recarrega a página
       try {
         var recarregou = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
-        if (sessionStorage.getItem('dalas-intro') && !recarregou && !/[?&]abertura=/.test(location.search)) document.documentElement.classList.add('no-intro');
+        if (sessionStorage.getItem('dalas-intro') && !recarregou) document.documentElement.classList.add('no-intro');
       } catch (e) {}
     </script>
     <script type="application/ld+json">
@@ -114,7 +114,6 @@
       <canvas class="intro__tela"></canvas>
       <img class="intro__mark" src="./images/brand/wing.webp" alt="" width="516" height="640" fetchpriority="high" />
       <div class="intro__texto">
-        <p class="intro__ramos"><span>Anúncios</span><span>Sites</span><span>Funis</span><span>WhatsApp</span><span>IA</span></p>
         <p class="intro__name"><span>D</span><span>A</span><span>L</span><span>A</span><span>S</span></p>
         <p class="intro__sub"><i></i>Marketing<i></i></p>
       </div>

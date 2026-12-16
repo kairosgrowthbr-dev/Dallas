@@ -1,0 +1,1 @@
+import{t as e}from"./rolagem-uRumpFe0.js";import{n as t,t as n}from"./apps-CBXxYkMF.js";import{n as r,r as i,t as a}from"./paginas-8i1yRxku.js";var o={reduceMotion:matchMedia(`(prefers-reduced-motion: reduce)`).matches};r(),n(o),a(),t(o),i(o),e(o);
