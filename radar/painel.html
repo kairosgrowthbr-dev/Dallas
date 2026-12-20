@@ -497,6 +497,13 @@ textarea.field { width: 100%; resize: vertical; min-height: 88px; line-height: 1
 .sep-urg i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 22%, transparent); }
 .sep-urg span { flex: 1 1 auto; } .sep-urg b { font-family: var(--mono); font-weight: 500; color: var(--fg-3); }
 .sep-urg:first-child { padding-top: 0; }
+/* Prints */
+.prints-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding-block: 12px 4px; } .prints-bar .hint { flex: 1 1 280px; }
+.col.grade .col-b { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; align-items: start; }
+.print-mini { width: 48px; height: 48px; border-radius: 13px; object-fit: cover; object-position: top; flex: none; border: 1px solid var(--line-2); box-shadow: var(--shadow-1); }
+.prints-img { display: flex; gap: 10px; } .prints-img img { flex: 1 1 0; min-width: 0; max-width: 50%; border-radius: 12px; border: 1px solid var(--line-2); box-shadow: var(--shadow-1); }
+.prints-img img:only-child { max-width: 260px; }
+.print-prev { border: 1px dashed var(--line-2); border-radius: 12px; padding: 10px; display: grid; place-items: center; min-height: 64px; color: var(--fg-3); font-size: 12.5px; } .print-prev img { max-height: 220px; border-radius: 10px; }
 /* WhatsApp */
 body { overflow-x: clip; }
 .pagina-w { padding-bottom: 40px; }
@@ -582,6 +589,7 @@ body { overflow-x: clip; }
         <button role="tab" data-view="urgencia" aria-selected="false"><span class="ico" data-i="raio"></span>Urgência</button>
         <button role="tab" data-view="funil" aria-selected="false"><span class="ico" data-i="funil"></span>Funil</button>
         <button role="tab" data-view="whats" aria-selected="false"><span class="ico" data-i="wa"></span>WhatsApp</button>
+        <button role="tab" data-view="prints" aria-selected="false"><span class="ico" data-i="camera"></span>Prints</button>
         <button role="tab" data-view="lista" aria-selected="false"><span class="ico" data-i="lista"></span>Lista</button>
       </nav>
       <div class="grow"></div>
@@ -815,6 +823,7 @@ function el(tag, props, ...kids) {
 
 /* ---------- Utilidades ---------- */
 const clamp = n => Math.max(0, Math.min(100, Math.round(n)));
+const imgDados = v => (typeof v === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(v)) ? v : '';
 function pontuar(l) {
   const P = { sem_site: 45, so_instagram: 40, so_linktree: 38, nao_encontrado: 30, site_fraco: 30, tem_site: 12 };
   let n = P[l.site_status] ?? 25;
@@ -852,6 +861,7 @@ function normalizar(id, x) {
     fechado_em: str(x.fechado_em), valor_projeto: num(x.valor_projeto), valor_mensal: num(x.valor_mensal), servicos_fechados: arr(x.servicos_fechados),
     bio_link: str(x.bio_link), ig_atividade: ['semanal', 'mensal', 'parado'].includes(x.ig_atividade) ? x.ig_atividade : '', ig_ultimo_post: str(x.ig_ultimo_post), ig_posts: num(x.ig_posts),
     porte: ['alto', 'medio', 'pequeno'].includes(x.porte) ? x.porte : '', analise: str(x.analise), checado_em: str(x.checado_em), fora_do_perfil: x.fora_do_perfil === true,
+    grupo: str(x.grupo), print: imgDados(x.print), print2: imgDados(x.print2),
   };
   if (l.fora_do_perfil && l.etapa === 'novo') l.etapa = 'descartado'; // tirada do painel na revisão de qualidade (volta ao mudar a etapa)
   if (l.telefone.startsWith('55') && l.telefone.length > 11) l.telefone = l.telefone.slice(2);
@@ -979,7 +989,8 @@ function initDb(db) {
 }
 
 /* ---------- Filtros ---------- */
-function base() { return [...S.leads.values()].filter(l => !S.f.regiao || naSerra(l)); }
+function base() { return [...S.leads.values()].filter(l => l.grupo !== 'prints' && (!S.f.regiao || naSerra(l))); }
+const todosPrints = () => [...S.leads.values()].filter(l => l.grupo === 'prints');
 function filtrados(semNicho) {
   const q = S.f.busca.trim().toLowerCase();
   return base().filter(l =>
@@ -1011,13 +1022,14 @@ function desenhar() {
   if (whats) { renderWhats(); if (S.sel) renderDrawerSeguro(); return; }
   renderCabecalho();
   renderNichos();
-  $('#nichos').hidden = S.view === 'funil';
+  $('#nichos').hidden = S.view === 'funil' || S.view === 'prints';
+  document.querySelector('.filters').hidden = S.view === 'prints';
   $('#btn-lote').hidden = !(S.sample && (S.view === 'radar' || S.view === 'urgencia') && S.leads.size);
   $('#btn-lote').disabled = S.lote;
   $('#btn-lote').lastChild.textContent = S.lote ? 'Escrevendo abordagens…' : 'Preparar abordagens';
   $('#btn-csv').hidden = !(S.dl && S.leads.size);
   const main = $('#main');
-  const v = S.view === 'radar' ? viewRadar() : S.view === 'urgencia' ? viewUrgencia() : S.view === 'funil' ? viewFunil() : viewLista();
+  const v = S.view === 'radar' ? viewRadar() : S.view === 'urgencia' ? viewUrgencia() : S.view === 'funil' ? viewFunil() : S.view === 'prints' ? viewPrints() : viewLista();
   if (S.animar && v.classList.contains('board') && !calmo.matches) v.classList.add('entra');
   S.animar = false;
   main.replaceChildren(v);
@@ -1032,6 +1044,7 @@ const PAGINAS = {
   radar: ['radar', 'Radar de empresas', 'Todas as empresas da fila, uma coluna por nicho. Clique numa empresa para ver contato, Instagram e o que vender.'],
   urgencia: ['raio', 'Urgências', 'Quem abordar primeiro: sem site, quase nada no Google e com cara de quem compra.'],
   funil: ['funil', 'Funil de vendas', 'Arraste as empresas entre as etapas conforme a conversa anda.'],
+  prints: ['camera', 'Prints', 'Empresas que você achou no Instagram e mandou por print. Ficam separadas do radar, com o print, o Instagram e o WhatsApp de cada uma.'],
   lista: ['lista', 'Lista completa', 'Todas as empresas numa tabela. Clique no título de uma coluna para ordenar.'],
 };
 function renderCabecalho() {
@@ -1042,6 +1055,7 @@ function renderCabecalho() {
   if (S.view === 'radar') st.replaceChildren(pilha(fila.length, 'na fila'), pilha(new Set(fila.map(l => l.nicho)).size, 'nichos'), pilha(fila.filter(l => igUser(l)).length, 'com Instagram'));
   else if (S.view === 'urgencia') st.replaceChildren(...URG.map(u => pilha(fila.filter(l => nivel(l).id === u.id).length, u.nome, COR_URG[u.id])));
   else if (S.view === 'funil') { const c = id => ls.filter(l => l.etapa === id).length; st.replaceChildren(pilha(c('abordado'), 'abordadas'), pilha(c('conversando') + c('reuniao') + c('proposta'), 'em negociação'), pilha(c('fechado'), 'fechadas', 'var(--wa)')); }
+  else if (S.view === 'prints') { const pr = todosPrints(); st.replaceChildren(pilha(pr.length, 'prints'), pilha(pr.filter(l => l.telefone).length, 'com WhatsApp'), pilha(new Set(pr.map(l => l.cidade).filter(Boolean)).size, 'cidades')); }
   else st.replaceChildren(pilha(ls.length, 'empresas'), pilha(ls.filter(l => !siteGap(l) === false && siteGap(l) === 1).length, 'sem site'), pilha(ls.filter(l => l.telefone_tipo === 'celular').length, 'com celular'));
 }
 
@@ -1138,13 +1152,19 @@ function vazioGeral() {
 }
 function card(l, opt = {}) {
   const u = nivel(l), nc = nicho(l.nicho), ig = igUser(l);
-  const chips = [];
+  const chips = [], ehPrint = l.grupo === 'prints';
   if (recente(l) && l.etapa === 'novo') chips.push(el('span', { class: 'chip novo', text: 'Novo' }));
-  chips.push(el('span', { class: 'chip u-' + u.n, text: u.nome }));
-  for (const m of motivos(l).slice(0, 3)) chips.push(el('span', { class: 'chip m', text: m }));
+  if (ehPrint) {
+    if (l.seguidores != null) chips.push(el('span', { class: 'chip p-max', text: (l.seguidores >= 10000 ? (l.seguidores / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : l.seguidores.toLocaleString('pt-BR')) + ' seguidores' }));
+    chips.push(el('span', { class: 'chip m', text: PRESENCA[l.site_status] || 'Site a conferir' }));
+    if (l.bio_link) chips.push(el('span', { class: 'chip m', text: 'Link na bio' }));
+  } else {
+    chips.push(el('span', { class: 'chip u-' + u.n, text: u.nome }));
+    for (const m of motivos(l).slice(0, 3)) chips.push(el('span', { class: 'chip m', text: m }));
+  }
   if (l.mensagem) chips.push(el('span', { class: 'chip v', text: 'Abordagem pronta' }));
-  const c = el('article', { class: 'card' + (S.sel === l.id ? ' sel' : ''), tabindex: '0', 'data-id': l.id, draggable: opt.arrasta ? 'true' : null, style: { '--h': String(nc.h) }, 'aria-label': `${l.nome}, urgência ${u.nome}` },
-    el('div', { class: 'card-t' }, anel(l.urgencia, COR_URG[u.id]), el('div', { class: 'grow' }, el('h3', { text: l.nome }), el('p', { class: 'meta', text: [opt.mostrarNicho ? l.nicho : '', local(l)].filter(Boolean).join(' · ') }))),
+  const c = el('article', { class: 'card' + (S.sel === l.id ? ' sel' : ''), tabindex: '0', 'data-id': l.id, draggable: opt.arrasta ? 'true' : null, style: { '--h': String(nc.h) }, 'aria-label': ehPrint ? `${l.nome}, print` : `${l.nome}, urgência ${u.nome}` },
+    el('div', { class: 'card-t' }, ehPrint ? el('img', { class: 'print-mini', src: l.print || '', alt: '', hidden: !l.print }) : anel(l.urgencia, COR_URG[u.id]), el('div', { class: 'grow' }, el('h3', { text: l.nome }), el('p', { class: 'meta', text: [opt.mostrarNicho ? l.nicho : '', local(l)].filter(Boolean).join(' · ') }))),
     el('div', { class: 'chips' }, chips),
     el('div', { class: 'card-f' }, el('span', { class: 'tel', text: l.telefone ? fone(l.telefone) : 'sem telefone' }),
       el('span', { class: 'acoes-r' },
@@ -1163,7 +1183,7 @@ function coluna(id, nome, dica, itens, opt = {}) {
     cards.push(card(l, opt));
   }
   const corpo = el('div', { class: 'col-b' }, itens.length ? cards : el('p', { class: 'vazio', text: opt.vazio || 'Nada aqui por enquanto.' }));
-  const col = el('section', { class: 'col', 'data-col': id, style: { '--h': String(opt.h ?? 200) } },
+  const col = el('section', { class: 'col' + (opt.grade ? ' grade' : ''), 'data-col': id, style: { '--h': String(opt.h ?? 200) } },
     el('div', { class: 'col-h' }, el('span', { class: 'tile' }, ico(opt.i || 'ponto')), el('div', null, el('h2', { text: nome }), dica ? el('p', { text: dica }) : null), el('span', { class: 'n', text: String(itens.length) })), corpo);
   if (opt.solta) {
     col.addEventListener('dragover', e => { e.preventDefault(); col.classList.add('over'); });
@@ -1200,6 +1220,46 @@ function viewFunil() {
   const g = Object.fromEntries(ids.map(i => [i, ls.filter(l => l.etapa === i).sort((a, b) => String(b.atualizado_em).localeCompare(String(a.atualizado_em)))]));
   S.ordem = ids.flatMap(i => g[i].map(l => l.id));
   return el('div', { class: 'board' }, ids.map(i => coluna(i, ETAPA[i], '', g[i], { arrasta: true, solta: true, mostrarNicho: true, h: ETAPAS.find(e => e.id === i).h, i: icones[i], vazio: i === 'abordado' ? 'Aborde uma empresa do Radar e ela aparece aqui.' : 'Arraste um cartão para cá.' })));
+}
+function viewPrints() {
+  const ls = todosPrints().sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)) || (b.seguidores || 0) - (a.seguidores || 0));
+  S.ordem = ls.map(l => l.id);
+  const barra = el('div', { class: 'prints-bar' }, el('p', { class: 'hint', text: 'Cada empresa tem o print que você mandou, o Instagram, o WhatsApp e a ficha completa. Elas não entram no Radar nem na Urgência.' }),
+    el('button', { class: 'btn gold', type: 'button', onclick: abrirNovoPrint }, ico('camera'), 'Adicionar print'));
+  const col = coluna('prints', 'Prints salvos', 'Do Instagram, do jeito que você achou', ls, { h: 40, i: 'camera', mostrarNicho: true, grade: true, vazio: 'Clique em "Adicionar print" e mande o print de um perfil do Instagram.' });
+  return el('div', null, barra, el('div', { class: 'board' }, col));
+}
+function reduzirPrint(file) {
+  return new Promise((ok, falha) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const w = Math.min(340, img.width), h = Math.round(img.height * w / img.width), cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(img, 0, 0, w, h); URL.revokeObjectURL(url); ok(cv.toDataURL('image/jpeg', .55)); };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(); };
+    img.src = url;
+  });
+}
+function abrirNovoPrint() {
+  if (!S.db) { toast('O banco de dados não está disponível nesta visualização.'); return; }
+  let foto = '';
+  const prev = el('div', { class: 'print-prev', text: 'Nenhum print escolhido' });
+  const arq = el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async e => { const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; try { foto = await reduzirPrint(f); prev.replaceChildren(el('img', { src: foto, alt: 'Print escolhido' })); } catch (x) { toast('Não consegui abrir essa imagem.'); } } });
+  const [l1, nome] = campo('Nome da empresa', { id: 'p-nome', required: true });
+  const [l2, ig] = campo('Instagram', { id: 'p-ig', placeholder: '@empresa' });
+  const [l3, nichoF] = campo('Nicho', { id: 'p-nicho', opts: NICHOS });
+  const [l4, cidade] = campo('Cidade', { id: 'p-cidade', list: 'p-cidades' });
+  const [l5, tel] = campo('WhatsApp com DDD', { id: 'p-tel', inputmode: 'tel', placeholder: '(54) 99999-9999' });
+  const [l6, bio] = campo('Link da bio', { id: 'p-bio', placeholder: 'O link que aparece na bio do Instagram' });
+  const [l7, obs] = campo('Anotação', { id: 'p-obs', rows: '2', placeholder: 'Por que você separou essa empresa?' });
+  const salvar = el('button', { class: 'btn gold', type: 'submit', text: 'Salvar print', onclick: async () => {
+    if (!nome.value.trim()) { nome.focus(); return; }
+    const t = tel.value.replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, ''), h = ig.value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/[/?].*$/, '').replace(/^@/, '');
+    const b = bio.value.trim(), ss = /linktr\.ee|beacons|taplink|flow\.page|bio\.link/i.test(b) ? 'so_linktree' : 'so_instagram';
+    const l = { nome: nome.value.trim(), nicho: nichoF.value, cidade: cidade.value.trim(), uf: '', endereco: '', telefone: t, telefone_tipo: t.length === 11 ? 'celular' : (t.length === 10 ? 'fixo' : ''), instagram: h ? '@' + h : '', instagram_status: h ? 'bom' : 'sem_instagram', bio_link: b,
+      site: '', site_status: ss, problemas: [], sinais_de_caixa: [], servicos_sugeridos: ['Site', 'Google Meu Negócio'], fontes: [], confianca: 'media', etapa: 'novo', notas: obs.value.trim(), mensagem: '', origem: 'print', grupo: 'prints', print: foto, resumo: '', criado_em: agora(), atualizado_em: agora() };
+    const id = slug(`${l.nome}-${l.cidade}`);
+    if (S.leads.has(id)) { toast('Essa empresa já está nos prints.'); abrirLead(id); return; }
+    try { await gravar('leads/' + id, l, 'set'); fecharModal(); toast('Print salvo.'); } catch (e) {}
+  } });
+  abrirModal('print', 'Adicionar print', [el('div', { class: 'row' }, el('button', { class: 'btn sm', type: 'button', onclick: () => arq.click() }, ico('camera'), 'Escolher print'), arq), prev, el('div', { class: 'two' }, l1, l2), el('div', { class: 'two' }, l3, l4), el('datalist', { id: 'p-cidades' }, SERRA_CIDADES.map(c => el('option', { value: c }))), el('div', { class: 'two' }, l5, l6), l7], salvar);
 }
 function viewLista() {
   const v = vazioGeral(); if (v) { S.ordem = []; return v; }
@@ -1320,7 +1380,7 @@ function renderDrawer() {
   if (!l) { S.sel = null; return; }
   const i = S.ordem.indexOf(l.id), u = nivel(l), nc = nicho(l.nicho), mot = motivos(l);
   const ir = d => { const id = S.ordem[i + d]; if (id) { salvarCampos(); S.sel = id; renderDrawer(); render(); } };
-  const ig = igUser(l), site = seguro(l.site);
+  const ig = igUser(l), site = seguro(l.site), ehPrint = l.grupo === 'prints';
   const linha = (k, v) => el('div', { class: 'row' }, el('span', { class: 'k', text: k }), v);
   const lista = (t, itens) => itens.length ? el('div', { class: 'sec' }, el('h4', { text: t }), el('ul', null, itens.map(x => el('li', { text: x })))) : null;
   const msg = el('textarea', { class: 'field', id: 'd-msg', rows: '5', placeholder: `Escreva a primeira mensagem, ou peça para a ${nomeIA()} escrever.`, value: l.mensagem, oninput: () => { agendarSalvar(); if (wa) wa.href = waLink(l, msg.value); } });
@@ -1339,15 +1399,15 @@ function renderDrawer() {
   const dr = el('aside', { class: 'drawer', id: 'drawer', role: 'dialog', 'aria-label': 'Ficha de ' + l.nome, style: { '--h': String(nc.h) } },
     el('div', { class: 'dr-h' },
       el('span', { class: 'tile' }, ico(nc.i)),
-      el('div', { class: 'grow' }, el('h2', { text: l.nome }), el('p', { class: 'meta', text: [l.nicho, local(l), l.endereco].filter(Boolean).join(' · ') }), el('div', { class: 'chips', style: { 'margin-top': '6px' } }, el('span', { class: 'chip u-' + u.n, text: 'Urgência ' + u.nome.toLowerCase() }), el('span', { class: 'chip', text: ETAPA[l.etapa] }))),
+      el('div', { class: 'grow' }, el('h2', { text: l.nome }), el('p', { class: 'meta', text: [l.nicho, local(l), l.endereco].filter(Boolean).join(' · ') }), el('div', { class: 'chips', style: { 'margin-top': '6px' } }, ehPrint ? el('span', { class: 'chip p-max', text: 'Print' }) : el('span', { class: 'chip u-' + u.n, text: 'Urgência ' + u.nome.toLowerCase() }), el('span', { class: 'chip', text: ETAPA[l.etapa] }))),
       el('button', { class: 'ib', title: 'Fechar', 'aria-label': 'Fechar ficha', onclick: fecharLead }, ico('x'))),
     el('div', { class: 'dr-b' },
       l.resumo ? el('p', { text: l.resumo }) : null,
-      el('div', { class: 'tres' },
+      ehPrint ? secPrint(l) : el('div', { class: 'tres' },
         el('div', { class: 'gauge' }, anel(l.urgencia, COR_URG[u.id], 22), el('span', { text: 'Urgência' })),
         el('div', { class: 'gauge' }, anel(l.necessidade, 'var(--coral)', 22), el('span', { text: 'Precisa do serviço' })),
         el('div', { class: 'gauge' }, anel(l.potencial, 'var(--teal)', 22), el('span', { text: 'Potencial de compra' }))),
-      mot.length ? el('div', { class: 'sec' }, el('h4', { text: 'Por que está nesse nível' }), el('div', { class: 'motivos' }, mot.map(m => el('span', { class: 'chip m', text: m })))) : null,
+      mot.length && !ehPrint ? el('div', { class: 'sec' }, el('h4', { text: 'Por que está nesse nível' }), el('div', { class: 'motivos' }, mot.map(m => el('span', { class: 'chip m', text: m })))) : null,
       el('div', { class: 'contato' },
         el('div', { class: 'fone' }, ico('fone'), l.telefone ? el('b', { text: fone(l.telefone) }) : el('span', { class: 'hint', text: 'telefone não encontrado' }), l.telefone_tipo ? el('span', { class: 'chip', text: l.telefone_tipo }) : null),
         el('div', { class: 'acoes' }, wa,
@@ -1358,6 +1418,7 @@ function renderDrawer() {
           l.telefone ? el('button', { class: 'btn', onclick: e => copiar(l.telefone, null, e.currentTarget) }, ico('copiar'), 'Copiar número') : null),
         linha('Instagram', el('div', { class: 'ig-edit grow' }, igCampo, el('button', { class: 'btn sm', type: 'button', onclick: salvarIg }, 'Salvar'),
           el('span', { class: 'hint', style: { width: '100%' }, text: ig ? [l.seguidores != null ? `${l.seguidores.toLocaleString('pt-BR')} seguidores` : '', l.instagram_status === 'fraco' ? 'perfil fraco' : l.instagram_status === 'bom' ? 'perfil bem cuidado' : ''].filter(Boolean).join(' · ') || 'Perfil encontrado' : 'Achou o perfil? Cole o @ aqui e salve.' }))),
+        l.bio_link ? linha('Link na bio', el('span', { class: 'v', text: l.bio_link })) : null,
         linha('Site', site ? el('a', { class: 'v', href: site, target: '_blank', rel: 'noopener', text: site.replace(/^https:\/\//, '') }) : el('span', { class: 'hint', text: l.site || PRESENCA[l.site_status] || 'não encontrado' })),
         linha('Google', el('span', { class: 'v', text: [l.google_nota != null ? `${l.google_nota.toLocaleString('pt-BR')} ★` : '', avaliacoes(l) ? `${avaliacoes(l).toLocaleString('pt-BR')} avaliações` : ''].filter(Boolean).join(' · ') || '—' }))),
       secChecagem(l),
@@ -1621,6 +1682,10 @@ function abrirCatalogo() {
     el('button', { class: 'btn ghost sm', type: 'button', onclick: () => linha({ nome: '' }) }, ico('mais'), 'Adicionar serviço')], salvar);
 }
 
+function secPrint(l) {
+  const imgs = [l.print, l.print2].filter(Boolean);
+  return imgs.length ? el('div', { class: 'sec' }, el('h4', { text: imgs.length > 1 ? 'Prints' : 'Print' }), el('div', { class: 'prints-img' }, imgs.map(src => el('img', { src, alt: 'Print do perfil de ' + l.nome })))) : null;
+}
 /* Checagem rápida: o dono confere o Instagram em 10 segundos e o painel reclassifica na hora */
 function secChecagem(l) {
   const salva = (patch, msg) => atualizarLead(l.id, { ...patch, checado_em: agora() }).then(() => toast(msg), () => {});
@@ -2248,7 +2313,7 @@ async function baixarCsv() {
 }
 
 /* ---------- Eventos ---------- */
-function irPara(v) { const novo = ['inicio', 'radar', 'urgencia', 'funil', 'whats', 'lista'].includes(v) ? v : 'inicio'; if (novo !== S.view) S.animar = true; S.view = novo; render(); }
+function irPara(v) { const novo = ['inicio', 'radar', 'urgencia', 'funil', 'whats', 'prints', 'lista'].includes(v) ? v : 'inicio'; if (novo !== S.view) S.animar = true; S.view = novo; render(); }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.view; irPara(b.dataset.view); }));
 window.addEventListener('hashchange', () => irPara(location.hash.slice(1)));
 window.addEventListener('resize', () => moverIndicador());
