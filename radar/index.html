@@ -870,6 +870,7 @@ function normalizar(id, x) {
     bio_link: str(x.bio_link), ig_atividade: ['semanal', 'mensal', 'parado'].includes(x.ig_atividade) ? x.ig_atividade : '', ig_ultimo_post: str(x.ig_ultimo_post), ig_posts: num(x.ig_posts),
     porte: ['alto', 'medio', 'pequeno'].includes(x.porte) ? x.porte : '', analise: str(x.analise), checado_em: str(x.checado_em), fora_do_perfil: x.fora_do_perfil === true,
     grupo: str(x.grupo), print: imgDados(x.print), print2: imgDados(x.print2),
+    tem_ia: ['sim', 'nao'].includes(x.tem_ia) ? x.tem_ia : '', ia_evidencia: str(x.ia_evidencia), outras_avaliacoes: str(x.outras_avaliacoes), pesquisado_em: str(x.pesquisado_em),
   };
   if (l.fora_do_perfil && l.etapa === 'novo') l.etapa = 'descartado'; // tirada do painel na revisão de qualidade (volta ao mudar a etapa)
   if (l.telefone.startsWith('55') && l.telefone.length > 11) l.telefone = l.telefone.slice(2);
@@ -1165,6 +1166,9 @@ function card(l, opt = {}) {
   if (ehPrint) {
     if (l.seguidores != null) chips.push(el('span', { class: 'chip p-max', text: (l.seguidores >= 10000 ? (l.seguidores / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : l.seguidores.toLocaleString('pt-BR')) + ' seguidores' }));
     chips.push(el('span', { class: 'chip m', text: PRESENCA[l.site_status] || 'Site a conferir' }));
+    if (l.google_nota != null) chips.push(el('span', { class: 'chip', text: `Google ${l.google_nota.toLocaleString('pt-BR')} ★${l.google_avaliacoes ? ' (' + l.google_avaliacoes.toLocaleString('pt-BR') + ')' : ''}` }));
+    else if (l.pesquisado_em) chips.push(el('span', { class: 'chip m', text: 'Sem nota no Google' }));
+    chips.push(el('span', { class: 'chip ' + (l.tem_ia === 'sim' ? 'v' : 'm'), text: l.tem_ia === 'sim' ? 'Já usa IA' : l.tem_ia === 'nao' ? 'Sem IA' : 'IA a conferir' }));
     if (l.bio_link) chips.push(el('span', { class: 'chip m', text: 'Link na bio' }));
   } else {
     chips.push(el('span', { class: 'chip u-' + u.n, text: u.nome }));
@@ -1233,9 +1237,49 @@ function viewPrints() {
   const ls = todosPrints().sort((a, b) => String(b.criado_em).localeCompare(String(a.criado_em)) || (b.seguidores || 0) - (a.seguidores || 0));
   S.ordem = ls.map(l => l.id);
   const barra = el('div', { class: 'prints-bar' }, el('p', { class: 'hint', text: 'Cada empresa tem o print que você mandou, o Instagram, o WhatsApp e a ficha completa. Elas não entram no Radar nem na Urgência.' }),
-    el('button', { class: 'btn gold', type: 'button', onclick: abrirNovoPrint }, ico('camera'), 'Adicionar print'));
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', id: 'btn-pesq-todos', onclick: () => pesquisarWeb(todosPrints().filter(l => !l.pesquisado_em).map(l => l.id)) }, ico('busca'), 'Pesquisar todos na web'), el('button', { class: 'btn gold', type: 'button', onclick: abrirNovoPrint }, ico('camera'), 'Adicionar print')));
   const col = coluna('prints', 'Prints salvos', 'Do Instagram, do jeito que você achou', ls, { h: 40, i: 'camera', mostrarNicho: true, grade: true, vazio: 'Clique em "Adicionar print" e mande o print de um perfil do Instagram.' });
   return el('div', null, barra, el('div', { class: 'board' }, col));
+}
+// Pesquisa na web de cada empresa dos prints: nota do Google, telefone, Instagram, site e se já usa IA.
+// Roda no app do computador (com a chave da API do Claude); no painel online a pesquisa é feita pelo Claude Code.
+async function pesquisarWeb(ids) {
+  ids = ids.filter(id => S.leads.has(id));
+  if (!ids.length) { toast('Todas as empresas dos prints já foram pesquisadas.'); return; }
+  if (!MODO_LOCAL) { toast('Aqui no painel online a pesquisa é feita pelo Claude Code. Peça: "pesquise as empresas dos prints". No app do Mac é só clicar.'); return; }
+  if (!mem('radar.apikey') || !S.sample) { toast('Coloque sua chave da API do Claude em Perfil e configurações para pesquisar na web.'); return; }
+  if (S.pesquisando) return; S.pesquisando = true;
+  let feitas = 0;
+  for (const id of ids) {
+    const l = S.leads.get(id); if (!l) continue;
+    toast(`Pesquisando ${l.nome} (${feitas + 1} de ${ids.length})…`);
+    const prompt = `Pesquise na web a empresa abaixo para a ${S.config.empresa}, uma agência que vende: ${S.config.servicos}.
+EMPRESA: ${l.nome}${l.cidade ? ' · ' + l.cidade + '/' + (l.uf || 'RS') : ''}. Instagram: ${l.instagram || 'não informado'}. Link da bio: ${l.bio_link || 'não informado'}. Telefone conhecido: ${l.telefone || 'nenhum'}.
+Descubra, usando só fontes públicas: (1) nota e quantidade de avaliações no Google; (2) telefone/WhatsApp completo; (3) Instagram confirmado, seguidores e o link da bio (abra esse link para ver para onde leva); (4) se tem site próprio e se ele é bom ou fraco; (5) se já usa chatbot, assistente virtual ou atendimento com IA (widget de chat no site, menu automático no WhatsApp, ManyChat/Typebot etc.): "sim", "nao" (você viu o site ou a bio e não achou) ou "" se não deu para verificar.
+REGRA ABSOLUTA: não invente nada. Campo que você não achou fica null (ou ""). Telefone só se apareceu completo numa fonte.
+Responda só com um objeto JSON: {"google_nota":número|null,"google_avaliacoes":número|null,"outras_avaliacoes":"ex.: TripAdvisor 4,5 (230)"|"","telefone":"só dígitos com DDD"|"","instagram":"@handle"|"","seguidores":número|null,"bio_link":"url"|"","site":"url"|"","site_status":"sem_site | so_instagram | so_linktree | site_fraco | tem_site | nao_encontrado","tem_ia":"sim | nao | ''","ia_evidencia":"1 frase","problemas":["o que está fraco, observado"],"sinais_de_caixa":["fatos concretos"],"fontes":["urls"]}`;
+    try {
+      const x = await S.sample.json(prompt, { effort: 'medium', maxTokens: 16000, serverTools: [
+        { type: 'web_search_20260209', name: 'web_search', max_uses: 10, user_location: { type: 'approximate', country: 'BR' } },
+        { type: 'web_fetch_20260209', name: 'web_fetch', max_uses: 6 }] });
+      const o = Array.isArray(x) ? x[0] : x; if (!o || typeof o !== 'object') throw new Error('vazio');
+      const tel = String(o.telefone ?? '').replace(/\D/g, '').replace(/^55(?=\d{10,11}$)/, '');
+      const patch = { pesquisado_em: agora(), atualizado_em: agora(), tem_ia: ['sim', 'nao'].includes(o.tem_ia) ? o.tem_ia : '', ia_evidencia: str(o.ia_evidencia), outras_avaliacoes: str(o.outras_avaliacoes) };
+      if (num(o.google_nota) != null) { patch.google_nota = num(o.google_nota); patch.google_avaliacoes = num(o.google_avaliacoes); }
+      if (tel.length === 10 || tel.length === 11) { patch.telefone = tel; patch.telefone_tipo = tel.length === 11 ? 'celular' : 'fixo'; }
+      if (/^@[A-Za-z0-9._]{1,30}$/.test(str(o.instagram))) patch.instagram = o.instagram;
+      if (num(o.seguidores) != null) patch.seguidores = num(o.seguidores);
+      if (str(o.bio_link)) patch.bio_link = str(o.bio_link);
+      if (seguro(str(o.site))) patch.site = str(o.site);
+      if (['sem_site', 'so_instagram', 'so_linktree', 'site_fraco', 'tem_site', 'nao_encontrado'].includes(o.site_status)) patch.site_status = o.site_status;
+      if (arr(o.problemas).length) patch.problemas = arr(o.problemas);
+      if (arr(o.sinais_de_caixa).length) patch.sinais_de_caixa = arr(o.sinais_de_caixa);
+      if (arr(o.fontes).length) patch.fontes = arr(o.fontes).slice(0, 8);
+      await atualizarLead(id, patch); feitas++;
+    } catch (e) { toast(`Não consegui pesquisar ${l.nome}: ${erroIA(e)}`); }
+  }
+  S.pesquisando = false;
+  toast(`${feitas} de ${ids.length} ${ids.length === 1 ? 'empresa pesquisada' : 'empresas pesquisadas'}.`);
 }
 function reduzirPrint(file) {
   return new Promise((ok, falha) => {
@@ -1427,6 +1471,8 @@ function renderDrawer() {
         linha('Instagram', el('div', { class: 'ig-edit grow' }, igCampo, el('button', { class: 'btn sm', type: 'button', onclick: salvarIg }, 'Salvar'),
           el('span', { class: 'hint', style: { width: '100%' }, text: ig ? [l.seguidores != null ? `${l.seguidores.toLocaleString('pt-BR')} seguidores` : '', l.instagram_status === 'fraco' ? 'perfil fraco' : l.instagram_status === 'bom' ? 'perfil bem cuidado' : ''].filter(Boolean).join(' · ') || 'Perfil encontrado' : 'Achou o perfil? Cole o @ aqui e salve.' }))),
         l.bio_link ? linha('Link na bio', el('span', { class: 'v', text: l.bio_link })) : null,
+        ehPrint ? linha('Sistema de IA', el('span', { class: 'v', text: l.tem_ia === 'sim' ? 'Já usa: ' + (l.ia_evidencia || 'sim') : l.tem_ia === 'nao' ? 'Não tem' + (l.ia_evidencia ? ' · ' + l.ia_evidencia : '') : 'A conferir' })) : null,
+        l.outras_avaliacoes ? linha('Outras notas', el('span', { class: 'v', text: l.outras_avaliacoes })) : null,
         linha('Site', site ? el('a', { class: 'v', href: site, target: '_blank', rel: 'noopener', text: site.replace(/^https:\/\//, '') }) : el('span', { class: 'hint', text: l.site || PRESENCA[l.site_status] || 'não encontrado' })),
         linha('Google', el('span', { class: 'v', text: [l.google_nota != null ? `${l.google_nota.toLocaleString('pt-BR')} ★` : '', avaliacoes(l) ? `${avaliacoes(l).toLocaleString('pt-BR')} avaliações` : ''].filter(Boolean).join(' · ') || '—' }))),
       secChecagem(l),
@@ -1444,7 +1490,7 @@ function renderDrawer() {
       l.fontes.length ? el('div', { class: 'sec fontes' }, el('h4', { text: 'Fontes' + (l.confianca ? ` · confiança ${l.confianca}` : '') }), l.fontes.slice(0, 6).map(u => seguro(u) ? el('div', null, el('a', { href: u, target: '_blank', rel: 'noopener', text: u.replace(/^https:\/\/(www\.)?/, '').slice(0, 70) })) : el('div', { class: 'hint', text: u.slice(0, 70) }))) : null),
     el('div', { class: 'dr-f' },
       el('div', { class: 'row' }, el('button', { class: 'btn sm', text: '← Anterior', disabled: i <= 0, onclick: () => ir(-1) }), el('button', { class: 'btn sm', text: 'Próximo →', disabled: i < 0 || i >= S.ordem.length - 1, onclick: () => ir(1) })),
-      el('div', { class: 'row' }, el('button', { class: 'btn sm', onclick: () => abrirRaioX(l.id) }, ico('pulso'), 'Raio-X digital'), S.sample ? el('button', { class: 'btn sm', onclick: () => gerarProposta(l.id) }, ico('doc'), 'Gerar proposta') : null, S.sample ? el('button', { class: 'btn sm', onclick: () => { abrirChat(); enviarChat(`Analise a empresa "${l.nome}" (id ${l.id}) e me diga: o que vender primeiro, quanto cobrar e como conduzir a conversa.`); } }, ico('brilho'), `Analisar com a ${nomeIA()}`) : null, excluir)));
+      el('div', { class: 'row' }, ehPrint ? el('button', { class: 'btn sm', id: 'd-pesq', onclick: () => pesquisarWeb([l.id]) }, ico('busca'), l.pesquisado_em ? 'Pesquisar de novo' : 'Pesquisar na web') : null, el('button', { class: 'btn sm', onclick: () => abrirRaioX(l.id) }, ico('pulso'), 'Raio-X digital'), S.sample ? el('button', { class: 'btn sm', onclick: () => gerarProposta(l.id) }, ico('doc'), 'Gerar proposta') : null, S.sample ? el('button', { class: 'btn sm', onclick: () => { abrirChat(); enviarChat(`Analise a empresa "${l.nome}" (id ${l.id}) e me diga: o que vender primeiro, quanto cobrar e como conduzir a conversa.`); } }, ico('brilho'), `Analisar com a ${nomeIA()}`) : null, excluir)));
   const waRow = dr.querySelector('.sec .row .btn.wa'); if (waRow) waRow.addEventListener('click', () => { salvarCampos(); aposWhats(l); });
   const veu = el('div', { class: 'veil d', onclick: fecharLead });
   if (jaAberta) { dr.style.animation = 'none'; veu.style.animation = 'none'; }
@@ -1715,6 +1761,7 @@ function secChecagem(l) {
     el('p', { class: 'hint', text: 'Abra o Instagram, olhe a bio e os últimos posts e marque aqui. O painel recalcula a urgência na hora. Pequena ou com Instagram parado sai do topo.' }),
     grupo('Posta', 'ig_atividade', [['semanal', 'Toda semana'], ['mensal', 'Às vezes'], ['parado', 'Parado']]),
     grupo('Porte', 'porte', [['alto', 'Alto padrão'], ['medio', 'Médio'], ['pequeno', 'Pequeno']]),
+    grupo('IA', 'tem_ia', [['nao', 'Não tem IA'], ['sim', 'Já usa IA']]),
     el('div', { class: 'chk-g' }, el('span', { class: 'k', text: 'Bio' }), el('div', { class: 'bio-l' }, link, tipo, el('button', { class: 'btn sm', type: 'button', onclick: salvarLink }, 'Salvar'))),
     l.analise ? el('p', { class: 'hint', text: 'Análise: ' + l.analise }) : null,
     l.checado_em ? el('p', { class: 'hint', text: 'Conferido em ' + quando(l.checado_em) }) : null);
