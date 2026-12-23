@@ -2,7 +2,7 @@ import { lang, t } from '../i18n.js';
 
 /**
  * Os exemplos que parecem o aplicativo de verdade, com tudo acontecendo sozinho: Instagram,
- * site, compra, WhatsApp, direct, assistente. Cada [data-app="nome"] vira uma tela
+ * site, compra, WhatsApp, direct, assistente, painel. Cada [data-app="nome"] vira uma tela
  * e só anda enquanto está visível. Usado na página inicial e em como-trabalhamos/.
  * Para mudar uma conversa, é só mexer em CONVERSAS (e na tradução, em src/i18n/).
  */
@@ -113,6 +113,22 @@ const TELAS = {
       <div class="chat__falas">${balao('eu', t('Quero o Mantiqueira de Minas, 250 g.'), '14:01')}${balao('ele', t('Ótima escolha! Segue o link para pagar.'), '14:01')}${balao('eu', t('Paguei!'), '14:02')}</div></div>
     <div class="etapa etapa--pago">${status('14:02')}<i>${I.certo}</i><b>${t('Compra aprovada')}</b><p>Mantiqueira de Minas, 250 g</p><strong>R$ 52,00</strong><small>${t('Chega na sua casa na sexta.')}</small></div>
     <i class="toque"></i>`,
+  painel: () => `${status('14:05')}
+    <div class="painel__topo"><div><small>${t('Painel')}</small><b>${t('Sua empresa hoje')}</b></div><i>D</i></div>
+    <div class="painel__cards">
+      <div class="painel__card painel__card--grande"><small>${t('Vendas hoje')}</small><b data-conta="4870" data-real>R$ 0</b><em>+18%</em></div>
+      <div class="painel__card"><small>${t('Pedidos')}</small><b data-conta="37">0</b></div>
+      <div class="painel__card"><small>${t('Clientes novos')}</small><b data-conta="12">0</b></div>
+      <div class="painel__card"><small>${t('Na agenda')}</small><b data-conta="8">0</b></div>
+    </div>
+    <div class="painel__grafico"><small>${t('Vendas da semana')}</small><div class="painel__barras">${[0.46, 0.62, 0.5, 0.74, 0.68, 0.9, 1].map((h, k) => `<i style="--h: ${h}; --k: ${k}"></i>`).join('')}</div></div>
+    <div class="painel__lista"><small>${t('Últimos pedidos')}</small><ul>
+      <li class="painel__novo"><span>#1043</span><b>R$ 189,90</b><em>${t('Pago')}</em></li>
+      <li><span>#1042</span><b>R$ 74,00</b><em>${t('Enviado')}</em></li>
+      <li><span>#1041</span><b>R$ 312,50</b><em>${t('Entregue')}</em></li>
+      <li><span>#1040</span><b>R$ 58,00</b><em>${t('Entregue')}</em></li>
+    </ul></div>
+    <div class="painel__aviso"><i>${I.certo}</i><div><b>${t('Novo pedido')}</b><small>#1043 · R$ 189,90</small></div><time>${t('agora')}</time></div>`,
 };
 
 /* ---------- o que acontece em cada tela ---------- */
@@ -162,6 +178,26 @@ const CENAS = {
     el.dataset.passo = '3'; // toca em enviar mensagem
     await espera(2000);
   },
+  async painel(el, espera) {
+    el.dataset.passo = '0';
+    const numeros = [...el.querySelectorAll('[data-conta]')];
+    const escreve = (f) => numeros.forEach((n) => {
+      const v = Math.round(Number(n.dataset.conta) * f);
+      n.textContent = 'real' in n.dataset ? `R$ ${v.toLocaleString('pt-BR')}` : String(v);
+    });
+    escreve(0);
+    await espera(500);
+    el.dataset.passo = '1'; // as barras sobem e os números contam
+    for (let i = 1; i <= 30; i += 1) {
+      escreve(1 - (1 - i / 30) ** 3);
+      await espera(45);
+    }
+    await espera(2200);
+    el.dataset.passo = '2'; // chega um pedido novo
+    await espera(3600);
+    el.dataset.passo = '3'; // o aviso sai e fica a lista atualizada
+    await espera(2400);
+  },
   async funil(el, espera) {
     for (let k = 0; k < 4; k += 1) {
       el.dataset.passo = String(k);
@@ -183,6 +219,12 @@ function parada(el, nome) {
   }
   if (nome === 'insta') el.dataset.passo = '1';
   if (nome === 'funil') el.dataset.passo = '0';
+  if (nome === 'painel') {
+    el.dataset.passo = '3';
+    el.querySelectorAll('[data-conta]').forEach((n) => {
+      n.textContent = 'real' in n.dataset ? `R$ ${Number(n.dataset.conta).toLocaleString('pt-BR')}` : n.dataset.conta;
+    });
+  }
   el.querySelectorAll('.aviso').forEach((a) => a.classList.add('is-on'));
 }
 

@@ -440,7 +440,7 @@ body {
 /* a vitrine: uma coluna por serviço, com o que a pessoa quer e o botão Ver */
 .mapa__metas {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(10px, 1.2vw, 18px);
   margin: 0;
   padding: 0;
@@ -577,7 +577,7 @@ body {
 .palco__passos {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   padding-top: 22px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
@@ -586,10 +586,11 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 11px;
+  gap: 10px;
   height: 84px;
   font-weight: 700;
-  font-size: clamp(15px, 1.35vw, 19px);
+  font-size: clamp(14px, 1.2vw, 18px);
+  white-space: nowrap;
   color: #b9c7ee;
   transition: color 0.3s;
 }
@@ -1403,7 +1404,7 @@ body {
   }
 }
 
-/* cinco objetivos: em tela menor, três em cima e dois embaixo; no celular, dois a dois e o último inteiro */
+/* seis objetivos: em tela menor, três em cima e três embaixo; no celular, dois a dois */
 @media (max-width: 1000px) {
   .mapa .mapa__metas {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1411,16 +1412,10 @@ body {
   .mapa__metas .meta {
     grid-column: span 2;
   }
-  .mapa__metas .meta:nth-child(n + 4) {
-    grid-column: span 3;
-  }
 }
 @media (max-width: 800px) {
   .mapa__metas .meta {
     grid-column: span 3;
-  }
-  .mapa__metas .meta:last-child {
-    grid-column: 1 / -1;
   }
 }
 

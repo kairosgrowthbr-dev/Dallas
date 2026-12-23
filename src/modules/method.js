@@ -5,7 +5,7 @@
  */
 
 // quanto cada passo fica na frente do palco, o bastante para a cena do celular acontecer
-const TEMPOS = [7600, 9500, 12500, 15000, 15000];
+const TEMPOS = [7600, 9500, 12500, 15000, 15000, 9800];
 
 export function initMethod(opts = {}) {
   const palco = initPalco(opts);

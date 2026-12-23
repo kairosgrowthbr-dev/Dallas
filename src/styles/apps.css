@@ -670,3 +670,196 @@
     transition: none !important;
   }
 }
+
+/* ---------- painel: o sistema da empresa, com os números chegando na hora ---------- */
+.app--painel {
+  gap: 10px;
+  padding-bottom: 14px;
+  color: #e9eefc;
+  background: radial-gradient(120% 60% at 100% 0%, rgba(214, 170, 74, 0.16), transparent 60%), linear-gradient(180deg, #0d1736, #07102a);
+}
+.app--painel small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #8fa1cf;
+}
+.painel__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 18px 0;
+}
+.painel__topo b {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.painel__topo i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font: 700 14px/1 Georgia, serif;
+  font-style: normal;
+  color: #1a1204;
+  background: linear-gradient(140deg, #f4d58a, #c89a3a);
+}
+.painel__cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 7px;
+  padding: 0 14px;
+}
+.painel__card {
+  padding: 9px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+.painel__card b {
+  display: block;
+  margin-top: 2px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.painel__card--grande {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+  background: linear-gradient(135deg, rgba(40, 92, 255, 0.35), rgba(40, 92, 255, 0.08));
+}
+.painel__card--grande small {
+  flex-basis: 100%;
+}
+.painel__card--grande b {
+  font-size: 25px;
+}
+.painel__card--grande em {
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 700;
+  color: #4ee39a;
+}
+.painel__grafico,
+.painel__lista {
+  margin: 0 14px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+}
+.painel__barras {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  height: 66px;
+  margin-top: 8px;
+}
+.painel__barras i {
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(180deg, #5b8cff, #2449c9);
+  transform: scaleY(0.04);
+  transform-origin: bottom;
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--k) * 70ms);
+}
+.painel__barras i:last-child {
+  background: linear-gradient(180deg, #f4d58a, #c89a3a);
+}
+.app--painel:not([data-passo='0']) .painel__barras i {
+  transform: none;
+}
+.painel__lista ul {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.painel__lista li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  height: 27px;
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  transition: height 0.5s, opacity 0.5s, background 1.2s;
+}
+.painel__lista li:first-child {
+  border-top: 0;
+}
+.painel__lista span {
+  color: #8fa1cf;
+}
+.painel__lista em {
+  font-size: 10.5px;
+  font-style: normal;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+  color: #a9c1ff;
+  background: rgba(91, 140, 255, 0.16);
+}
+.painel__novo em {
+  color: #4ee39a;
+  background: rgba(78, 227, 154, 0.14);
+}
+.app--painel[data-passo='0'] .painel__novo,
+.app--painel[data-passo='1'] .painel__novo {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+.app--painel[data-passo='2'] .painel__novo {
+  background: rgba(214, 170, 74, 0.14);
+}
+.painel__aviso {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 18px;
+  color: #0c0f14;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  transform: translateY(-120%);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s;
+}
+.app--painel[data-passo='2'] .painel__aviso {
+  opacity: 1;
+  transform: none;
+}
+.painel__aviso > i {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: #fff;
+  background: #1fb46b;
+}
+.painel__aviso > i svg {
+  width: 17px;
+  height: 17px;
+}
+.painel__aviso div {
+  flex: 1;
+}
+.painel__aviso b {
+  font-size: 13px;
+}
+.painel__aviso small {
+  color: #5a6378;
+}
+.painel__aviso time {
+  align-self: flex-start;
+  font-size: 10.5px;
+  color: #5a6378;
+}
