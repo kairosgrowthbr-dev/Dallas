@@ -263,8 +263,9 @@ const folga = () => new Promise((segue) => requestAnimationFrame(() => setTimeou
 
 export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceMotion = false, leve = false }) {
   const render = new WebGLRenderer({ canvas: tela, alpha: true, antialias: true });
-  // o pelo é fino: em tela comum desenha em dobro para não serrilhar
-  let nitidez = leve ? Math.min(window.devicePixelRatio || 1, 1.75) : 2;
+  // o pelo é fino: desenha um pouco acima da tela comum para não serrilhar, sem pesar na placa de vídeo
+  const dpr = window.devicePixelRatio || 1;
+  let nitidez = leve ? Math.min(dpr, 1.5) : Math.min(Math.max(dpr, 1.25), 1.5);
   render.setPixelRatio(nitidez);
   render.shadowMap.enabled = true;
   render.shadowMap.type = PCFShadowMap;
@@ -799,24 +800,29 @@ export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceM
 
   let visto = false;
   let antes = 0;
-  let soma40 = 0;
+  let somaQuadros = 0;
   let quantos = 0;
   const quadro = (agora) => {
     if (!visto) return;
     const passou = agora - antes;
+    // tela de 120 Hz ou mais: desenha no máximo 60 vezes por segundo, o movimento é o mesmo e pesa a metade
+    if (passou < 11) {
+      requestAnimationFrame(quadro);
+      return;
+    }
     antes = agora;
     desenha(Math.min(0.04, passou / 1000));
-    // aparelho que não acompanha: desenha com menos pontos, até ficar liso
+    // aparelho que não acompanha 60 por segundo: desenha com menos pontos, até ficar liso
     if (passou < 200) {
-      soma40 += passou;
+      somaQuadros += passou;
       quantos += 1;
     }
-    if (quantos === 40) {
-      if (soma40 > 40 * 24 && nitidez > 1) {
-        nitidez = Math.max(1, nitidez - 0.35);
+    if (quantos === 30) {
+      if (somaQuadros > 30 * 19 && nitidez > 0.8) {
+        nitidez = Math.max(0.8, nitidez - 0.2);
         render.setPixelRatio(nitidez);
       }
-      soma40 = 0;
+      somaQuadros = 0;
       quantos = 0;
     }
     requestAnimationFrame(quadro);
