@@ -144,6 +144,10 @@ def som(tipo):
     if tipo == "baque": x = tt(.5); return (np.sin(2 * np.pi * (45 * x + 60 * .05 * (1 - np.exp(-x / .05)))) * np.exp(-x / .14) + lp(ruido(.5), 500) * np.exp(-x / .04) * .5) * .7
     if tipo == "vibra": x = tt(.55); return lp(np.sign(np.sin(2 * np.pi * 150 * x)), 500) * ((x % .19) < .12) * .2
     if tipo == "sobe": x = tt(.25); return np.sin(2 * np.pi * (500 * x + 1400 * x ** 2)) * np.sin(np.pi * x / .25) * .22
+    if tipo == "impacto": x = tt(.9); return (np.sin(2 * np.pi * (34 * x + 90 * .07 * (1 - np.exp(-x / .07)))) * np.exp(-x / .28) + lp(ruido(.9), 900) * np.exp(-x / .07) * .6 + hp(ruido(.9), 4000) * np.exp(-x / .02) * .25) * .85
+    if tipo == "whoosh": x = tt(.42); r = ruido(.42); k = x / .42; return (lp(hp(r, 300), 1200) * (1 - k) + lp(hp(r, 1500), 7000) * k) * np.sin(np.pi * k) ** 1.5 * .34
+    if tipo == "brilho": x = tt(.6); return sum(np.sin(2 * np.pi * f * x) * np.exp(-np.maximum(x - i * .05, 0) / .12) * (x >= i * .05) for i, f in enumerate((1568, 1976, 2349, 3136))) * .09
+    if tipo == "glitch": x = tt(.2); f = 90 + 900 * rng.random(len(x) // 400 + 1).repeat(400)[:len(x)]; return np.sign(np.sin(2 * np.pi * f * x)) * (ruido(.2) > -.3) * np.minimum((.2 - x) / .03, 1) * .1
     raise SystemExit("som desconhecido: " + tipo)
 
 T0 = {l["id"]: l["t0"] for l in linha}; PALT = {l["id"]: [x[1] for x in l["pal"]] for l in linha}

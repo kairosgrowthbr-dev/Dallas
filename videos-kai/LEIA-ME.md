@@ -27,3 +27,17 @@ Regras: o Kai é o mesmo em todos os vídeos. Mascote de outra marca não é cop
 - `corta-voz.py v1:kai v2:dono ...` corta cada gravação longa em uma fala por arquivo (`cb/<chave>.wav`), no ponto mais silencioso entre duas falas.
 - `som.py` acelera a fala só 6% (antes 13%), para a voz ficar natural: os vídeos ficam entre 166 e 182 palavras por minuto.
 - Nenhuma voz é clonada de outra pessoa.
+
+## Mudanças de 25/12 (quarta versão): visual 3D e legenda cinética
+
+- O personagem laranja passa a se chamar "Claude" nos vídeos (etiqueta de nome e fala do Léo). O desenho continua próprio; não é o mascote oficial da Anthropic, e o canal deve dizer que não é oficial.
+- Legenda: frase curta (até 3 palavras) em maiúsculas, fonte Lilita One, com contorno, volume 3D e degradê. Cada palavra cai quando é dita; a palavra da vez cresce, acende na cor de quem fala e ganha brilho.
+- Cartões (`cx`) viram placas 3D: têm espessura, giram de leve, entram tombando, com vidro e borda de luz. O celular também gira e tem lateral.
+- Fundo (`fundo`) com chão de grade em perspectiva que corre para a câmera, linha de horizonte, feixes de luz e partículas em profundidade. `chao: 0` tira o chão. `tema(cor)` define a cor de luz quando o vídeo não usa `fundo`.
+- `numerao("1", t, t0, {cor})`: número gigante em 3D que vem girando, bate na tela e sobe (usado em "Erro 1, 2, 3").
+- `tx(..., { f: "D" })`: título de destaque em 3D, na mesma letra da legenda.
+- `faixa` e `nome` viram placas de vidro escuro com borda de luz; "Erro 2 de 3" mostra três marcadores.
+- `camera`: balanço leve em 3D, soco nos impactos e chicotada com borrão nas trocas de cena. `giro: 0, whip: 0` desliga quando o fundo está dentro da câmera (caso do `v2.js`).
+- `efeitos`: anéis com separação de cor, risco de lente, faíscas, falha de imagem e vinheta.
+- Sons novos em `som.py`: `impacto`, `whoosh`, `brilho` e `glitch`, marcados em `sfx.json`.
+- Fontes novas na pasta: `@fontsource/lilita-one` e `@fontsource/unbounded` (instale com `npm install`).

@@ -43,7 +43,7 @@
   }
 
   window.cena = (t) => {
-    let i = 0; PL.forEach(([id], j) => { if (t >= em(id) - 0.07) i = j; });
+    tema(COR); let i = 0; PL.forEach(([id], j) => { if (t >= em(id) - 0.07) i = j; });
     const [id, tipo] = PL[i]; let j = i; while (j > 0 && PL[j - 1][1] === tipo) j--;
     const t0 = em(PL[j][0]) - 0.07, d = t - t0, emK = EK[id] || "normal", emD = ED[id] || "normal";
     const bk = boca("kai", t), bd = boca("dono", t), empurra = 1 + Math.min(d, 5) * 0.012, treme = [sn(t * 1.3) * 5, cs(t * 1.1) * 4];
@@ -67,13 +67,13 @@
     } else if (tipo === "D" || tipo === "DD") {
       const g = tipo === "DD";
       s = sala(t, { z: 1.7, dx: 210, blur: 9, mesa: 1900 }) + dono({ x: 540, y: g ? 2150 : 1800, s: g ? 2.15 : 1.58, t, emo: emD, boca: bd, olhar: [0.5, 0], rot: g ? sn(t * 22) * 1.4 : sn(t * 1.2) * 1 });
-      if (id === "d5") p += tx("?", { x: 850, y: 760, size: 240, cor: AZUL, sc: entra(t, em("d5") + 0.1, 0.4), rot: 12 });
-      if (id === "d6") p += tx("!", { x: 880, y: 700, size: 300, cor: RUIM, sc: entra(t, em("d6") + 0.15, 0.3) * (1 + 0.08 * sn(t * 20)), rot: 10 });
+      if (id === "d5") p += tx("?", { f: "D", x: 850, y: 760, size: 240, cor: AZUL, sc: entra(t, em("d5") + 0.1, 0.4), rot: 12 });
+      if (id === "d6") p += tx("!", { f: "D", x: 880, y: 700, size: 300, cor: RUIM, sc: entra(t, em("d6") + 0.15, 0.3) * (1 + 0.08 * sn(t * 20)), rot: 10 });
     } else s = sala(t, { z: 1.3, blur: 12, mesa: 1700 }) + montagem(t);
     const corta = Math.max(0, 1 - d / 0.12) * 0.05;
-    let fora = camera(s + p, { sc: empurra + corta + (tipo === "DD" ? 0.02 * sn(t * 30) : 0), x: treme[0], y: treme[1], oy: 1100 });
+    let fora = camera(s + p, { sc: empurra + corta + (tipo === "DD" ? 0.02 * sn(t * 30) : 0), x: treme[0], y: treme[1], oy: 1100, giro: 0, whip: 0 });
     const f = falando(t) || D.falas.filter((x) => x.t0 <= t).pop() || D.falas[0], eKai = f.q === "kai";
-    fora += tipo === "M" ? faixa("Turno da noite", t, em("k4a"), { cor: COR, tinta: "#1a0d00" }) : id === "k8" ? faixa("Sua vez", t, em("k8"), { cor: "#fff", tinta: "#0d1030" }) : faixa(eKai ? "Kai" : "Léo", t, f.t0 - 0.05, { cor: eKai ? COR : AZUL, tinta: eKai ? "#1a0d00" : "#fff" });
+    fora += tipo === "M" ? faixa("Turno da noite", t, em("k4a"), { cor: COR, tinta: "#1a0d00" }) : id === "k8" ? faixa("Sua vez", t, em("k8"), { cor: "#fff", tinta: "#0d1030" }) : faixa(eKai ? "Claude" : "Léo", t, f.t0 - 0.05, { cor: eKai ? COR : AZUL, tinta: eKai ? "#1a0d00" : "#fff" });
     fora += efeitos(t, { cor: COR }) + legenda(t, { cores: { kai: COR, dono: AZUL }, tinta: { kai: "#1a0d00", dono: "#fff" } });
     fora += `<div style="position:absolute;left:0;top:0;height:10px;width:${(t / D.dur) * 1080}px;background:${COR}"></div>`;
     return fora;

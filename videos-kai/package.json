@@ -13,7 +13,9 @@
     "@fontsource/baloo-2": "^6.0.0",
     "@fontsource/bricolage-grotesque": "^6.0.0",
     "@fontsource/figtree": "^6.0.0",
+    "@fontsource/lilita-one": "^6.0.0",
     "@fontsource/nunito": "^6.0.0",
-    "@fontsource/rubik": "^6.0.0"
+    "@fontsource/rubik": "^6.0.0",
+    "@fontsource/unbounded": "^6.0.0"
   }
 }
