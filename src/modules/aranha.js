@@ -180,7 +180,7 @@ function emCamadas(base, quantas) {
   return g;
 }
 function bola(lx, ly, lz, quadrado = 1, molda) {
-  const g = new SphereGeometry(1, 48, 32);
+  const g = new SphereGeometry(1, 40, 28);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i += 1) {
     const v = [p.getX(i), p.getY(i), p.getZ(i)].map((c) => Math.sign(c) * Math.abs(c) ** quadrado);
@@ -265,7 +265,7 @@ export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceM
   const render = new WebGLRenderer({ canvas: tela, alpha: true, antialias: true });
   // o pelo é fino: desenha um pouco acima da tela comum para não serrilhar, sem pesar na placa de vídeo
   const dpr = window.devicePixelRatio || 1;
-  let nitidez = leve ? Math.min(dpr, 1.5) : Math.min(Math.max(dpr, 1.25), 1.5);
+  let nitidez = Math.min(Math.max(dpr, 1), 1.25);
   render.setPixelRatio(nitidez);
   render.shadowMap.enabled = true;
   render.shadowMap.type = PCFShadowMap;
@@ -296,7 +296,8 @@ export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceM
   await folga();
 
   /* ---------- o corpo ---------- */
-  const CAMADAS = leve ? 11 : 18;
+  // menos camadas pesa bem menos na placa de vídeo e o pelo continua cheio
+  const CAMADAS = leve ? 8 : 12;
   const invisivel = new MeshBasicMaterial({ colorWrite: false, depthWrite: false });
   const parte = (base, camadas, material, pai) => {
     const m = new Mesh(camadas, material);
@@ -812,14 +813,14 @@ export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceM
     }
     antes = agora;
     desenha(Math.min(0.04, passou / 1000));
-    // aparelho que não acompanha 60 por segundo: desenha com menos pontos, até ficar liso
+    // aparelho que engasga: basta alguns quadros atrasados para desenhar com menos pontos, até ficar liso
     if (passou < 200) {
-      somaQuadros += passou;
+      if (passou > 22) somaQuadros += 1;
       quantos += 1;
     }
-    if (quantos === 30) {
-      if (somaQuadros > 30 * 19 && nitidez > 0.8) {
-        nitidez = Math.max(0.8, nitidez - 0.2);
+    if (quantos === 40) {
+      if (somaQuadros >= 4 && nitidez > 0.7) {
+        nitidez = Math.max(0.7, nitidez - 0.15);
         render.setPixelRatio(nitidez);
       }
       somaQuadros = 0;
