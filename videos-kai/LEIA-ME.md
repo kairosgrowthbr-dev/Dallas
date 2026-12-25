@@ -41,3 +41,29 @@ Regras: o Kai é o mesmo em todos os vídeos. Mascote de outra marca não é cop
 - `efeitos`: anéis com separação de cor, risco de lente, faíscas, falha de imagem e vinheta.
 - Sons novos em `som.py`: `impacto`, `whoosh`, `brilho` e `glitch`, marcados em `sfx.json`.
 - Fontes novas na pasta: `@fontsource/lilita-one` e `@fontsource/unbounded` (instale com `npm install`).
+
+## Mudanças de 25/12 (quinta versão): visual limpo, na base da referência nova
+
+O dono mandou uma gravação de tela como referência e pediu a legenda e as letras nessa base. O que mudou no motor:
+
+- Letra: tudo passa para a Inter Tight (títulos, números e textos dos cartões). Na página, os nomes antigos de fonte (`Nunito`, `Figtree`) apontam para os arquivos da Inter Tight, então as cenas não precisaram mudar.
+- Legenda (`legenda`): letra fina no alto, frase de até 3 palavras. A palavra chega borrada e sobe, fica branca enquanto é dita e cinza depois. Fim de frase e número ganham uma caixa de seleção com alças. A frase se centra de novo a cada palavra (a largura é medida num canvas).
+- Marca (`marca`): um orbe de luz que pulsa com a voz, com dois arcos em órbita. É desenho próprio; o logo oficial de outra marca não entra.
+- Marcador (`faixa`): pílula clara embaixo da marca, com círculo na cor do vídeo e marcadores de "N de M".
+- Número (`numerao`): número grande e limpo que sobe de dentro de uma janela, com um anel que se desenha em volta e depois encolhe para o marcador.
+- Título de destaque (`tx` com `f: "D"`): letra pesada com um eco de contorno atrás.
+- Fundo (`fundo`): palco quase preto com luz quente embaixo e poeira no ar. O chão de grade só aparece com `chao`.
+- Cartões, celular e efeitos ficaram mais discretos: fio de luz na borda, anel fino, poucos confetes.
+- Personagem (`kai`): redesenhado. Bloco fosco de cantos redondos, com antena de luz, olhos redondos com brilho, braços curtos e dois pés. É desenho próprio: fica na mesma família de boneco 3D fosco da referência, sem copiar o mascote de outra marca (uma primeira tentativa em forma de gota foi descartada porque lembrava outro personagem conhecido). Ele olha para o maior cartão do quadro sempre que algo aparece (`doisPassos` desenha o quadro duas vezes: a primeira só descobre o foco).
+
+A versão anterior (letra gorda em 3D) está no commit a25386e.
+
+## Pasta `palito/`: vídeo de boneco de palito
+
+Outro formato, com motor próprio: boneco de palito brilhando no escuro, barras douradas e legenda palavra por palavra. Grava em pé (1080x1920) e deitado (1920x1080).
+
+- `palito.js`: o motor (boneco por juntas, barras, câmera, legenda, etiquetas, efeitos). `v5.js`: as cenas de "Ninguém aplaude o seu começo".
+- `roteiro5.json`: falas, destaques, marcas de cena e sons. `som5.py v5`: monta voz, música e efeitos.
+- `grava5.mjs v5 1080 1920 saida.mp4` grava; `foto5.mjs`, `folha5.py` e `confere.mjs` conferem.
+- A narração (`voz5.mp3`, voz de biblioteca do ElevenLabs "Lilson", modelo `eleven_v4`) não vai para o repositório.
+- Sirva a pasta em `http://127.0.0.1:4778` antes de gravar.

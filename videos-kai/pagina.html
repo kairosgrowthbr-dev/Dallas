@@ -3,18 +3,24 @@
 @font-face{font-family:'Rubik';font-weight:700;src:url(node_modules/@fontsource/rubik/files/rubik-latin-700-normal.woff2)}
 @font-face{font-family:'Rubik';font-weight:800;src:url(node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2)}
 @font-face{font-family:'Rubik';font-weight:900;src:url(node_modules/@fontsource/rubik/files/rubik-latin-900-normal.woff2)}
-@font-face{font-family:'Nunito';font-weight:800;src:url(node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2)}
-@font-face{font-family:'Nunito';font-weight:900;src:url(node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff2)}
 @font-face{font-family:'Baloo 2';font-weight:800;src:url(node_modules/@fontsource/baloo-2/files/baloo-2-latin-800-normal.woff2)}
 @font-face{font-family:'Lilita One';font-weight:400;src:url(node_modules/@fontsource/lilita-one/files/lilita-one-latin-400-normal.woff2)}
 @font-face{font-family:'Unbounded';font-weight:900;src:url(node_modules/@fontsource/unbounded/files/unbounded-latin-900-normal.woff2)}
-@font-face{font-family:Figtree;font-weight:500;src:url(node_modules/@fontsource/figtree/files/figtree-latin-500-normal.woff2)}
-@font-face{font-family:Figtree;font-weight:700;src:url(node_modules/@fontsource/figtree/files/figtree-latin-700-normal.woff2)}
-@font-face{font-family:Figtree;font-weight:800;src:url(node_modules/@fontsource/figtree/files/figtree-latin-800-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:700;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:'Inter Tight';font-weight:900;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-900-normal.woff2)}
+@font-face{font-family:'Nunito';font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:'Nunito';font-weight:900;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-800-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:500;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:700;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-600-normal.woff2)}
+@font-face{font-family:Figtree;font-weight:800;src:url(node_modules/@fontsource/inter-tight/files/inter-tight-latin-700-normal.woff2)}
+@font-face{font-family:'Geist Mono';font-weight:500;src:url(node_modules/@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2)}
 html,body{margin:0;background:#000}#p{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Figtree,sans-serif}
 #p *{box-sizing:border-box}
 </style></head><body><div id="p"></div><script src="motor.js"></script><script>
 const q=new URLSearchParams(location.search), V=q.get("v");
-window.pronto=(async()=>{const d=await (await fetch(V+".json")).json(); preparar(d); await new Promise(r=>{const s=document.createElement("script");s.src=V+".js";s.onload=r;document.body.appendChild(s)}); for (const w of [600,700,800,900]) await document.fonts.load(w+" 60px 'Rubik'"); await document.fonts.load("400 60px 'Lilita One'"); await document.fonts.load("900 60px 'Unbounded'"); await document.fonts.load("800 60px 'Nunito'"); await document.fonts.load("900 60px 'Nunito'"); await document.fonts.load("700 30px Figtree"); await document.fonts.load("500 30px Figtree"); await document.fonts.load("800 30px Figtree"); await document.fonts.ready; return d.dur})();
-window.quadro=(t)=>{T=t;document.getElementById("p").innerHTML=window.cena(t)};
+window.pronto=(async()=>{const d=await (await fetch(V+".json")).json(); preparar(d); await new Promise(r=>{const s=document.createElement("script");s.src=V+".js";s.onload=r;document.body.appendChild(s)}); for (const w of [600,700,800,900]) await document.fonts.load(w+" 60px 'Rubik'"); for (const w of [500,600,700,800,900]) await document.fonts.load(w+" 60px 'Inter Tight'"); await document.fonts.load("500 30px Figtree"); await document.fonts.load("800 30px Figtree"); await document.fonts.load("400 60px 'Lilita One'"); await document.fonts.load("900 60px 'Unbounded'"); await document.fonts.load("800 60px 'Nunito'"); await document.fonts.load("900 60px 'Nunito'"); await document.fonts.load("700 30px Figtree"); await document.fonts.load("500 30px Figtree"); await document.fonts.load("800 30px Figtree"); await document.fonts.ready; return d.dur})();
+window.quadro=(t)=>{document.getElementById("p").innerHTML=doisPassos(t)};
 </script></body></html>

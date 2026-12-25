@@ -12,6 +12,13 @@ const sn = Math.sin, cs = Math.cos, PI = Math.PI;
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 /** A cor de luz do vídeo: borda dos cartões, chão, anel do personagem. */
 let LUZ = "#7c5cff";
+/** Para onde o personagem olha: o maior cartão do quadro. O quadro é desenhado duas vezes: a primeira só descobre o foco. */
+let FOCO = null, FOCOP = null, PASSO = 2;
+const foca = (x, y, p) => { if (!FOCO || p > FOCO.p) FOCO = { x, y, p }; };
+function doisPassos(t) { T = t; FOCO = null; PASSO = 1; window.cena(t); FOCOP = FOCO; PASSO = 2; return window.cena(t); }
+/** Quanto o personagem olha para o foco (0 a 1): sempre que algo aparece com som, e de tempos em tempos. */
+function olhaPara(t, sem = 0) { let g = cl(sn(t * 0.85 + sem * 2) * 1.6 + 0.5); for (const [q, tipo] of (D && D.sons) || []) { const d = t - q; if (d > 0 && d < 1.9 && tipo !== "tecla" && tipo !== "clique") g = Math.max(g, eo(d / 0.16) * (1 - eio((d - 1.5) / 0.4))); } return g; }
+const lum = (c) => { const m = /^#(..)(..)(..)$/.exec(c); return m ? (0.299 * parseInt(m[1], 16) + 0.587 * parseInt(m[2], 16) + 0.114 * parseInt(m[3], 16)) / 255 : 0.5; };
 const tema = (c) => { LUZ = c; };
 const mix = (c, p, com = "#fff") => `color-mix(in srgb,${c} ${Math.max(0, Math.min(100, p)).toFixed(0)}%,${com})`;
 
@@ -38,24 +45,25 @@ const falando = (t) => D.falas.find((f) => t >= f.t0 - 0.05 && t <= f.t1 + 0.05)
 
 // ---------- peças ----------
 const st = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(";");
-/** Uma caixa na tela. x,y é o centro. Cartão com sombra vira uma placa 3D: tem espessura, gira de leve, entra tombando e tem vidro e borda de luz. */
+/** Uma caixa na tela. x,y é o centro. Cartão com sombra vira uma placa: tem espessura fina, gira de leve, entra tombando e tem um fio de luz na borda. */
 function cx({ x, y, w, h, r = 0, bg = "none", sh = "", op = 1, sc = 1, rot = 0, html = "", css = "", brd = "", vivo = null }) {
   if (op <= 0.001 || sc <= 0.001) return "";
   const cartao = vivo ?? (!!sh && w >= 150), f = x * 0.013 + y * 0.007;
   if (!cartao) return `<div style="position:absolute;left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;border-radius:${r}px;background:${bg};${sh ? `box-shadow:${sh};` : ""}${brd ? `border:${brd};` : ""}opacity:${op};transform:scale(${sc}) rotate(${rot}deg);${css}">${html}</div>`;
+  if (PASSO === 1 && op > 0.5 && sc > 0.5) foca(x, y, w * h);
   const branco = bg === "#fff", m = cl(360 / w, 0.35, 1);
-  const fy = sn(T * 1.9 + f) * 7, fr = sn(T * 1.3 + f * 2) * 0.7;
-  const ry = sn(T * 1.15 + f * 3) * 10 * m, rx = cs(T * 0.95 + f * 2) * 5 * m + (1 - Math.min(sc, 1)) * 64 - Math.max(0, sc - 1) * 60;
-  let esp = ""; for (let i = 1; i <= 6; i++) esp += `${(-ry * 0.3 * i).toFixed(1)}px ${(i * 2.3).toFixed(1)}px 0 ${branco ? `rgb(${205 - i * 9},${202 - i * 9},${222 - i * 8})` : `rgb(${40 - i * 4},${30 - i * 3},${66 - i * 6})`},`;
+  const fy = sn(T * 1.9 + f) * 6, fr = sn(T * 1.3 + f * 2) * 0.5;
+  const ry = sn(T * 1.15 + f * 3) * 6 * m, rx = cs(T * 0.95 + f * 2) * 3 * m + (1 - Math.min(sc, 1)) * 64 - Math.max(0, sc - 1) * 60;
+  let esp = ""; for (let i = 1; i <= 5; i++) esp += `${(-ry * 0.3 * i).toFixed(1)}px ${(i * 1.7).toFixed(1)}px 0 ${branco ? `rgb(${214 - i * 8},${210 - i * 8},${200 - i * 8})` : `rgb(${30 - i * 3},${27 - i * 3},${36 - i * 3})`},`;
   const p = (T * 0.3 + f) % 1;
-  const vidro = `<div style="position:absolute;inset:0;border-radius:${r}px;overflow:hidden;pointer-events:none">${branco ? "" : `<div style="position:absolute;inset:0;background:linear-gradient(${(180 + ry * 4).toFixed(0)}deg,rgba(255,255,255,.13),transparent 36%)"></div><div style="position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 7px)"></div>`}${w >= 240 && h >= 130 && p < 0.45 ? `<div style="position:absolute;top:-30%;height:160%;width:${w * 0.22}px;left:${(p * 4 - 0.5) * w}px;background:linear-gradient(90deg,transparent,rgba(255,255,255,${branco ? 0.55 : 0.17}),transparent);transform:skewX(-18deg)"></div>` : ""}</div>`;
-  return `<div style="position:absolute;left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;border-radius:${r}px;background:${bg};box-shadow:${esp}0 0 0 2px ${mix(LUZ, 60, "transparent")},0 0 80px -18px ${LUZ}${sh ? "," + sh : ""};${brd ? `border:${brd};` : ""}opacity:${op};transform:perspective(1500px) translateY(${fy.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc}) rotate(${rot + fr}deg);${css}">${html}${vidro}</div>`;
+  const vidro = `<div style="position:absolute;inset:0;border-radius:${r}px;overflow:hidden;pointer-events:none">${branco ? "" : `<div style="position:absolute;inset:0;background:linear-gradient(${(180 + ry * 4).toFixed(0)}deg,rgba(255,255,255,.09),transparent 34%)"></div>`}${w >= 240 && h >= 130 && p < 0.45 ? `<div style="position:absolute;top:-30%;height:160%;width:${w * 0.2}px;left:${(p * 4 - 0.5) * w}px;background:linear-gradient(90deg,transparent,rgba(255,255,255,${branco ? 0.45 : 0.1}),transparent);transform:skewX(-18deg)"></div>` : ""}</div>`;
+  return `<div style="position:absolute;left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;border-radius:${r}px;background:${bg};box-shadow:${esp}0 0 0 1.5px rgba(255,255,255,${branco ? 0 : 0.1}),0 0 90px -34px ${LUZ}${sh ? "," + sh : ""};${brd ? `border:${brd};` : ""}opacity:${op};transform:perspective(1500px) translateY(${fy.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc}) rotate(${rot + fr}deg);${css}">${html}${vidro}</div>`;
 }
 /** Texto centrado em x,y. */
 function tx(s, { x, y, size = 60, cor = "#fff", peso = 800, w = 900, op = 1, sc = 1, rot = 0, f = "T", al = "center", lh = 1.08, css = "" }) {
   if (op <= 0.001 || sc <= 0.001) return "";
-  if (f === "D") { const R = size * 0.06, lado = mix(cor === "#fff" ? LUZ : cor, 50, "#000"); return `<div style="position:absolute;left:${x - w / 2}px;top:${y}px;width:${w}px;text-align:${al};font:400 ${size}px/${lh} 'Lilita One',sans-serif;color:${cor};opacity:${op};transform:translateY(-50%) perspective(900px) rotateX(8deg) scale(${sc}) rotate(${rot}deg);text-shadow:${ANEL(R, "#140a26", 0, 16)},${ANEL(R, lado, R, 16)},${ANEL(R, lado, R * 2, 16)},${ANEL(R * 1.1, "#140a26", R * 2.7, 14)},0 ${(R * 5).toFixed(1)}px ${(R * 3).toFixed(1)}px rgba(0,0,0,.5),0 0 ${(size * 0.5).toFixed(0)}px ${mix(cor === "#fff" ? LUZ : cor, 70, "transparent")};${css}">${s}</div>`; }
-  return `<div style="position:absolute;left:${x - w / 2}px;top:${y}px;width:${w}px;text-align:${al};font:${peso} ${size}px/${lh} ${f === "T" ? "'Nunito'" : "Figtree"},sans-serif;color:${cor};opacity:${op};transform:translateY(-50%) scale(${sc}) rotate(${rot}deg);letter-spacing:${f === "T" ? "-0.02em" : "-0.01em"};${css}">${s}</div>`;
+  if (f === "D") { const eco = cor === "#fff" ? LUZ : cor, d = (size * 0.045).toFixed(1); return `<div style="position:absolute;left:${x - w / 2}px;top:${y}px;width:${w}px;text-align:${al};font:800 ${size}px/${lh} 'Inter Tight',sans-serif;letter-spacing:-0.035em;opacity:${op};transform:translateY(-50%) scale(${sc}) rotate(${rot}deg);${css}"><div style="position:absolute;left:${d}px;top:${d}px;width:100%;color:transparent;-webkit-text-stroke:${Math.max(2, size * 0.012).toFixed(1)}px ${eco};opacity:.55">${s}</div><div style="position:relative;color:${cor === "#fff" ? "#f6f1e7" : cor};text-shadow:0 ${(size * 0.04).toFixed(1)}px ${(size * 0.1).toFixed(1)}px rgba(0,0,0,.55),0 0 ${(size * 0.4).toFixed(0)}px ${mix(eco, 42, "transparent")}">${s}</div></div>`; }
+  return `<div style="position:absolute;left:${x - w / 2}px;top:${y}px;width:${w}px;text-align:${al};font:${peso} ${size}px/${lh} ${f === "T" ? "'Nunito'" : "Figtree"},sans-serif;color:${cor};opacity:${op};transform:translateY(-50%) scale(${sc}) rotate(${rot}deg);letter-spacing:${f === "T" ? "-0.025em" : "-0.01em"};${css}">${s}</div>`;
 }
 const SOMBRA = "0 30px 60px -18px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.25)";
 /** Entrada com pulo: devolve escala (0 antes de t0). */
@@ -78,56 +86,56 @@ const ic = {
 /** Moldura de celular em 3D: gira de leve, tem lateral e joga luz em volta. O conteúdo é desenhado numa tela de 360 x 760. */
 function celular({ x, y, s = 1, rot = 0, op = 1, tela = "", fundo = "#0b0b12" }) {
   if (op <= 0.001 || s <= 0.001) return "";
-  const f = x * 0.011, p = (T * 0.28 + f) % 1, ry = sn(T * 0.9 + f * 5) * 14, rx = cs(T * 0.8 + f) * 4;
+  if (PASSO === 1 && op > 0.5) foca(x, y, 380 * 800 * s * s);
+  const f = x * 0.011, p = (T * 0.28 + f) % 1, ry = sn(T * 0.9 + f * 5) * 9, rx = cs(T * 0.8 + f) * 3;
   const luz = p < 0.4 ? `<div style="position:absolute;top:-20%;height:140%;width:110px;left:${(p * 4.4 - 0.5) * 360}px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:skewX(-18deg)"></div>` : "";
   let esp = ""; for (let i = 1; i <= 10; i++) esp += `${(-ry * 0.16 * i).toFixed(1)}px ${(i * 0.5).toFixed(1)}px 0 rgb(${74 - i * 4},${74 - i * 4},${90 - i * 4}),`;
-  return `<div style="position:absolute;left:${x - 300}px;top:${y - 470}px;width:600px;height:940px;border-radius:50%;background:${LUZ};opacity:${0.24 * op};filter:blur(90px);transform:scale(${s})"></div><div style="position:absolute;left:${x - 190}px;top:${y - 400}px;width:380px;height:800px;transform:perspective(1700px) translateY(${sn(T * 1.7 + f) * 8}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${s}) rotate(${rot}deg);opacity:${op};border-radius:58px;background:linear-gradient(145deg,#3a3a46,#15151c);padding:10px;box-sizing:border-box;box-shadow:${esp}${SOMBRA},inset 0 0 0 2px rgba(255,255,255,.14)"><div style="position:relative;width:360px;height:780px;border-radius:48px;overflow:hidden;background:${fundo}">${tela}${luz}<div style="position:absolute;left:125px;top:14px;width:110px;height:30px;border-radius:16px;background:#000"></div><div style="position:absolute;inset:0;border-radius:48px;box-shadow:inset ${(ry * 1.2).toFixed(1)}px 0 30px -10px rgba(255,255,255,.25)"></div></div></div>`;
+  return `<div style="position:absolute;left:${x - 300}px;top:${y - 470}px;width:600px;height:940px;border-radius:50%;background:${LUZ};opacity:${0.13 * op};filter:blur(90px);transform:scale(${s})"></div><div style="position:absolute;left:${x - 190}px;top:${y - 400}px;width:380px;height:800px;transform:perspective(1700px) translateY(${sn(T * 1.7 + f) * 8}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${s}) rotate(${rot}deg);opacity:${op};border-radius:58px;background:linear-gradient(145deg,#3a3a46,#15151c);padding:10px;box-sizing:border-box;box-shadow:${esp}${SOMBRA},inset 0 0 0 2px rgba(255,255,255,.14)"><div style="position:relative;width:360px;height:780px;border-radius:48px;overflow:hidden;background:${fundo}">${tela}${luz}<div style="position:absolute;left:125px;top:14px;width:110px;height:30px;border-radius:16px;background:#000"></div><div style="position:absolute;inset:0;border-radius:48px;box-shadow:inset ${(ry * 1.2).toFixed(1)}px 0 30px -10px rgba(255,255,255,.25)"></div></div></div>`;
 }
 // ---------- personagens ----------
-/** O Kai dos vídeos. Caixa de 600 x 700; x,y é o chão embaixo dele. */
+/** O Claude dos vídeos (personagem próprio): bloco fosco de cantos redondos, com antena de luz, olhos redondos e dois pés. Olha para o que aparece. Caixa de 600 x 700; x,y é o chão embaixo dele. */
 function kai({ x, y, s = 1, t, cor, olhar = [0, 0], boca: m = 0, emo = "normal", maoE = [0, 0], maoD = [0, 0], rot = 0, sq = 0, id = "k", sem = 0, op = 1, vira = 1, brilho = 0, base = 1 }) {
   if (op <= 0.001) return "";
   const [c1, c2, c3] = cor;
   const pu = id === "k" || id === "km" ? pulinho("kai", t) : 0; y -= pu * 26 * s; sq -= pu * 0.035;
-  const bob = sn(t * 2.3 + sem) * 9, resp = sn(t * 2.3 + sem + 1) * 0.012;
-  const ph = (t + sem * 1.7 + 0.8) % 3.4; const pisca = ph < 0.15 ? sn((ph / 0.15) * PI) : 0;
-  const E = { normal: [-5, 0, 0, 1, 0.5], bravo: [15, 0.38, 0, 1, -1], feliz: [-6, 0, 0.36, 1, 1], surpreso: [-10, 0, 0, 1.16, 0.4], sono: [3, 0.5, 0, 1, -0.3], pensa: [-4, 0.18, 0, 1, 0], triste: [-13, 0.25, 0, 1, -1] }[emo] || [0, 0, 0, 1, 0];
+  if (FOCOP && !olhar[0] && !olhar[1]) { const g = olhaPara(t, sem); if (g > 0.01) { const dx = FOCOP.x - x, dy = FOCOP.y - (y - 330 * s), n = Math.hypot(dx, dy) || 1; olhar = [cl((dx / n) * 1.15, -1, 1) * g, cl((dy / n) * 1.15, -1, 1) * g]; rot += cl(dx / 500, -1, 1) * 3.5 * g; } }
+  const fa = cl(m); rot += sn(t * 9 + sem) * fa * 1.1; sq += fa * 0.012;
+  const bob = sn(t * 2.3 + sem) * 8, resp = sn(t * 2.3 + sem + 1) * 0.01;
+  const ph = (t + sem * 1.7 + 0.8) % 3.4, ph2 = (t + sem * 1.7 + 0.8) % 6.8, pisca = ph < 0.15 ? sn((ph / 0.15) * PI) : ph2 > 3.62 && ph2 < 3.77 ? sn(((ph2 - 3.62) / 0.15) * PI) : 0;
+  const E = { normal: [-4, 0, 0, 1, 0.5], bravo: [15, 0.42, 0, 1, -1], feliz: [-5, 0, 0.44, 1, 1], surpreso: [-8, 0, 0, 1.2, 0.4], sono: [3, 0.56, 0, 1, -0.3], pensa: [-4, 0.2, 0, 1, 0], triste: [-13, 0.3, 0, 1, -1] }[emo] || [0, 0, 0, 1, 0];
   const [ang, palp, boch, esc, sorr] = E;
-  const ox = cl(olhar[0], -1, 1) * 15, oy = cl(olhar[1], -1, 1) * 13;
+  const sac = Math.floor(t * 1.5 + sem * 3), ox = cl(olhar[0], -1, 1) * 22 + (rnd(sac) - 0.5) * 4, oy = cl(olhar[1], -1, 1) * 18 + (rnd(sac + 9) - 0.5) * 3;
+  const pele = mix(c1, 14, c2), tr = mix(c3, 50, "#2a0f04"), X0 = 116, Y0 = 178, LW = 368, LH = 356, RX = 84;
   const olho = (ex, lado) => {
-    const sob = emo === "pensa" && lado > 0 ? -16 : 0;
-    return `<g transform="translate(${ex} 330) scale(${esc} ${esc * (1 - pisca * 0.9)})"><ellipse rx="48" ry="56" fill="#fff"/><ellipse rx="48" ry="56" fill="url(#${id}so)"/><circle cx="${ox}" cy="${oy}" r="${emo === "surpreso" ? 22 : 27}" fill="#1b1024"/><circle cx="${ox - 9}" cy="${oy - 11}" r="9" fill="#fff"/><circle cx="${ox + 9}" cy="${oy + 9}" r="4" fill="#fff" opacity=".8"/>
-      <g clip-path="url(#${id}e)">${palp ? `<rect x="-70" y="${-76}" width="140" height="${22 + palp * 110}" fill="${c2}" transform="rotate(${lado * ang})"/><rect x="-70" y="${-58 + palp * 110}" width="140" height="7" fill="${c3}" opacity=".5" transform="rotate(${lado * ang})"/>` : ""}
-      ${boch ? `<ellipse cy="${82 - boch * 30}" rx="62" ry="40" fill="${c2}"/>` : ""}</g></g>
-      <path d="M${ex - 44} ${244 + sob - lado * ang * 0.9 - (emo === "surpreso" ? 22 : 0) - (emo === "normal" || emo === "feliz" ? 8 : 0)} L${ex + 44} ${244 + sob + lado * ang * 0.9 - (emo === "surpreso" ? 22 : 0) - (emo === "normal" || emo === "feliz" ? 8 : 0)}" stroke="${c3}" stroke-width="15" stroke-linecap="round"/>`;
+    const sob = emo === "pensa" && lado > 0 ? -14 : 0, by = 262 + sob - (emo === "surpreso" ? 20 : 0) - (emo === "normal" || emo === "feliz" ? 5 : 0) - fa * 5 + oy * 0.5;
+    return `<g transform="translate(${ex + ox} ${338 + oy}) scale(${esc} ${esc * (1 - pisca * 0.93)})"><circle r="36" fill="#1d0e0a"/><ellipse cx="2" cy="12" rx="24" ry="20" fill="#6a3218" opacity=".5"/><circle cx="${-11 + ox * 0.2}" cy="${-13 + oy * 0.2}" r="12" fill="#fff"/><circle cx="${12 + ox * 0.2}" cy="${14 + oy * 0.2}" r="5" fill="#fff" opacity=".65"/>
+      <g clip-path="url(#${id}e)">${palp ? `<rect x="-60" y="-66" width="120" height="${30 + palp * 72}" fill="${pele}" transform="rotate(${lado * ang})"/>` : ""}${boch ? `<ellipse cy="${62 - boch * 26}" rx="50" ry="30" fill="${pele}"/>` : ""}</g></g>
+      <path d="M${ex + ox * 0.6 - 30} ${by - lado * ang * 0.8} L${ex + ox * 0.6 + 30} ${by + lado * ang * 0.8}" stroke="${tr}" stroke-width="14" stroke-linecap="round"/>`;
   };
-  const ab = cl(m) * (emo === "sono" ? 0.6 : 1), lw = 46 - ab * 6, lh = 6 + ab * 62;
+  const ab = fa * (emo === "sono" ? 0.6 : 1), lw = 38 - ab * 5, lh = 5 + ab * 52, mx = 300 + ox * 0.5, my = 446 + oy * 0.4;
   const bq = sorr >= 0
-    ? ab < 0.08 ? `<path d="M${300 - lw} 432 Q300 ${440 + sorr * 26 + 8} ${300 + lw} 432" fill="none" stroke="#3b0f1c" stroke-width="10" stroke-linecap="round"/>`
-      : `<path d="M${300 - lw} 428 Q300 ${422 - ab * 8} ${300 + lw} 428 Q300 ${428 + lh * 1.7} ${300 - lw} 428Z" fill="#3b0f1c"/><ellipse cx="300" cy="${430 + lh * 0.72}" rx="${lw * 0.5}" ry="${lh * 0.24}" fill="#f0667a"/>`
-    : ab < 0.08 ? `<path d="M${300 - lw} 444 Q300 ${444 + sorr * 20} ${300 + lw} 444" fill="none" stroke="#3b0f1c" stroke-width="10" stroke-linecap="round"/>`
-      : `<ellipse cx="300" cy="442" rx="${lw * 0.72}" ry="${6 + ab * 34}" fill="#3b0f1c"/><ellipse cx="300" cy="${446 + ab * 22}" rx="${lw * 0.36}" ry="${ab * 11}" fill="#f0667a"/>`;
-  const mao = (bx, v, k) => `<g transform="translate(${bx + v[0]} ${452 + v[1] + sn(t * 2.3 + sem + k) * 7})"><circle r="46" fill="url(#${id}mg)"/><circle cx="${k ? -26 : 26}" cy="-30" r="17" fill="url(#${id}mg)"/><ellipse cx="-12" cy="-16" rx="20" ry="11" fill="#fff" opacity=".22" transform="rotate(-25)"/></g>`;
-  const ant = sn(t * 3.1 + sem) * 16 + rot * 2;
+    ? ab < 0.08 ? `<path d="M${mx - lw} ${my} Q${mx} ${my + 8 + sorr * 24} ${mx + lw} ${my}" fill="none" stroke="#3b0f1c" stroke-width="10" stroke-linecap="round"/>`
+      : `<path d="M${mx - lw} ${my - 4} Q${mx} ${my - 10 - ab * 6} ${mx + lw} ${my - 4} Q${mx} ${my - 4 + lh * 1.7} ${mx - lw} ${my - 4}Z" fill="#3b0f1c"/><ellipse cx="${mx}" cy="${my - 2 + lh * 0.72}" rx="${lw * 0.5}" ry="${lh * 0.24}" fill="#f0667a"/>`
+    : ab < 0.08 ? `<path d="M${mx - lw} ${my + 10} Q${mx} ${my + 10 + sorr * 18} ${mx + lw} ${my + 10}" fill="none" stroke="#3b0f1c" stroke-width="10" stroke-linecap="round"/>`
+      : `<ellipse cx="${mx}" cy="${my + 8}" rx="${lw * 0.72}" ry="${5 + ab * 28}" fill="#3b0f1c"/><ellipse cx="${mx}" cy="${my + 12 + ab * 18}" rx="${lw * 0.36}" ry="${ab * 9}" fill="#f0667a"/>`;
+  const braco = (bx, v, k) => { const lado = k ? 1 : -1, sobe = cl(-v[1] / 120, -0.4, 1); return `<g transform="translate(${bx + v[0]} ${420 + v[1] + sn(t * 2.3 + sem + k) * 6}) rotate(${lado * (-10 - sobe * 60)})"><rect x="-32" y="-50" width="64" height="100" rx="26" fill="url(#${id}mg)"/><rect x="-32" y="-50" width="64" height="100" rx="26" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10" filter="url(#${id}b2)" clip-path="url(#${id}m)"/></g>`; };
+  const ant = sn(t * 3.1 + sem) * 10 + rot * 2, R = `x="${X0}" y="${Y0}" width="${LW}" height="${LH}" rx="${RX}"`;
   return `<svg viewBox="0 0 600 700" width="${600 * s}" height="${700 * s}" style="position:absolute;left:${x - 300 * s}px;top:${y - 612 * s}px;opacity:${op};overflow:visible;transform:scaleX(${vira})">
-  <defs><radialGradient id="${id}g" cx="34%" cy="24%" r="88%"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
-  <radialGradient id="${id}mg" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="${c1}"/><stop offset=".7" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient>
-  <linearGradient id="${id}so" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".4" stop-color="#000" stop-opacity="0"/></linearGradient>
+  <defs><radialGradient id="${id}g" cx="40%" cy="30%" r="85%"><stop offset="0" style="stop-color:${mix(c1, 34, c2)}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" style="stop-color:${mix(c3, 78, c2)}"/></radialGradient>
+  <linearGradient id="${id}mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:${mix(c1, 22, c2)}"/><stop offset="1" style="stop-color:${mix(c3, 70, c2)}"/></linearGradient>
   <radialGradient id="${id}lz"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${c1}"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient>
-  <clipPath id="${id}c"><rect x="108" y="168" width="384" height="368" rx="150"/></clipPath><clipPath id="${id}e"><ellipse rx="48" ry="56"/></clipPath><filter id="${id}b"><feGaussianBlur stdDeviation="14"/></filter><filter id="${id}b2"><feGaussianBlur stdDeviation="7"/></filter></defs>
-  ${base ? `<g opacity="${0.8 * base}"><ellipse cx="300" cy="606" rx="206" ry="34" fill="${LUZ}" opacity=".3" filter="url(#${id}b)"/><ellipse cx="300" cy="606" rx="238" ry="40" fill="none" stroke="${LUZ}" stroke-width="5" stroke-linecap="round" stroke-dasharray="52 26" stroke-dashoffset="${(-t * 80).toFixed(1)}"/><ellipse cx="300" cy="606" rx="292" ry="50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-dasharray="6 20" stroke-dashoffset="${(t * 46).toFixed(1)}"/></g>` : ""}
-  <ellipse cx="300" cy="606" rx="${176 - bob * 1.4}" ry="24" fill="#000" opacity=".42" filter="url(#${id}b2)"/>
+  <clipPath id="${id}c"><rect ${R}/></clipPath><clipPath id="${id}e"><circle r="36"/></clipPath><clipPath id="${id}m"><rect x="-32" y="-50" width="64" height="100" rx="26"/></clipPath><filter id="${id}b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter><filter id="${id}b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+  ${base ? `<g opacity="${0.8 * base}"><ellipse cx="300" cy="606" rx="236" ry="40" fill="${LUZ}" opacity=".2" filter="url(#${id}b)"/><ellipse cx="300" cy="606" rx="252" ry="42" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2.5" stroke-dasharray="3 15" stroke-linecap="round" stroke-dashoffset="${(-t * 30).toFixed(1)}"/></g>` : ""}
+  <ellipse cx="300" cy="606" rx="${176 - bob * 1.4}" ry="22" fill="#000" opacity=".5" filter="url(#${id}b2)"/>
   <g transform="translate(300 590) rotate(${rot}) scale(${1 + sq * 0.7 + resp} ${1 - sq - resp}) translate(-300 ${-590 + bob})">
-    <ellipse cx="236" cy="566" rx="62" ry="30" fill="${c3}"/><ellipse cx="364" cy="566" rx="62" ry="30" fill="${c3}"/>
-    <path d="M300 176 Q${300 + ant * 0.4} 136 ${300 + ant} 104" fill="none" stroke="${c3}" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="${300 + ant}" cy="96" r="${46 + m * 26 + brilho * 30}" fill="url(#${id}lz)" opacity="${0.5 + m * 0.4 + brilho * 0.4}"/><circle cx="${300 + ant}" cy="96" r="21" fill="#fff"/><circle cx="${300 + ant}" cy="96" r="21" fill="${c1}" opacity=".45"/>
-    <rect x="108" y="168" width="384" height="368" rx="150" fill="url(#${id}g)"/>
-    <g clip-path="url(#${id}c)"><ellipse cx="300" cy="560" rx="230" ry="70" fill="#000" opacity=".28" filter="url(#${id}b)"/><ellipse cx="226" cy="232" rx="104" ry="46" fill="#fff" opacity=".3" transform="rotate(-18 226 232)" filter="url(#${id}b2)"/><ellipse cx="455" cy="330" rx="26" ry="120" fill="#fff" opacity=".13" filter="url(#${id}b2)"/></g>
-    <rect x="111" y="171" width="378" height="362" rx="147" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="5"/>
-    <ellipse cx="184" cy="412" rx="34" ry="22" fill="#ff5d7a" opacity=".3" filter="url(#${id}b2)"/><ellipse cx="416" cy="412" rx="34" ry="22" fill="#ff5d7a" opacity=".3" filter="url(#${id}b2)"/>
-    ${olho(232, 1)}${olho(368, -1)}${bq}
-    <path d="M286 486l34 20-34 20z" fill="#fff" opacity=".9" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
-    ${mao(66, maoE, 0)}${mao(534, maoD, 1)}
+    <rect x="182" y="512" width="96" height="74" rx="26" fill="url(#${id}mg)"/><rect x="322" y="512" width="96" height="74" rx="26" fill="url(#${id}mg)"/><rect x="170" y="512" width="260" height="34" fill="#000" opacity=".3" filter="url(#${id}b2)"/>
+    <path d="M300 184 Q${300 + ant * 0.3} 152 ${300 + ant} 126" fill="none" stroke="${tr}" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="${300 + ant}" cy="112" r="${36 + m * 24 + brilho * 28}" fill="url(#${id}lz)" opacity="${0.3 + m * 0.45 + brilho * 0.4}"/><circle cx="${300 + ant}" cy="112" r="18" fill="url(#${id}g)"/><circle cx="${294 + ant}" cy="105" r="5.5" fill="#fff" opacity=".75"/>
+    ${braco(100, maoE, 0)}${braco(500, maoD, 1)}
+    <rect ${R} fill="url(#${id}g)"/>
+    <g clip-path="url(#${id}c)"><rect ${R} fill="none" stroke="#000" stroke-opacity=".34" stroke-width="46" filter="url(#${id}b)"/><ellipse cx="300" cy="580" rx="260" ry="80" fill="#000" opacity=".22" filter="url(#${id}b)"/><ellipse cx="262" cy="292" rx="150" ry="104" fill="#fff" opacity=".12" filter="url(#${id}b)"/><rect x="${X0 + 22}" y="${Y0 + 8}" width="${LW - 44}" height="26" rx="13" fill="#fff" opacity=".16" filter="url(#${id}b2)"/><path d="M${X0 + LW - 12} 250 L${X0 + LW - 12} 470" fill="none" style="stroke:${mix(LUZ, 55, "#fff")}" stroke-width="14" opacity=".26" filter="url(#${id}b2)"/></g>
+    <ellipse cx="${190 + ox * 0.5}" cy="${412 + oy * 0.4}" rx="28" ry="15" fill="#ff5d7a" opacity=".2" filter="url(#${id}b2)"/><ellipse cx="${410 + ox * 0.5}" cy="${412 + oy * 0.4}" rx="28" ry="15" fill="#ff5d7a" opacity=".2" filter="url(#${id}b2)"/>
+    ${olho(218, 1)}${olho(382, -1)}${bq}
   </g></svg>`;
 }
 
@@ -232,23 +240,14 @@ function blu({ x, y, s = 1, t, boca: m = 0, emo = "normal", olhar = [0, 0], id =
 }
 
 // ---------- fundo, legenda e efeitos ----------
-/** O fundo: céu com feixes de luz, sol no horizonte e um chão de grade em perspectiva que corre na direção da câmera. chao = 0 tira o chão. */
-function fundo(t, { a, b, c, luz, chao = 1250 }) {
+/** O fundo: palco quase preto, com uma luz quente embaixo, um brilho atrás da marca e poeira no ar. chao liga o chão de grade antigo. */
+function fundo(t, { a, b, c, luz, chao = 0 }) {
   LUZ = luz;
-  let s = `<div style="position:absolute;inset:0;background:radial-gradient(120% 70% at 50% ${((chao || 2070) / 19.2).toFixed(1)}%,${b} 0%,${a} 52%,${c} 100%)"></div>`;
-  const M = "radial-gradient(closest-side,#000 12%,transparent 80%)";
-  s += `<div style="position:absolute;left:-460px;top:${(chao || 1060) - 1000}px;width:2000px;height:2000px;background:repeating-conic-gradient(from ${t * 5}deg,rgba(255,255,255,.05) 0 6deg,transparent 6deg 15deg);-webkit-mask-image:${M};mask-image:${M}"></div>`;
-  for (let i = 0; i < 3; i++) s += `<div style="position:absolute;left:${110 + i * 340 + sn(t * 0.3 + i * 2) * 120}px;top:-260px;width:180px;height:${(chao || 1500) + 360}px;background:linear-gradient(${luz},transparent);opacity:${0.13 + 0.06 * sn(t * 0.7 + i)};filter:blur(46px);transform-origin:50% 0;transform:rotate(${sn(t * 0.4 + i * 1.7) * 15}deg)"></div>`;
-  for (let i = 0; i < 3; i++) s += `<div style="position:absolute;left:${540 + sn(t * 0.23 + i * 2.1) * 380 - 320}px;top:${420 + i * 520 + cs(t * 0.19 + i) * 120 - 320}px;width:640px;height:640px;border-radius:50%;background:${luz};opacity:${0.13 + 0.05 * sn(t * 0.6 + i)};filter:blur(120px)"></div>`;
-  if (chao) {
-    const lin = mix(luz, 62, "transparent");
-    s += `<div style="position:absolute;left:20px;top:${chao - 330}px;width:1040px;height:660px;border-radius:50%;background:radial-gradient(closest-side,${mix(luz, 75, "transparent")},transparent);opacity:${0.5 + 0.06 * sn(t * 1.3)};filter:blur(24px)"></div>`;
-    s += `<div style="position:absolute;left:0;top:${chao}px;width:1080px;height:${H - chao}px;overflow:hidden;perspective:460px;perspective-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)"><div style="position:absolute;left:-1960px;top:0;width:5000px;height:2600px;transform-origin:50% 0;transform:rotateX(68deg);background-color:${mix(luz, 10, "#04030a")};background-image:linear-gradient(90deg,${lin} 0 4px,transparent 4px),linear-gradient(0deg,${lin} 0 4px,transparent 4px);background-size:200px 200px;background-position:-2px ${((t * 150) % 200).toFixed(1)}px"></div><div style="position:absolute;inset:0;background:radial-gradient(60% 90% at 50% 100%,transparent 30%,rgba(3,2,8,.75) 100%)"></div></div>`;
-    s += `<div style="position:absolute;left:0;top:${chao - 2}px;width:1080px;height:4px;background:linear-gradient(90deg,transparent,${luz} 22%,#fff 50%,${luz} 78%,transparent);box-shadow:0 0 44px 7px ${luz};opacity:.85"></div>`;
-  }
-  const M2 = "linear-gradient(transparent 0,#000 20%,#000 52%,transparent 72%)";
-  s += `<div style="position:absolute;inset:-60px;background-image:radial-gradient(rgba(255,255,255,.1) 2.5px,transparent 3px);background-size:46px 46px;background-position:${t * 14}px ${-t * 22}px;-webkit-mask-image:${M2};mask-image:${M2}"></div>`;
-  for (let i = 0; i < 36; i++) { const z = rnd(i + 3), px = rnd(i) * W, py = (rnd(i + 50) * H - t * (16 + z * 70) + H * 4) % H, r = 3 + z * 13, perto = z > 0.72; s += `<div style="position:absolute;left:${px + sn(t * 0.7 + i) * 14}px;top:${py}px;width:${r}px;height:${r}px;border-radius:${i % 3 ? "50%" : "2px"};background:${i % 4 ? "#fff" : luz};opacity:${perto ? 0.16 : 0.12 + rnd(i + 7) * 0.26};transform:rotate(${t * 40 + i * 30}deg)${perto ? ";filter:blur(4px)" : ""}"></div>`; }
+  let s = `<div style="position:absolute;inset:0;background:radial-gradient(95% 46% at 50% 88%,${mix(luz, 26, "#0a090c")} 0%,${mix(luz, 8, "#0a090c")} 48%,#070608 100%)"></div>`;
+  s += `<div style="position:absolute;left:90px;top:-140px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,${mix(luz, 20, "transparent")},transparent);opacity:${(0.55 + 0.12 * sn(t * 0.9)).toFixed(2)}"></div>`;
+  s += `<div style="position:absolute;left:-160px;top:1330px;width:1400px;height:760px;border-radius:50%;background:radial-gradient(closest-side,${mix(luz, 30, "transparent")},transparent);opacity:${(0.7 + 0.1 * sn(t * 0.6)).toFixed(2)}"></div>`;
+  if (chao) { const lin = mix(luz, 40, "transparent"); s += `<div style="position:absolute;left:0;top:${chao}px;width:1080px;height:${H - chao}px;overflow:hidden;perspective:460px;perspective-origin:50% 0;-webkit-mask-image:linear-gradient(transparent,#000 14%);mask-image:linear-gradient(transparent,#000 14%)"><div style="position:absolute;left:-1960px;top:0;width:5000px;height:2600px;transform-origin:50% 0;transform:rotateX(68deg);background-image:linear-gradient(90deg,${lin} 0 3px,transparent 3px),linear-gradient(0deg,${lin} 0 3px,transparent 3px);background-size:200px 200px;background-position:-2px ${((t * 150) % 200).toFixed(1)}px"></div></div>`; }
+  for (let i = 0; i < 34; i++) { const z = rnd(i + 3), px = rnd(i) * W + sn(t * 0.4 + i) * 18, py = (rnd(i + 50) * H - t * (6 + z * 26) + H * 4) % H, r = 2 + z * 4, big = z > 0.86; s += `<div style="position:absolute;left:${px.toFixed(1)}px;top:${py.toFixed(1)}px;width:${big ? r * 5 : r}px;height:${big ? r * 5 : r}px;border-radius:50%;background:${i % 5 ? "#fff" : luz};opacity:${((big ? 0.07 : 0.1 + rnd(i + 7) * 0.3) * (0.6 + 0.4 * sn(t * 1.7 + i * 3))).toFixed(3)}${big ? ";filter:blur(5px)" : ""}"></div>`; }
   return s;
 }
 const anel = (r, c, dy = 0) => Array.from({ length: 20 }, (_, i) => `${(cs((i * PI) / 10) * r).toFixed(1)}px ${(sn((i * PI) / 10) * r + dy).toFixed(1)}px 0 ${c}`).join(",");
@@ -270,46 +269,61 @@ function unidades() {
 }
 const ANEL = (r, c, dy = 0, n = 20) => Array.from({ length: n }, (_, i) => `${(cs((i * 2 * PI) / n) * r).toFixed(1)}px ${(sn((i * 2 * PI) / n) * r + dy).toFixed(1)}px 0 ${c}`).join(",");
 const ESCURO = "#140a26";
-let LG = null, LGD = null;
-/** As frases curtas da legenda: até 3 palavras, quebrando na pontuação e na troca de quem fala. */
+let LG = null, LGD = null, MED = null;
+const mede = (txt, fonte) => { MED = MED || document.createElement("canvas").getContext("2d"); MED.font = fonte; return MED.measureText(txt).width; };
+const NUMERO = /^(zero|dois|duas|tr[eê]s|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|vinte|trinta|quarenta|cinquenta|cem|mil|\d[\d.,%]*)[.!?]?$/i;
+/** As frases curtas da legenda: até 3 palavras, quebrando na pontuação e na troca de quem fala. forte = fim de frase ou número: ganha a caixa de seleção. */
 function grupos() {
   if (LGD === D) return LG; LGD = D; LG = []; let g = [];
   const fecha = () => { if (g.length) LG.push({ ws: g, a: g[0].a, b: g[g.length - 1].b, q: g[0].q }); g = []; };
-  for (const f of D.falas) { for (const [w, a, b] of f.pal) { const n = g.reduce((s, x) => s + x.w.length + 1, 0); if (g.length && (g.length >= 3 || n + w.length > 15)) fecha(); g.push({ w: w.replace(/[.,:;]+$/, ""), a, b, q: f.q, forte: /[.!?]$/.test(w) || /\d/.test(w) }); if (/[.,:?!]$/.test(w)) fecha(); } fecha(); }
+  for (const f of D.falas) { for (const [w, a, b] of f.pal) { const n = g.reduce((s, x) => s + x.w.length + 1, 0); if (g.length && (g.length >= 3 || n + w.length > 20)) fecha(); const limpo = w.replace(/[,:;]+$/, ""); g.push({ w: limpo, a, b, q: f.q, forte: /[.!?]$/.test(w) || NUMERO.test(limpo) }); if (/[.,:?!;]$/.test(w)) fecha(); } fecha(); }
   return LG;
 }
-/** Legenda cinética: a frase curta fica no lugar e cada palavra cai quando é dita. Letra gorda com contorno e volume 3D; a palavra da vez cresce, acende na cor de quem fala e ganha brilho. */
-function legenda(t, { cor = "#ffe14d", y = 318, size = 128, cores = null }) {
-  const gs = grupos(); let n = -1; for (let i = 0; i < gs.length; i++) if (t >= gs[i].a - 0.06) n = i;
-  if (n < 0) return ""; const g = gs[n], prox = gs[n + 1], fimG = prox ? Math.min(prox.a - 0.06, g.b + 0.6) : g.b + 0.5; if (t > fimG) return "";
-  const c = (cores && cores[g.q]) || cor, letras = g.ws.reduce((s, x) => s + x.w.length, 0) + (g.ws.length - 1) * 1.3 + 1;
-  const tam = Math.min(size, 950 / (letras * 0.6)), R = tam * 0.072, sai = cl((fimG - t) / 0.07);
-  let ws = "";
+/** A marca do canal (desenho próprio): um orbe de luz que pulsa com a voz, com dois arcos em órbita e um satélite. */
+function marca(t, { cor = LUZ, x = 540, y = 306, s = 1.15 } = {}) {
+  const k = entra(t, 0.1, 0.5); if (!k) return "";
+  let amp = 0; if (D && D.boca) for (const q in D.boca) amp = Math.max(amp, boca(q, t));
+  const r = 31 * s * (1 + amp * 0.22), a = t * 2.1, sx = x + cs(a) * 70 * s, sy = y + sn(a) * 24 * s - cs(a) * 20 * s, tras = sn(a) < 0;
+  const arco = (i) => `<div style="position:absolute;left:${x - 70 * s}px;top:${y - 70 * s}px;width:${140 * s}px;height:${140 * s}px;border-radius:50%;border:${2.5 * s}px solid ${i ? mix(cor, 65, "#fff") : "rgba(255,255,255,.6)"};border-left-color:transparent;border-bottom-color:transparent;transform:rotateZ(${i ? 62 : -26}deg) rotateX(70deg) rotateZ(${(t * (i ? -150 : 115)).toFixed(1)}deg);opacity:.85"></div>`;
+  const sat = `<div style="position:absolute;left:${sx - 6 * s}px;top:${sy - 6 * s}px;width:${12 * s}px;height:${12 * s}px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px ${cor};opacity:${tras ? 0.45 : 1}"></div>`;
+  return `<div style="position:absolute;left:0;top:0;transform-origin:${x}px ${y}px;transform:scale(${k})"><div style="position:absolute;left:${x - 150 * s}px;top:${y - 150 * s}px;width:${300 * s}px;height:${300 * s}px;border-radius:50%;background:radial-gradient(closest-side,${mix(cor, 45 + amp * 30, "transparent")},transparent);opacity:${(0.55 + amp * 0.4).toFixed(2)}"></div>${tras ? sat : ""}<div style="position:absolute;left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0%,${mix(cor, 45, "#fff")} 20%,${cor} 55%,${mix(cor, 40, "#000")} 100%);box-shadow:0 0 ${(30 + amp * 50).toFixed(0)}px ${(4 + amp * 12).toFixed(0)}px ${mix(cor, 55, "transparent")},inset -5px -7px 12px rgba(0,0,0,.35)"></div>${arco(0)}${arco(1)}${tras ? "" : sat}</div>`;
+}
+/** Legenda limpa: letra fina no alto. A palavra chega borrada e sobe, fica branca enquanto é dita e depois cinza; a palavra importante ganha uma caixa de seleção com alças. A frase se centra de novo a cada palavra. */
+function legenda(t, { cor = "#ffe14d", y = 178, size = 88, cores = null, marca: comMarca = true } = {}) {
+  let s = `<div style="position:absolute;left:0;top:0;width:1080px;height:520px;background:linear-gradient(rgba(5,4,7,.72),rgba(5,4,7,.45) 45%,transparent)"></div>` + (comMarca ? marca(t, {}) : "");
+  const gs = grupos(); let n = -1; for (let i = 0; i < gs.length; i++) if (t >= gs[i].a - 0.16) n = i;
+  if (n < 0) return s; const g = gs[n], prox = gs[n + 1], fimG = prox ? Math.min(prox.a - 0.16, g.b + 0.7) : g.b + 0.6; if (t > fimG) return s;
+  const c = (cores && cores[g.q]) || cor; let tam = size;
+  let Ws = g.ws.map((p) => mede(p.w, `600 ${tam}px 'Inter Tight'`)), G = tam * 0.27; const cheio = Ws.reduce((a, b) => a + b, 0) + G * (g.ws.length - 1);
+  if (cheio > 940) { const k = 940 / cheio; tam *= k; Ws = Ws.map((w) => w * k); G *= k; }
+  const P = g.ws.map((p) => eo(A(t, p.a - 0.16, 0.22))), L = Math.max(Ws[0], P.reduce((a, p, i) => a + p * (Ws[i] + G), 0) - G), sai = cl((fimG - t) / 0.1);
+  let x = 540 - L / 2, ws = "";
   g.ws.forEach((p, i) => {
-    const txt = p.w.replace(/</g, "&lt;"), mg = `margin:0 ${(tam * 0.25).toFixed(1)}px`;
-    if (t < p.a - 0.06) { ws += `<span style="display:inline-block;${mg};visibility:hidden">${txt}</span>`; return; }
-    const k = volta(A(t, p.a - 0.06, 0.26)), seg = g.ws[i + 1], fimA = seg ? seg.a - 0.06 : 1e9, at = 1 - eo(A(t, fimA, 0.14)), aceso = at > 0.5 || p.forte;
-    const lado = aceso ? mix(c, 52, "#000") : "#3b2a6e";
-    const tras = `${ANEL(R, ESCURO)},${ANEL(R, lado, R * 0.85)},${ANEL(R, lado, R * 1.7)},${ANEL(R * 1.12, ESCURO, R * 2.3, 16)},0 ${(R * 4.4).toFixed(1)}px ${(R * 2.6).toFixed(1)}px rgba(0,0,0,.5)${at > 0.02 ? `,0 0 ${(tam * 0.55).toFixed(0)}px ${mix(c, 80 * at, "transparent")}` : ""}`;
-    ws += `<span style="display:inline-block;position:relative;${mg};transform:translateY(${((1 - k) * 46 - at * tam * 0.05).toFixed(1)}px) scale(${((0.35 + 0.65 * k) * (1 + 0.1 * at)).toFixed(3)}) rotate(${((1 - k) * -9 + at * (i % 2 ? 2 : -2)).toFixed(2)}deg)"><span style="position:absolute;left:0;top:0;color:${ESCURO};text-shadow:${tras}">${txt}</span><span style="position:relative;background:linear-gradient(180deg,#fff 22%,${aceso ? mix(c, 62, "#fff") + " 50%," + c + " 92%" : "#d6cff7 100%"});-webkit-background-clip:text;background-clip:text;color:transparent">${txt}</span></span>`;
+    const k = P[i], xi = x; x += Ws[i] + G; if (k <= 0) return;
+    const seg = g.ws[i + 1], dito = seg && !p.forte ? eo(A(t, seg.a - 0.03, 0.22)) : 0, aceso = eo(A(t, p.a - 0.04, 0.12));
+    const al = (hx, hy, n2) => `<i style="position:absolute;${hx ? "right" : "left"}:${(-tam * 0.085).toFixed(1)}px;${hy ? "bottom" : "top"}:${(-tam * 0.085).toFixed(1)}px;width:${(tam * 0.12).toFixed(1)}px;height:${(tam * 0.12).toFixed(1)}px;background:#fff;border:${(tam * 0.024).toFixed(1)}px solid ${mix(c, 78, "#fff")};border-radius:${(tam * 0.022).toFixed(1)}px;transform:scale(${volta(A(t, p.a - 0.12 + n2 * 0.03, 0.26)).toFixed(3)})"></i>`;
+    const caixa = p.forte ? `<span style="position:absolute;left:${(-tam * 0.13).toFixed(1)}px;right:${(-tam * 0.13).toFixed(1)}px;top:${(tam * 0.04).toFixed(1)}px;bottom:${(tam * 0.02).toFixed(1)}px;border:${Math.max(2, tam * 0.03).toFixed(1)}px solid ${mix(c, 62, "#fff")};background:${mix(c, 24, "transparent")};border-radius:${(tam * 0.07).toFixed(1)}px">${al(0, 0, 0)}${al(1, 0, 1)}${al(0, 1, 2)}${al(1, 1, 3)}</span>` : "";
+    ws += `<span style="position:absolute;left:${xi.toFixed(1)}px;top:0;height:${(tam * 1.2).toFixed(1)}px;white-space:nowrap;opacity:${(k * lerp(0.42, 1, aceso)).toFixed(3)};transform:translateY(${((1 - k) * 16).toFixed(1)}px);${k < 1 ? `filter:blur(${((1 - k) * 10).toFixed(1)}px);-webkit-mask-image:linear-gradient(90deg,#000 ${(k * 140 - 40).toFixed(0)}%,transparent ${(k * 140).toFixed(0)}%);` : ""}">${caixa}<span style="position:relative;color:${mix("#8f8c97", dito * 100, "#fff")}">${p.w.replace(/</g, "&lt;")}</span></span>`;
   });
-  return `<div style="position:absolute;left:0;width:1080px;top:${y}px;text-align:center;white-space:nowrap;font:400 ${tam.toFixed(1)}px/1.1 'Lilita One','Nunito',sans-serif;text-transform:uppercase;letter-spacing:.015em;opacity:${sai};transform:translateY(-50%) perspective(900px) rotateX(9deg) rotate(${n % 2 ? 1.5 : -1.5}deg) scale(${(0.94 + 0.06 * sai).toFixed(3)})">${ws}</div>`;
+  return s + `<div style="position:absolute;left:0;top:${(y - tam * 0.6).toFixed(1)}px;width:1080px;height:${(tam * 1.2).toFixed(1)}px;font:600 ${tam.toFixed(1)}px/1.2 'Inter Tight',sans-serif;opacity:${sai};${sai < 1 ? `filter:blur(${((1 - sai) * 8).toFixed(1)}px);` : ""}text-shadow:0 3px 22px rgba(0,0,0,.75)">${ws}</div>`;
 }
-/** Placa no alto: em que parte o vídeo está. Vidro escuro com borda de luz; "Erro 2 de 3" vira "Erro 2" com três marcadores. */
-function faixa(texto, t, t0, { cor, y = 150 }) {
-  const k = entra(t, t0, 0.4); if (!k) return "";
-  const m = /(\d) de (\d)/.exec(texto); let marcas = "";
-  if (m) for (let i = 1; i <= +m[2]; i++) marcas += `<span style="display:inline-block;width:${i === +m[1] ? 46 : 18}px;height:18px;border-radius:9px;margin-left:9px;background:${i <= +m[1] ? cor : "rgba(255,255,255,.22)"};${i === +m[1] ? `box-shadow:0 0 18px ${cor}` : ""}"></span>`;
-  const k1 = Math.min(k, 1);
-  return `<div style="position:absolute;left:0;width:1080px;top:${y - 46}px;text-align:center;transform:perspective(900px) translateY(${((1 - k1) * -70).toFixed(1)}px) rotateX(${((1 - k1) * -80 + sn(t * 1.3) * 5).toFixed(1)}deg) scale(${(0.9 + 0.1 * k).toFixed(3)})"><span style="display:inline-flex;align-items:center;height:92px;padding:0 36px 0 28px;border-radius:46px;background:linear-gradient(180deg,rgba(34,25,58,.94),rgba(12,8,24,.94));border:3px solid ${cor};box-shadow:0 7px 0 rgba(0,0,0,.5),0 0 46px -6px ${cor},inset 0 2px 0 rgba(255,255,255,.2);color:#fff;font:900 44px/1 'Nunito',sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap"><span style="width:20px;height:20px;border-radius:50%;background:${cor};box-shadow:0 0 16px ${cor};margin-right:16px;opacity:${(0.65 + 0.35 * sn(t * 6)).toFixed(2)}"></span>${m ? texto.replace(/ de \d/, "") : texto}${marcas}</span></div>`;
+/** Marcador da parte do vídeo, embaixo da marca: pílula clara com um círculo na cor do vídeo. "Erro 2 de 3" vira "2 · Erro 2" com três marcadores. */
+function faixa(texto, t, t0, { cor, y = 418 } = {}) {
+  const k = entra(t, t0, 0.45); if (!k) return "";
+  const m = /(\d) de (\d)/.exec(texto), c = !cor || cor === "#fff" ? LUZ : cor, a = eo(A(t, t0 + 0.08, 0.35));
+  let marcas = ""; if (m) for (let i = 1; i <= +m[2]; i++) marcas += `<span style="display:inline-block;width:${i === +m[1] ? 30 : 11}px;height:11px;border-radius:6px;margin-left:7px;background:${i <= +m[1] ? c : "rgba(20,18,26,.2)"}"></span>`;
+  return `<div style="position:absolute;left:0;width:1080px;top:${y - 34}px;text-align:center;transform:scale(${(0.6 + 0.4 * Math.min(k, 1.06)).toFixed(3)});opacity:${Math.min(1, k * 1.5).toFixed(2)}"><span style="display:inline-flex;align-items:center;height:68px;padding:0 26px 0 9px;border-radius:34px;background:#f4efe6;box-shadow:0 12px 34px rgba(0,0,0,.5),inset 0 -2px 0 rgba(0,0,0,.08);color:#16131b;font:700 35px/1 'Inter Tight',sans-serif;letter-spacing:-.01em;white-space:nowrap"><span style="display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:${c};color:${lum(c) > 0.7 ? "#16131b" : "#fff"};font:800 29px/1 'Inter Tight',sans-serif;margin-right:12px;transform:scale(${volta(A(t, t0 + 0.05, 0.4)).toFixed(3)})">${m ? m[1] : `<svg width="20" height="20" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z" fill="${lum(c) > 0.7 ? "#16131b" : "#fff"}"/></svg>`}</span><span style="display:inline-flex;align-items:center;max-width:${(a * 640).toFixed(0)}px;overflow:hidden;opacity:${a.toFixed(2)}">${m ? texto.replace(/ de \d/, "") : texto}${marcas}</span></span></div>`;
 }
-/** Número gigante em 3D que vem de longe girando, bate na tela e sobe para a placa. Para "Erro 1", "Passo 2"... */
-function numerao(txt, t, t0, { cor, y = 830, dur = 0.95 }) {
+/** Número grande e limpo: sobe de dentro de uma janela, um anel se desenha em volta e depois tudo encolhe para o marcador. Para "Erro 1", "Passo 2"... */
+function numerao(txt, t, t0, { cor, y = 1000, dur = 1.05, rotulo = "" } = {}) {
   const d = t - t0; if (d < 0 || d > dur) return "";
-  const k1 = eo(cl(d / 0.2)), sai = eio(cl((d - (dur - 0.3)) / 0.3));
-  const sc = lerp(6, 1, k1) * (1 + 0.035 * sn(d * 10)) * (1 - sai * 0.8), ry = lerp(-78, 0, k1) + sn(d * 5) * 7 * (1 - sai), op = cl(d / 0.05) * (1 - sai);
-  let ext = ""; for (let i = 1; i <= 24; i++) ext += `${(-ry * 0.1 * i).toFixed(1)}px ${(i * 2.1).toFixed(1)}px 0 ${mix(cor, 60 - i * 1.7, "#000")},`;
-  return `<div style="position:absolute;inset:0;background:rgba(4,2,10,${(0.5 * op).toFixed(2)})"></div><div style="position:absolute;left:0;width:1080px;top:${y - sai * 640}px;text-align:center;transform:translateY(-50%) perspective(1200px) rotateY(${ry.toFixed(1)}deg) rotateX(9deg) scale(${sc.toFixed(3)});opacity:${op.toFixed(2)};font:400 640px/1 'Lilita One',sans-serif"><span style="position:relative;display:inline-block"><span style="position:absolute;left:0;top:0;color:${mix(cor, 45, "#000")};text-shadow:${ext}0 70px 60px rgba(0,0,0,.65),0 0 140px ${cor}">${txt}</span><span style="position:relative;background:linear-gradient(180deg,#fff 14%,${mix(cor, 35, "#fff")} 42%,${cor} 88%);-webkit-background-clip:text;background-clip:text;color:transparent">${txt}</span></span></div>`;
+  if (PASSO === 1) foca(540, y, 9e9);
+  const ent = eo(cl(d / 0.3)), sai = eio(cl((d - (dur - 0.3)) / 0.3)), op = cl(d / 0.06) * (1 - sai), R = 330, C = 2 * PI * R, arco = eo(cl(d / 0.6));
+  let riscos = ""; for (let i = 0; i < 36; i++) { const a = (i / 36) * 2 * PI; riscos += `<line x1="${(cs(a) * (R + 22)).toFixed(1)}" y1="${(sn(a) * (R + 22)).toFixed(1)}" x2="${(cs(a) * (R + (i % 3 ? 34 : 48))).toFixed(1)}" y2="${(sn(a) * (R + (i % 3 ? 34 : 48))).toFixed(1)}" stroke="#fff" stroke-opacity="${i / 36 < arco ? 0.4 : 0.1}" stroke-width="3" stroke-linecap="round"/>`; }
+  return `<div style="position:absolute;inset:0;background:rgba(5,4,7,${(0.78 * op).toFixed(2)})"></div><div style="position:absolute;left:0;top:${(y - sai * (y - 418)).toFixed(1)}px;width:1080px;height:0;transform:scale(${(1 - sai * 0.82).toFixed(3)});opacity:${op.toFixed(2)}">
+    <svg style="position:absolute;left:${540 - R - 60}px;top:${-R - 60}px;overflow:visible" width="${2 * R + 120}" height="${2 * R + 120}" viewBox="${-R - 60} ${-R - 60} ${2 * R + 120} ${2 * R + 120}"><circle r="${R}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="3"/><circle r="${R}" fill="none" stroke="${cor}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C * arco).toFixed(0)} ${C.toFixed(0)}" transform="rotate(${(-90 + d * 30).toFixed(1)})"/>${riscos}</svg>
+    <div style="position:absolute;left:0;width:1080px;top:-310px;height:620px;overflow:hidden;text-align:center"><div style="position:relative;display:inline-block;font:800 540px/620px 'Inter Tight',sans-serif;letter-spacing:-.04em;transform:translateY(${((1 - ent) * 70).toFixed(1)}%);${ent < 1 ? `filter:blur(${((1 - ent) * 16).toFixed(1)}px);` : ""}"><span style="position:absolute;left:18px;top:18px;color:transparent;-webkit-text-stroke:5px ${cor};opacity:.6">${txt}</span><span style="position:relative;color:#f6f1e7;text-shadow:0 0 110px ${mix(cor, 55, "transparent")}">${txt}</span></div></div>
+    ${rotulo ? `<div style="position:absolute;left:0;width:1080px;top:${-R - 128}px;text-align:center;font:700 44px/1 'Inter Tight',sans-serif;letter-spacing:.44em;text-indent:.44em;color:rgba(255,255,255,.78);opacity:${eo(cl((d - 0.1) / 0.3)).toFixed(2)}">${rotulo}</div>` : ""}</div>`;
 }
 /** O tremor da câmera nos sons de impacto. */
 function tremor(t) { let m = 0; for (const [q, tipo] of (D && D.sons) || []) { const d = t - q; if (d >= 0 && d < 0.45 && (tipo === "baque" || tipo === "erro" || tipo === "impacto")) m = Math.max(m, (1 - d / 0.45) ** 2 * (tipo === "erro" ? 13 : tipo === "impacto" ? 30 : 22)); } return [sn(t * 71) * m, cs(t * 83) * m]; }
@@ -326,33 +340,32 @@ const camera = (dentro, { sc = 1, x = 0, y = 0, rot = 0, ox = 540, oy = 960, gir
 /** Um leve "soco" de câmera no começo de cada fala, para a tela nunca ficar parada. */
 function pulso(t) { let s = 0; for (const f of D.falas) { const d = t - f.t0; if (d >= 0 && d < 0.5) s = Math.max(s, (1 - eo(d / 0.5)) * 0.045); } return 1 + s + sn(t * 0.5) * 0.006; }
 const ESTRELA = "M0 -1 Q.14 -.14 1 0 Q.14 .14 0 1 Q-.14 .14 -1 0 Q-.14 -.14 0 -1Z";
-/** O que acontece na tela junto com cada som: onda, clarão, risco de lente, confete, faísca, falha de imagem. cy é a altura do meio da cena. */
+/** O que acontece na tela junto com cada som, de forma discreta: anel fino, faíscas, poucos confetes, falha leve de imagem. cy é a altura do meio da cena. */
 function efeitos(t, { cor = "#ffe14d", cy = 900 } = {}) {
-  let s = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 75% 62% at 50% 46%,transparent 58%,rgba(0,0,0,.5) 100%)"></div>`; const CORES = [cor, "#fff", "#ffe14d", "#4ade80", "#60a5fa", "#f472b6"];
+  let s = `<div style="position:absolute;inset:0;background:radial-gradient(ellipse 82% 68% at 50% 46%,transparent 55%,rgba(0,0,0,.6) 100%)"></div>`; const CORES = [cor, "#f6f1e7", "#fff"];
   ((D && D.sons) || []).forEach(([q, tipo], n) => {
-    const d = t - q; if (d < 0 || d > 1.4) return;
+    const d = t - q; if (d < 0 || d > 1.2) return;
     if (tipo === "baque" || tipo === "impacto") {
-      const g = tipo === "impacto" ? 1.25 : 1;
-      if (d < 0.55) { const k = eo(d / 0.55); [["#fff", 0, 0.7], ["#ff2d6f", -14, 0.45], ["#2de2ff", 14, 0.45]].forEach(([c, dx, o]) => (s += `<div style="position:absolute;left:${540 + dx - 560 * k * g}px;top:${cy - 560 * k * g}px;width:${1120 * k * g}px;height:${1120 * k * g}px;border-radius:50%;border:${30 * (1 - k)}px solid ${c};opacity:${o * (1 - k)};mix-blend-mode:screen"></div>`));
-        s += `<div style="position:absolute;left:${540 - 1100 * k}px;top:${cy - 4}px;width:${2200 * k}px;height:8px;border-radius:4px;background:linear-gradient(90deg,transparent,#fff 35%,#fff 65%,transparent);opacity:${0.9 * (1 - k)};box-shadow:0 0 50px 10px ${cor}"></div>`;
-        for (let i = 0; i < 16; i++) { const a = (i / 16) * 2 * PI + rnd(n + i), r0 = 120 + 620 * k * g; s += `<div style="position:absolute;left:${540 + cs(a) * r0}px;top:${cy + sn(a) * r0}px;width:${70 * (1 - k)}px;height:6px;border-radius:3px;background:${i % 2 ? "#fff" : cor};opacity:${1 - k};transform:rotate(${a}rad)"></div>`; } }
-      if (d < 0.12) s += `<div style="position:absolute;inset:0;background:#fff;opacity:${0.32 * (1 - d / 0.12)}"></div>`;
+      const g = tipo === "impacto" ? 1.2 : 1;
+      if (d < 0.6) { const k = eo(d / 0.6); [["#fff", 1, 0.5], [cor, 0.78, 0.6]].forEach(([c, e, o]) => (s += `<div style="position:absolute;left:${540 - 540 * k * g * e}px;top:${cy - 540 * k * g * e}px;width:${1080 * k * g * e}px;height:${1080 * k * g * e}px;border-radius:50%;border:${(7 * (1 - k)).toFixed(1)}px solid ${c};opacity:${(o * (1 - k)).toFixed(2)}"></div>`));
+        for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * PI + rnd(n + i), r0 = 150 + 520 * k * g; s += `<div style="position:absolute;left:${540 + cs(a) * r0}px;top:${cy + sn(a) * r0}px;width:${46 * (1 - k)}px;height:4px;border-radius:2px;background:${i % 2 ? "#fff" : cor};opacity:${(0.8 * (1 - k)).toFixed(2)};transform:rotate(${a}rad)"></div>`; } }
+      if (d < 0.1) s += `<div style="position:absolute;inset:0;background:#fff;opacity:${(0.1 * (1 - d / 0.1)).toFixed(3)}"></div>`;
     } else if (tipo === "erro" || tipo === "glitch") {
-      if (tipo === "erro" && d < 0.4) s += `<div style="position:absolute;inset:0;box-shadow:inset 0 0 240px 70px rgba(255,40,40,${0.6 * (1 - d / 0.4)})"></div>`;
-      if (d < 0.24) { const q2 = Math.floor(d * 30); for (let i = 0; i < 6; i++) { const yy = rnd(n * 9 + i * 5 + q2 * 3) * 1920, hh = 14 + rnd(n + i + q2) * 90; s += `<div style="position:absolute;left:${(rnd(i + q2 * 7 + n) - 0.5) * 120}px;top:${yy}px;width:1080px;height:${hh}px;background:${i % 2 ? "rgba(255,30,80,.3)" : "rgba(40,230,255,.26)"};mix-blend-mode:screen"></div>`; } }
+      if (tipo === "erro" && d < 0.4) s += `<div style="position:absolute;inset:0;box-shadow:inset 0 0 220px 50px rgba(255,50,50,${(0.34 * (1 - d / 0.4)).toFixed(2)})"></div>`;
+      if (d < 0.18) { const q2 = Math.floor(d * 30); for (let i = 0; i < 4; i++) { const yy = rnd(n * 9 + i * 5 + q2 * 3) * 1920, hh = 6 + rnd(n + i + q2) * 40; s += `<div style="position:absolute;left:${(rnd(i + q2 * 7 + n) - 0.5) * 80}px;top:${yy}px;width:1080px;height:${hh}px;background:${i % 2 ? "rgba(255,60,90,.16)" : "rgba(255,255,255,.1)"}"></div>`; } }
     } else if (tipo === "certo" || tipo === "ding") {
-      if (d < 0.5) { const k = eo(d / 0.5); s += `<div style="position:absolute;left:${540 - 420 * k}px;top:${cy - 420 * k}px;width:${840 * k}px;height:${840 * k}px;border-radius:50%;border:${18 * (1 - k)}px solid ${tipo === "certo" ? "#4ade80" : cor};opacity:${0.75 * (1 - k)}"></div>`; }
-      for (let i = 0; i < 28; i++) { const a = -PI / 2 + (rnd(n * 31 + i) - 0.5) * 2.4, v = 620 + rnd(n * 17 + i + 5) * 760, px = 540 + cs(a) * v * d, py = cy + 80 + sn(a) * v * d + 900 * d * d, w = 14 + rnd(i + n) * 18; s += `<div style="position:absolute;left:${px}px;top:${py}px;width:${w}px;height:${w * (i % 2 ? 1 : 0.5)}px;border-radius:${i % 3 ? 3 : 50}%;background:${CORES[i % 6]};opacity:${cl((1.3 - d) * 3)};transform:rotate(${d * (300 + rnd(i) * 700) + i * 40}deg) scaleX(${cs(d * 9 + i).toFixed(2)})"></div>`; }
+      if (d < 0.5) { const k = eo(d / 0.5); s += `<div style="position:absolute;left:${540 - 380 * k}px;top:${cy - 380 * k}px;width:${760 * k}px;height:${760 * k}px;border-radius:50%;border:${(6 * (1 - k)).toFixed(1)}px solid ${tipo === "certo" ? "#4ade80" : cor};opacity:${(0.6 * (1 - k)).toFixed(2)}"></div>`; }
+      for (let i = 0; i < 12; i++) { const a = -PI / 2 + (rnd(n * 31 + i) - 0.5) * 2.2, v = 520 + rnd(n * 17 + i + 5) * 620, px = 540 + cs(a) * v * d, py = cy + 80 + sn(a) * v * d + 820 * d * d, w = 8 + rnd(i + n) * 9; s += `<div style="position:absolute;left:${px}px;top:${py}px;width:${w}px;height:${w * (i % 2 ? 1 : 0.45)}px;border-radius:${i % 3 ? 2 : 50}%;background:${CORES[i % 3]};opacity:${cl((1.1 - d) * 3)};transform:rotate(${d * (300 + rnd(i) * 600) + i * 40}deg)"></div>`; }
     } else if (tipo === "pop" || tipo === "brilho") {
-      if (d < 0.45) for (let i = 0; i < (tipo === "brilho" ? 7 : 3); i++) { const px = 110 + rnd(n * 13 + i * 7) * 860, py = cy - 420 + rnd(n * 29 + i * 3) * 760, k = sn((d / 0.45) * PI), z = 26 + rnd(n + i) * 30; s += `<svg style="position:absolute;left:${px - z}px;top:${py - z}px;overflow:visible" width="${z * 2}" height="${z * 2}" viewBox="-1 -1 2 2"><path d="${ESTRELA}" fill="${i ? "#fff" : cor}" transform="scale(${k}) rotate(${d * 200})"/></svg>`; }
+      if (d < 0.45) for (let i = 0; i < (tipo === "brilho" ? 5 : 2); i++) { const px = 130 + rnd(n * 13 + i * 7) * 820, py = cy - 400 + rnd(n * 29 + i * 3) * 720, k = sn((d / 0.45) * PI), z = 14 + rnd(n + i) * 20; s += `<svg style="position:absolute;left:${px - z}px;top:${py - z}px;overflow:visible" width="${z * 2}" height="${z * 2}" viewBox="-1 -1 2 2"><path d="${ESTRELA}" fill="${i ? "#fff" : cor}" transform="scale(${k}) rotate(${d * 160})"/></svg>`; }
     } else if (tipo === "troca" || tipo === "whoosh") {
-      if (d < 0.32) s += `<div style="position:absolute;top:-400px;height:2800px;width:340px;left:${lerp(-700, 1400, d / 0.32)}px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:rotate(18deg)"></div>`;
+      if (d < 0.3) s += `<div style="position:absolute;top:-400px;height:2800px;width:300px;left:${lerp(-700, 1400, d / 0.3)}px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);transform:rotate(18deg)"></div>`;
     } else if (tipo === "subida" || tipo === "sobe") {
-      const dur = tipo === "subida" ? 0.7 : 0.3; if (d < dur) for (let i = 0; i < 14; i++) { const px = 40 + rnd(n * 7 + i) * 1000, h = 160 + rnd(i + n * 3) * 300, py = lerp(2000, -500, cl(d / dur + rnd(i * 5 + n) * 0.4)); s += `<div style="position:absolute;left:${px}px;top:${py}px;width:7px;height:${h}px;border-radius:4px;background:linear-gradient(${i % 3 ? "#fff" : cor},transparent);opacity:.5"></div>`; }
+      const dur = tipo === "subida" ? 0.7 : 0.3; if (d < dur) for (let i = 0; i < 8; i++) { const px = 60 + rnd(n * 7 + i) * 960, h = 140 + rnd(i + n * 3) * 260, py = lerp(2000, -500, cl(d / dur + rnd(i * 5 + n) * 0.4)); s += `<div style="position:absolute;left:${px}px;top:${py}px;width:4px;height:${h}px;border-radius:2px;background:linear-gradient(${i % 3 ? "#fff" : cor},transparent);opacity:.35"></div>`; }
     }
   });
   return s;
 }
 /** Etiqueta com o nome de quem aparece. */
-function nome(texto, t, t0, t1, { x, y, cor }) { const k = entra(t, t0, 0.35) * some(t, t1, 0.25); return k ? `<div style="position:absolute;left:${x - 220}px;width:440px;top:${y - 36}px;text-align:center;transform:perspective(800px) rotateY(${(sn(t * 1.6) * 12).toFixed(1)}deg) scale(${k}) rotate(${3 + sn(t * 2) * 1}deg)"><span style="display:inline-block;padding:13px 30px 14px;border-radius:40px;background:linear-gradient(180deg,rgba(34,25,58,.95),rgba(12,8,24,.95));border:3px solid ${LUZ};box-shadow:0 6px 0 rgba(0,0,0,.5),0 0 36px -6px ${LUZ};color:#fff;font:900 42px/1 'Nunito',sans-serif;letter-spacing:.04em;text-transform:uppercase">${texto}</span></div>` : ""; }
+function nome(texto, t, t0, t1, { x, y, cor }) { const k = entra(t, t0, 0.35) * some(t, t1, 0.25); return k ? `<div style="position:absolute;left:${x - 220}px;width:440px;top:${y - 30}px;text-align:center;transform:scale(${k})"><span style="display:inline-flex;align-items:center;padding:11px 22px 12px 16px;border-radius:30px;background:rgba(18,16,22,.88);box-shadow:0 0 0 1.5px rgba(255,255,255,.14),0 10px 26px rgba(0,0,0,.45);color:#f6f1e7;font:600 32px/1 'Inter Tight',sans-serif"><i style="width:12px;height:12px;border-radius:50%;background:${LUZ};margin-right:11px;box-shadow:0 0 12px ${LUZ}"></i>${texto}</span></div>` : ""; }
 window.motor = { preparar };

@@ -70,7 +70,7 @@
     const k = eio(A(t, sobe, 0.6)), y = lerp(610, 130, k);
     const ws = ["uma", "palavra", "por vez"], qual = Math.floor(((t - sobe) / 0.45) % 3);
     const leg = k < 1 ? `<div style="position:absolute;left:${lerp(20, 30, k)}px;top:${y}px;width:${lerp(320, 300, k)}px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.55);font:700 ${lerp(22, 30, k)}px/1.15 Figtree;color:#fff">esta é a legenda do vídeo inteira, numa linha comprida e pequena</div>`
-      : `<div style="position:absolute;left:0;right:0;top:112px;text-align:center;font:400 62px/1 'Lilita One';text-transform:uppercase;color:${qual === 1 ? "#ffd84d" : "#fff"};text-shadow:${ANEL(5, "#140a26")},${ANEL(5, "#140a26", 5)},0 12px 10px rgba(0,0,0,.5);transform:rotate(${qual % 2 ? 3 : -3}deg) scale(${1 + 0.12 * sn(cl(((t - sobe) / 0.45) % 1) * PI)})">${ws[qual]}</div>`;
+      : `<div style="position:absolute;left:0;right:0;top:112px;text-align:center;font:600 46px/1.3 'Inter Tight';color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)"><span style="display:inline-block;padding:2px 12px;border-radius:6px;border:2.5px solid ${qual === 1 ? "#ffb4ad" : "transparent"};background:${qual === 1 ? "rgba(255,90,77,.3)" : "transparent"};transform:scale(${1 + 0.05 * sn(cl(((t - sobe) / 0.45) % 1) * PI)})">${ws[qual]}</span></div>`;
     const zona = t >= cobre && k < 0.4 ? `<div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:repeating-linear-gradient(45deg,rgba(255,90,77,.42) 0 16px,rgba(255,90,77,.14) 16px 32px);opacity:${0.6 + 0.4 * sn(t * 12)}"></div>` : "";
     const livre = k >= 1 ? `<div style="position:absolute;left:14px;right:14px;top:92px;height:150px;border-radius:22px;border:5px dashed ${VERDE};opacity:${0.7 + 0.3 * sn(t * 6)}"></div>` : "";
     return celular({ x: 540, y: 860, s: 0.84 * (0.7 + 0.3 * entra(t, a, 0.4)) * some(t, b - 0.2), rot: sn(t * 1.3) * 1.5, op: some(t, b - 0.2), tela: quadroVideo(zona + coluna(1) + leg + livre) }) +
@@ -128,7 +128,7 @@
     s += camera(meio, { sc: pulso(t), oy: 1100 });
     const fx = [["3 erros que matam seu vídeo", "g1", "e1a"], ["Erro 1 de 3", "e1a", "e2a"], ["Erro 2 de 3", "e2a", "e3a"], ["Erro 3 de 3", "e3a", "v1"], ["O mais importante", "v1", "c1"], ["Sua vez", "c1", null]].find(([, a, b]) => t >= em(a) && (!b || t < em(b)));
     if (fx) s += faixa(fx[0], t, em(fx[1]), { cor: fx[0].startsWith("Erro") ? COR : fx[1] === "g1" ? "#ffe14d" : "#fff", tinta: fx[0].startsWith("Erro") ? "#fff" : "#170c14" });
-    [["1", "e1a"], ["2", "e2a"], ["3", "e3a"]].forEach(([n, id]) => (s += numerao(n, t, em(id) - 0.04, { cor: COR })));
+    [["1", "e1a"], ["2", "e2a"], ["3", "e3a"]].forEach(([n, id]) => (s += numerao(n, t, em(id) - 0.04, { cor: COR, rotulo: "ERRO" })));
     s += efeitos(t, { cor: COR }) + legenda(t, { cor: COR });
     s += `<div style="position:absolute;left:0;top:0;height:10px;width:${(t / D.dur) * 1080}px;background:${COR}"></div>`;
     return s;
