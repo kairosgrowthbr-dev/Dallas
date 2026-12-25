@@ -47,7 +47,7 @@ def fala(f):
     if os.path.exists(arq + ".npy") and os.path.getmtime(arq + ".npy") >= os.path.getmtime(bruto):
         return np.load(arq + ".npy"), json.load(open(arq + ".json"))
     _, w = modelos()
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", bruto, "-af", f"highpass=f=70,atempo={f.get('vel', 1.13)},aresample={SR}", "-ar", str(SR), "-ac", "1", f"_{V}b.wav"], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", bruto, "-af", f"highpass=f=70,atempo={f.get('vel', 1.06)},aresample={SR}", "-ar", str(SR), "-ac", "1", f"_{V}b.wav"], check=True)
     b, _ = sf.read(f"_{V}b.wav", dtype="float32")
     seg, _ = w.transcribe(resample_poly(b, 1, 3).astype(np.float32), language="pt", word_timestamps=True)
     ws = [x for s in seg for x in s.words]

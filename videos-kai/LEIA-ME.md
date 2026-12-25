@@ -19,3 +19,11 @@ Regras: o Kai é o mesmo em todos os vídeos. Mascote de outra marca não é cop
 - Legenda: uma palavra por vez, minúscula, em etiqueta de papel colorido; título em tira de papel claro. Fonte Nunito 900.
 - Efeitos ligados aos sons (`efeitos`, `tremor`), cartões que flutuam, fundo com raios.
 - Personagens próprios novos: Léo redesenhado, Lara (laranja, em blocos) e Blu (robô azul). `v4.js` é o vídeo de debate.
+
+## Mudanças de 25/12 (terceira versão): vozes do ElevenLabs
+
+- As vozes agora vêm do ElevenLabs (modelo `eleven_v4`, vozes da biblioteca em português do Brasil): Kai usa "Gabriel - Shorts & Reels", Léo usa "Will", Lara usa "Ana Alice" e Blu usa "Lucas - Social Media Voice".
+- Gera-se uma gravação longa por personagem em cada vídeo, com as falas separadas por `[pause]` e a emoção entre colchetes (`[excited]`, `[sarcastic]`...). Assim a voz fica igual do começo ao fim.
+- `corta-voz.py v1:kai v2:dono ...` corta cada gravação longa em uma fala por arquivo (`cb/<chave>.wav`), no ponto mais silencioso entre duas falas.
+- `som.py` acelera a fala só 6% (antes 13%), para a voz ficar natural: os vídeos ficam entre 166 e 182 palavras por minuto.
+- Nenhuma voz é clonada de outra pessoa.
