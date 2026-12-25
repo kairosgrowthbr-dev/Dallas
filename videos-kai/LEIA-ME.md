@@ -1,0 +1,14 @@
+# Vídeos do Kai
+
+O motor que desenha e grava os vídeos dos canais, quadro a quadro (1080x1920, 30 por segundo).
+
+- `roteiros.json`: as falas de cada vídeo (v1 a v4). O v4 (debate) tem roteiro, mas ainda não tem cenas.
+- `som.py vN`: grava a voz, mede o tempo de cada palavra e monta o som (voz, música e efeitos de `sfx.json`).
+- `motor.js`: os personagens (Kai e Léo), a legenda, os cartões e os ícones.
+- `v1.js`, `v2.js`, `v3.js`: as cenas de cada vídeo.
+- `pagina.html` e `grava.mjs vN`: abre as cenas no navegador, tira um quadro por vez e junta com o som.
+- `foto.mjs vN saida t1 t2 ...`: tira quadros soltos para conferir.
+
+Para rodar em outra máquina: `npm install` nesta pasta (fontes), ajuste os caminhos no alto de `som.py` (modelos de voz) e sirva a pasta em `http://127.0.0.1:4777`.
+
+Regras: o Kai é o mesmo em todos os vídeos. Mascote de outra marca não é copiado. Nada é postado sem o sim do dono.
