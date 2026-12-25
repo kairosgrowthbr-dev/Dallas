@@ -17,7 +17,7 @@
       tx(n + "%", { x: 730, y: 150, size: 130, cor: n < 60 ? COR : "#fff", w: 320, al: "right", sc: 1 + 0.12 * sn(cai * PI) }) +
       `<svg style="position:absolute;left:60px;top:200px;overflow:visible" width="800" height="400" viewBox="0 0 800 400"><path d="M0 372H800" stroke="rgba(255,255,255,.2)" stroke-width="3"/>
        <path d="${caminho} L800 372 L0 372Z" fill="${COR}" opacity="${0.16 * p}"/><path d="${caminho}" fill="none" stroke="${COR}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1290" stroke-dashoffset="${1290 - ate}"/>
-       <g opacity="${cl(l3)}"><path d="M240 20V372" stroke="#fff" stroke-width="4" stroke-dasharray="10 12"/><g transform="translate(240 ${10}) scale(${l3})"><rect x="-58" y="-36" width="116" height="64" rx="32" fill="#fff"/><text x="0" y="8" text-anchor="middle" font-family="Bricolage Grotesque" font-weight="800" font-size="40" fill="#170c14">3s</text></g></g></svg>`, 660);
+       <g opacity="${cl(l3)}"><path d="M240 20V372" stroke="#fff" stroke-width="4" stroke-dasharray="10 12"/><g transform="translate(240 ${10}) scale(${l3})"><rect x="-58" y="-36" width="116" height="64" rx="32" fill="#fff"/><text x="0" y="8" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="40" fill="#170c14">3s</text></g></g></svg>`, 660);
   }
   function tresErros(t) {
     const a = em("g2"), b = em("e1a"), vira = pal("g2", 8);
@@ -28,9 +28,11 @@
     }
     return painel(t, a, b + 0.05, s + tx(t < vira ? "3 erros" : "dá pra consertar hoje", { x: 460, y: 410, size: t < vira ? 110 : 76, cor: t < vira ? "#fff" : VERDE, sc: t < vira ? entra(t, pal("g2", 5), 0.3) : entra(t, vira, 0.3), w: 860 }), 520, 830);
   }
-  const quadroVideo = (extra = "", cor = "linear-gradient(170deg,#5b2a4a,#221026)") => `<div style="position:absolute;inset:0;background:${cor}"></div><div style="position:absolute;left:105px;top:250px;opacity:.5">${ic.pessoa("#fff", 150)}</div>${extra}`;
+  /** A tela de um vídeo: a pessoa mexe, os corações sobem e a barrinha anda, para nenhuma tela ficar parada. */
+  const quadroVideo = (extra = "", cor = "linear-gradient(170deg,#5b2a4a,#221026)") => { let c = ""; for (let i = 0; i < 4; i++) { const p = (T * 0.55 + i * 0.27) % 1; c += `<div style="position:absolute;right:${20 + sn(p * 9 + i) * 16}px;bottom:${250 + p * 300}px;opacity:${0.85 * sn(p * PI)};transform:scale(${0.5 + p * 0.6})">${ic.coracao(i % 2 ? "#ff5a7a" : "#fff", 40)}</div>`; }
+    return `<div style="position:absolute;inset:0;background:${cor}"></div><div style="position:absolute;left:-80px;top:${120 + sn(T * 0.8) * 40}px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.07);filter:blur(40px)"></div><div style="position:absolute;left:105px;top:${250 + sn(T * 3.1) * 8}px;opacity:.55;transform:rotate(${sn(T * 2.2) * 4}deg)">${ic.pessoa("#fff", 150)}</div>${c}${extra}<div style="position:absolute;left:0;bottom:0;height:7px;width:${((T * 0.21) % 1) * 360}px;background:#fff;opacity:.85"></div>`; };
   const coluna = (op = 1) => `<div style="position:absolute;right:14px;bottom:150px;display:flex;flex-direction:column;gap:22px;opacity:${op}">${ic.coracao("#fff", 44)}${ic.balao("#fff", 44)}${ic.aviao("#fff", 44)}</div><div style="position:absolute;left:18px;bottom:44px;width:250px;opacity:${op}"><div style="height:16px;border-radius:8px;background:#fff;width:150px;margin-bottom:12px"></div><div style="height:12px;border-radius:6px;background:rgba(255,255,255,.7);margin-bottom:8px"></div><div style="height:12px;border-radius:6px;background:rgba(255,255,255,.7);width:190px"></div></div>`;
-  const balaoFala = (txt, k, cor, tinta, y = 120, risco = 0) => k <= 0 ? "" : `<div style="position:absolute;left:30px;top:${y}px;width:300px;padding:18px 20px;border-radius:26px 26px 26px 6px;background:${cor};color:${tinta};font:800 34px/1.12 'Bricolage Grotesque';transform-origin:20px 100%;transform:scale(${k});box-shadow:0 14px 30px -10px rgba(0,0,0,.6)">${txt}${risco ? `<div style="position:absolute;left:14px;top:50%;height:7px;border-radius:4px;background:${COR};width:${risco * 272}px"></div>` : ""}</div>`;
+  const balaoFala = (txt, k, cor, tinta, y = 120, risco = 0) => k <= 0 ? "" : `<div style="position:absolute;left:30px;top:${y}px;width:300px;padding:18px 20px;border-radius:26px 26px 26px 6px;background:${cor};color:${tinta};font:800 34px/1.12 'Nunito';transform-origin:20px 100%;transform:scale(${k});box-shadow:0 14px 30px -10px rgba(0,0,0,.6)">${txt}${risco ? `<div style="position:absolute;left:14px;top:50%;height:7px;border-radius:4px;background:${COR};width:${risco * 272}px"></div>` : ""}</div>`;
 
   function erro1(t) {
     const a = em("e1a"), b = em("e2a"), troca = pal("e1b", 4);
@@ -47,11 +49,11 @@
     let s = "";
     if (t < vira + 0.3) {
       const seg = Math.min(11, Math.floor(A(t, a + 0.3, 1.1) * 11));
-      const tela = quadroVideo(`<div style="position:absolute;inset:0;background:rgba(20,20,28,.55)"></div><div style="position:absolute;left:130px;top:300px;display:flex;gap:26px"><div style="width:36px;height:120px;border-radius:12px;background:#fff"></div><div style="width:36px;height:120px;border-radius:12px;background:#fff"></div></div><div style="position:absolute;left:0;right:0;top:470px;text-align:center;font:800 52px 'Bricolage Grotesque';color:#fff">parada há ${seg}s</div>` + coluna(0.5), "linear-gradient(170deg,#4b4b58,#23232c)");
+      const tela = quadroVideo(`<div style="position:absolute;inset:0;background:rgba(20,20,28,.55)"></div><div style="position:absolute;left:130px;top:300px;display:flex;gap:26px"><div style="width:36px;height:120px;border-radius:12px;background:#fff"></div><div style="width:36px;height:120px;border-radius:12px;background:#fff"></div></div><div style="position:absolute;left:0;right:0;top:470px;text-align:center;font:800 52px 'Nunito';color:#fff">parada há ${seg}s</div>` + coluna(0.5), "linear-gradient(170deg,#4b4b58,#23232c)");
       s += celular({ x: 540, y: 860, s: 0.82 * (0.7 + 0.3 * entra(t, a, 0.4)) * some(t, vira + 0.05), op: some(t, vira + 0.05), tela });
     }
     if (t >= vira) {
-      const itens = [[pal("e2b", 9), "um número", `<div style="font:800 120px 'Bricolage Grotesque';color:#fff">${Math.round(lerp(0, 37, eo(A(t, pal("e2b", 9), 0.6))))}%</div>`, "#ff5a4d"], [pal("e2b", 11), "um zoom", `<div style="transform:scale(${1 + 0.5 * eo(A(t, pal("e2b", 11), 0.7))})">${ic.lupa("#fff", 120)}</div>`, "#7c5cff"], [pal("e2b", 13), "uma cena nova", ic.play("#fff", 120), "#22c7a0"]];
+      const itens = [[pal("e2b", 9), "um número", `<div style="font:800 120px 'Nunito';color:#fff">${Math.round(lerp(0, 37, eo(A(t, pal("e2b", 9), 0.6))))}%</div>`, "#ff5a4d"], [pal("e2b", 11), "um zoom", `<div style="transform:scale(${1 + 0.5 * eo(A(t, pal("e2b", 11), 0.7))})">${ic.lupa("#fff", 120)}</div>`, "#7c5cff"], [pal("e2b", 13), "uma cena nova", ic.play("#fff", 120), "#22c7a0"]];
       itens.forEach(([q, nome, h, c], i) => { const k = entra(t, q - 0.05, 0.4); s += cx({ x: 190 + i * 350, y: 900, w: 310, h: 400, r: 44, bg: `linear-gradient(160deg,${c},#170c14 140%)`, brd: BRD, sh: SOMBRA, sc: k * some(t, b - 0.2), rot: (i - 1) * 4 * (2 - k), html: `<div style="height:300px;display:flex;align-items:center;justify-content:center">${h}</div>` + rot(nome, 155, 340, { w: 310, cor: "#fff", size: 36 }) }); });
       const bat = Math.max(0, Math.floor((t - vira - 0.3) / 0.5)), kt = entra(t, vira + 0.05, 0.4) * some(t, pal("e2b", 9) - 0.25, 0.2), ps = sn(cl(((t - vira - 0.3) / 0.5) % 1) * PI);
       const cores = ["#ff5a4d", "#7c5cff", "#22c7a0", "#ff9a2e", "#3b82f6"], icones = [ic.play("#fff", 130), ic.coracao("#fff", 120), ic.lupa("#fff", 120), ic.balao("#fff", 120), ic.estrela("#fff", 130)];
@@ -66,9 +68,9 @@
   function erro3(t) {
     const a = em("e3a"), b = em("v1"), sobe = pal("e3b", 3), cobre = em("e3b");
     const k = eio(A(t, sobe, 0.6)), y = lerp(610, 130, k);
-    const ws = ["três", "palavras", "por vez"], qual = Math.floor(((t - sobe) / 0.45) % 3);
+    const ws = ["uma", "palavra", "por vez"], qual = Math.floor(((t - sobe) / 0.45) % 3);
     const leg = k < 1 ? `<div style="position:absolute;left:${lerp(20, 30, k)}px;top:${y}px;width:${lerp(320, 300, k)}px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.55);font:700 ${lerp(22, 30, k)}px/1.15 Figtree;color:#fff">esta é a legenda do vídeo inteira, numa linha comprida e pequena</div>`
-      : `<div style="position:absolute;left:0;right:0;top:130px;text-align:center;font:800 44px 'Bricolage Grotesque';color:#fff">${ws.map((w, i) => `<span style="display:inline-block;padding:2px 10px 6px;border-radius:12px;${i === qual ? `background:${COR}` : ""}">${w}</span>`).join(" ")}</div>`;
+      : `<div style="position:absolute;left:0;right:0;top:118px;text-align:center;font:900 50px/1 'Nunito';color:#fff;transform:rotate(${qual % 2 ? 3 : -3}deg)"><span style="display:inline-block;padding:6px 20px 12px;background:${COR};clip-path:${papel(qual)}">${ws[qual]}</span></div>`;
     const zona = t >= cobre && k < 0.4 ? `<div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:repeating-linear-gradient(45deg,rgba(255,90,77,.42) 0 16px,rgba(255,90,77,.14) 16px 32px);opacity:${0.6 + 0.4 * sn(t * 12)}"></div>` : "";
     const livre = k >= 1 ? `<div style="position:absolute;left:14px;right:14px;top:92px;height:150px;border-radius:22px;border:5px dashed ${VERDE};opacity:${0.7 + 0.3 * sn(t * 6)}"></div>` : "";
     return celular({ x: 540, y: 860, s: 0.84 * (0.7 + 0.3 * entra(t, a, 0.4)) * some(t, b - 0.2), rot: sn(t * 1.3) * 1.5, op: some(t, b - 0.2), tela: quadroVideo(zona + coluna(1) + leg + livre) }) +
@@ -100,7 +102,7 @@
     let s = "";
     for (let i = 0; i < 3; i++) { const k = entra(t, pal("c1", 4) + i * 0.14, 0.4), on = t >= digita + 0.35 && i === 1; s += cx({ x: 250 + i * 290, y: 720, w: 240, h: 240, r: 60, bg: on ? COR : CARD, brd: BRD, sh: on ? `0 0 70px ${COR}` : SOMBRA, sc: k * (on ? 1.08 + 0.03 * sn(t * 8) : 1), rot: (i - 1) * 4, html: tx(String(i + 1), { x: 120, y: 118, size: 170, w: 240 }) }); }
     const kc = entra(t, digita - 0.15, 0.4), txt = t >= digita + 0.2 ? "2" : "";
-    s += cx({ x: 540, y: 990, w: 860, h: 140, r: 70, bg: "#fff", sh: SOMBRA, sc: kc, html: `<div style="display:flex;align-items:center;height:100%;padding:0 28px;gap:22px"><div style="width:84px;height:84px;border-radius:50%;background:${COR}"></div><div style="font:800 60px 'Bricolage Grotesque';color:#170c14;flex:1">${txt}<span style="opacity:${sn(t * 9) > 0 ? 1 : 0};color:${COR}">|</span></div><div style="font:800 40px Figtree;color:${COR}">Publicar</div></div>` });
+    s += cx({ x: 540, y: 990, w: 860, h: 140, r: 70, bg: "#fff", sh: SOMBRA, sc: kc, html: `<div style="display:flex;align-items:center;height:100%;padding:0 28px;gap:22px"><div style="width:84px;height:84px;border-radius:50%;background:${COR}"></div><div style="font:800 60px 'Nunito';color:#170c14;flex:1">${txt}<span style="opacity:${sn(t * 9) > 0 ? 1 : 0};color:${COR}">|</span></div><div style="font:800 40px Figtree;color:${COR}">Publicar</div></div>` });
     if (t >= b - 0.1) { const k = entra(t, b, 0.4), on = t >= segue; s += cx({ x: 540, y: 530, w: 520, h: 130, r: 65, bg: on ? VERDE : "#fff", sh: SOMBRA, sc: k * (1 + 0.1 * sn(A(t, segue, 0.3) * PI)), html: tx(on ? "Seguindo ✓" : "Seguir", { x: 260, y: 62, size: 62, w: 520, cor: on ? "#fff" : "#170c14" }) }); }
     return s;
   }
@@ -124,9 +126,9 @@
     meio += kai({ x: 540, y: 1810 - pulo * 90, s: 1.06, t, cor: CK, emo, boca: boca("kai", t), olhar: olha, maoD: [-10 + acena, -sobe * 150 - (t >= em("c2") ? 150 : 0)], maoE: [0, -pulo * 160], sq: -pulo * 0.06, rot: sn(t * 1.1) * 1.5 });
     meio += nome("Kai", t, 0.5, 3.2, { x: 800, y: 1330, cor: "#fff", tinta: "#170c14" });
     s += camera(meio, { sc: pulso(t), oy: 1100 });
-    const fx = [["Erro 1 de 3", "e1a", "e2a"], ["Erro 2 de 3", "e2a", "e3a"], ["Erro 3 de 3", "e3a", "v1"], ["O mais importante", "v1", "c1"], ["Sua vez", "c1", null]].find(([, a, b]) => t >= em(a) && (!b || t < em(b)));
-    if (fx) s += faixa(fx[0], t, em(fx[1]), { cor: fx[0].startsWith("Erro") ? COR : "#fff", tinta: fx[0].startsWith("Erro") ? "#fff" : "#170c14" });
-    s += legenda(t, { cor: COR });
+    const fx = [["3 erros que matam seu vídeo", "g1", "e1a"], ["Erro 1 de 3", "e1a", "e2a"], ["Erro 2 de 3", "e2a", "e3a"], ["Erro 3 de 3", "e3a", "v1"], ["O mais importante", "v1", "c1"], ["Sua vez", "c1", null]].find(([, a, b]) => t >= em(a) && (!b || t < em(b)));
+    if (fx) s += faixa(fx[0], t, em(fx[1]), { cor: fx[0].startsWith("Erro") ? COR : fx[1] === "g1" ? "#ffe14d" : "#fff", tinta: fx[0].startsWith("Erro") ? "#fff" : "#170c14" });
+    s += efeitos(t, { cor: COR }) + legenda(t, { cor: COR });
     s += `<div style="position:absolute;left:0;top:0;height:10px;width:${(t / D.dur) * 1080}px;background:${COR}"></div>`;
     return s;
   };

@@ -13,10 +13,9 @@ _k = _w = None
 def modelos():
     global _k, _w
     if _k is None:
-        from kokoro_onnx import Kokoro
         from faster_whisper import WhisperModel
-        _k = Kokoro("../voz/kokoro.onnx", "../voz/voices.bin")
-        _w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2)
+        _k = True
+        _w = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=1)
     return _k, _w
 
 def vozes(k):
@@ -37,21 +36,30 @@ def tempos(b, texto, w):
         d = (fim - ini) * x / sum(pesos); out.append([p, round(c, 3), round(c + d, 3)]); c += d
     return out
 
+OUVIDO = {}
+def limpa(s): return re.sub(r"[^a-zà-ú0-9 ]", "", s.lower()).split()
 def fala(f):
-    chave = hashlib.md5(json.dumps([f["q"], f["t"], f.get("vel")], ensure_ascii=False).encode()).hexdigest()[:14]
-    arq = f"cache/{chave}"
-    if os.path.exists(arq + ".npy"):
+    """A fala já gravada na voz nova (voz3/gera.py põe em cb/). Aqui só apara, mede as palavras e confere o que se ouve."""
+    import difflib
+    chave = hashlib.md5(json.dumps(["cb", f["q"], f["t"]], ensure_ascii=False).encode()).hexdigest()[:14]
+    arq = f"cache/cb{chave}"; bruto = f"cb/{chave}.wav"
+    if not os.path.exists(bruto): raise SystemExit(f"falta a voz de {V}:{f['id']}")
+    if os.path.exists(arq + ".npy") and os.path.getmtime(arq + ".npy") >= os.path.getmtime(bruto):
         return np.load(arq + ".npy"), json.load(open(arq + ".json"))
-    k, w = modelos(); v = vozes(k)[f["q"]]
-    a, sr = k.create(f["t"], voice=v["estilo"], speed=f.get("vel", v["vel"]), lang="pt-br")
-    sf.write(f"_{V}a.wav", a, sr)
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"_{V}a.wav", "-af", f"asetrate={sr}*{v['tom']},aresample={SR},atempo={1 / v['tom']:.5f},highpass=f=75", "-ar", str(SR), "-ac", "1", f"_{V}b.wav"], check=True)
+    _, w = modelos()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", bruto, "-af", f"highpass=f=70,atempo={f.get('vel', 1.13)},aresample={SR}", "-ar", str(SR), "-ac", "1", f"_{V}b.wav"], check=True)
     b, _ = sf.read(f"_{V}b.wav", dtype="float32")
-    i = np.where(np.abs(b) > 0.006)[0]
+    seg, _ = w.transcribe(resample_poly(b, 1, 3).astype(np.float32), language="pt", word_timestamps=True)
+    ws = [x for s in seg for x in s.words]
+    if ws and len(b) / SR - ws[-1].end > 0.6: b = b[: int((ws[-1].end + 0.3) * SR)]   # sobra estranha no fim
+    i = np.where(np.abs(b) > 0.008)[0]
     b = b[max(0, i[0] - int(.015 * SR)): min(len(b), i[-1] + int(.07 * SR))]
+    b = b * np.minimum(np.arange(len(b)) / (.01 * SR), 1) * np.minimum((len(b) - np.arange(len(b))) / (.03 * SR), 1)
     p = tempos(b, f["t"], w)
-    np.save(arq + ".npy", b); json.dump(p, open(arq + ".json", "w"), ensure_ascii=False)
-    return b, p
+    ouvido = " ".join(x.word.strip() for x in ws); nota = difflib.SequenceMatcher(None, limpa(f["t"]), limpa(ouvido)).ratio()
+    if nota < 0.8: print(f"CONFERIR {V}:{f['id']} {nota:.2f} | {f['t']} | ouvido: {ouvido}")
+    np.save(arq + ".npy", b.astype(np.float32)); json.dump(p, open(arq + ".json", "w"), ensure_ascii=False)
+    return b.astype(np.float32), p
 
 linha = []; t = 0.04
 for f in R["falas"]:
@@ -75,7 +83,11 @@ def boca(fx):
     for i in range(1, n): s[i] = max(e[i], s[i - 1] * 0.55)   # abre rápido, fecha devagar
     return [round(float(x), 2) for x in s]
 
-json.dump(dict(dur=DUR, falas=[{k: v for k, v in l.items() if k != "som"} for l in linha], boca={q: boca(fx) for q, fx in faixas.items()}), open(f"{V}.json", "w"), ensure_ascii=False)
+_T0 = {l["id"]: l["t0"] for l in linha}; _PT = {l["id"]: [x[1] for x in l["pal"]] for l in linha}
+_dx = json.load(open("sfx.json")).get(V) if os.path.exists("sfx.json") else None
+if _dx is None: _dx = [[l["id"], 0, "troca"] for l in linha[1:]]
+SONS = [[round(_PT[o][min(int(d[1:]), len(_PT[o]) - 1)] if isinstance(d, str) else _T0[o] + d, 3), tipo] for o, d, tipo in _dx]
+json.dump(dict(dur=DUR, sons=SONS, falas=[{k: v for k, v in l.items() if k != "som"} for l in linha], boca={q: boca(fx) for q, fx in faixas.items()}), open(f"{V}.json", "w"), ensure_ascii=False)
 print(V, "dura", DUR, "s |", sum(len(l["pal"]) for l in linha), "palavras |", round(sum(len(l["pal"]) for l in linha) / DUR * 60), "por minuto")
 if "--so-tempos" in sys.argv: sys.exit()
 

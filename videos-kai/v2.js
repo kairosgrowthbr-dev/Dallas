@@ -22,7 +22,7 @@
 
   function montagem(t) {
     const a = em("k4a"), fim = em("d4") - 0.06; let s = "", h = "";
-    const itens = ["k4a", "k4b", "k4c", "k4d"], atual = itens.filter((i) => t >= em(i) - 0.05).pop(), t0 = em(atual), k = entra(t, t0, 0.35);
+    const itens = ["k4a", "k4b", "k4c", "k4d"], atual = itens.filter((i) => t >= em(i) - 0.05).pop() || "k4a", t0 = em(atual), k = entra(t, t0, 0.35);
     if (atual === "k4a") {
       for (let i = 0; i < 4; i++) { const e = entra(t, t0 + 0.1 + i * 0.1, 0.35), v = ((t - t0) * 1.6 + i * 0.3) % 1; h += `<div style="position:absolute;left:${62 + i * 205}px;top:170px;width:176px;height:310px;border-radius:26px;overflow:hidden;background:linear-gradient(160deg,${["#ff5a4d", "#7c5cff", "#22c7a0", "#ff9a2e"][i]},#0d1030 150%);border:4px solid rgba(255,255,255,.25);transform:scale(${e})"><div style="position:absolute;left:0;right:0;top:${v * 310}px;height:8px;background:#fff;box-shadow:0 0 24px #fff"></div><div style="position:absolute;left:54px;top:118px">${ic.play("#fff", 68)}</div></div>`; }
       h += linha("quadro", 560, 36, "rgba(255,255,255,.66)", 900) + num(String(Math.round((t - t0) * 420)).padStart(4, "0"), 640, 96, COR, 900) + linha("4 vídeos virais, quadro a quadro", 86, 40, "#fff", 900);
@@ -34,7 +34,7 @@
       for (let i = 0; i < 18; i++) { const on = i < n / 3; h += `<div style="position:absolute;left:${78 + (i % 6) * 128}px;top:${160 + Math.floor(i / 6) * 110}px;width:108px;height:92px;border-radius:18px;background:${on ? ["#ff5a4d", "#7c5cff", "#22c7a0", "#ff9a2e"][i % 4] : "rgba(255,255,255,.08)"};transform:scale(${on ? 1 : 0.86})"></div>`; }
       h += linha("trocas de tela em 29 segundos", 86, 40, "#fff", 900) + num(String(n), 590, 170, COR, 900);
     } else {
-      for (let i = 0; i < 4; i++) { const e = entra(t, t0 + 0.1 + i * 0.14, 0.35); h += `<div style="position:absolute;left:70px;top:${150 + i * 122}px;width:760px;height:100px;border-radius:50px;background:#fff;transform:scale(${e});display:flex;align-items:center;padding:0 22px;gap:18px"><div style="width:64px;height:64px;border-radius:50%;background:${["#ff5a4d", "#7c5cff", "#22c7a0", "#ff9a2e"][i]};display:flex;align-items:center;justify-content:center">${ic.balao("#fff", 38)}</div><div style="font:800 42px 'Bricolage Grotesque';color:#0d1030;flex:1">Comenta…</div><div>${ic.certo(VERDE, 54)}</div></div>`; }
+      for (let i = 0; i < 4; i++) { const e = entra(t, t0 + 0.1 + i * 0.14, 0.35); h += `<div style="position:absolute;left:70px;top:${150 + i * 122}px;width:760px;height:100px;border-radius:50px;background:#fff;transform:scale(${e});display:flex;align-items:center;padding:0 22px;gap:18px"><div style="width:64px;height:64px;border-radius:50%;background:${["#ff5a4d", "#7c5cff", "#22c7a0", "#ff9a2e"][i]};display:flex;align-items:center;justify-content:center">${ic.balao("#fff", 38)}</div><div style="font:800 42px 'Nunito';color:#0d1030;flex:1">Comenta…</div><div>${ic.certo(VERDE, 54)}</div></div>`; }
       h += linha("como cada um termina", 86, 40, "#fff", 900) + num("4 de 4 pedem um comentário", 680, 52, COR, 900);
     }
     s += `<div style="position:absolute;inset:0;background:rgba(6,7,24,.78)"></div>` + cx({ x: 540, y: 900, w: 940, h: 760, r: 56, bg: CARD, brd: BRD, sh: SOMBRA + `,0 0 120px -20px ${COR}`, sc: (0.94 + 0.06 * k) * some(t, fim - 0.1, 0.15), op: some(t, fim - 0.1, 0.15), html: `<div style="position:relative;width:900px;height:760px;margin-left:20px">${h}</div>` });
@@ -63,7 +63,7 @@
       if (id === "k3") for (let n = 0; n < 3; n++) { const q = (t - em("k3") - 0.9 - n * 0.3); p += tx("z", { x: 250 - n * 50 - q * 30, y: 760 - n * 70 - q * 60, size: 90 + n * 30, cor: "#c8cdfa", op: cl(q * 3) * cl(1.6 - q), rot: -12 }); }
       if (id === "k5") { const v = t >= pal("k5", 5) - 0.05; p += ficha(t, pal("k5", 1) - 0.1, fimL, { x: 760, y: 690, w: 480, h: 280, rot: 4, html: linha(v ? "começam pela promessa" : "começam com “oi”", 62, 36, "#fff", 480) + num(v ? "4 de 4" : "0 de 4", 180, 120, v ? VERDE : RUIM, 480) }); }
       if (id === "k6") { const v = t >= pal("k6", 7) - 0.05; p += ficha(t, pal("k6", 2) - 0.1, fimL, { x: 760, y: 690, w: 480, h: 280, rot: 4, html: linha(v ? "a sua ficou parada" : "nos virais, a tela muda", 62, 36, "#fff", 480) + num(v ? Math.min(11, Math.floor(A(t, pal("k6", 7), 0.8) * 12)) + "s" : "a cada 1s", 180, v ? 130 : 92, v ? RUIM : VERDE, 480) }); }
-      if (id === "k8") { const dg = "o meu foi…".slice(0, Math.max(0, Math.floor((t - pal("k8", 5)) * 14))); p += cx({ x: 540, y: 720, w: 900, h: 150, r: 75, bg: "#fff", sh: SOMBRA, sc: entra(t, pal("k8", 4) - 0.1, 0.4), html: `<div style="display:flex;align-items:center;height:100%;padding:0 30px;gap:22px"><div style="width:90px;height:90px;border-radius:50%;background:${COR};display:flex;align-items:center;justify-content:center">${ic.balao("#fff", 52)}</div><div style="font:800 56px 'Bricolage Grotesque';color:#0d1030;flex:1">${dg}<span style="color:${COR};opacity:${sn(t * 9) > 0 ? 1 : 0}">|</span></div><div style="font:800 40px Figtree;color:${COR}">Publicar</div></div>` }); }
+      if (id === "k8") { const dg = "o meu foi…".slice(0, Math.max(0, Math.floor((t - pal("k8", 5)) * 14))); p += cx({ x: 540, y: 720, w: 900, h: 150, r: 75, bg: "#fff", sh: SOMBRA, sc: entra(t, pal("k8", 4) - 0.1, 0.4), html: `<div style="display:flex;align-items:center;height:100%;padding:0 30px;gap:22px"><div style="width:90px;height:90px;border-radius:50%;background:${COR};display:flex;align-items:center;justify-content:center">${ic.balao("#fff", 52)}</div><div style="font:800 56px 'Nunito';color:#0d1030;flex:1">${dg}<span style="color:${COR};opacity:${sn(t * 9) > 0 ? 1 : 0}">|</span></div><div style="font:800 40px Figtree;color:${COR}">Publicar</div></div>` }); }
     } else if (tipo === "D" || tipo === "DD") {
       const g = tipo === "DD";
       s = sala(t, { z: 1.7, dx: 210, blur: 9, mesa: 1900 }) + dono({ x: 540, y: g ? 2150 : 1800, s: g ? 2.15 : 1.58, t, emo: emD, boca: bd, olhar: [0.5, 0], rot: g ? sn(t * 22) * 1.4 : sn(t * 1.2) * 1 });
@@ -74,7 +74,7 @@
     let fora = camera(s + p, { sc: empurra + corta + (tipo === "DD" ? 0.02 * sn(t * 30) : 0), x: treme[0], y: treme[1], oy: 1100 });
     const f = falando(t) || D.falas.filter((x) => x.t0 <= t).pop() || D.falas[0], eKai = f.q === "kai";
     fora += tipo === "M" ? faixa("Turno da noite", t, em("k4a"), { cor: COR, tinta: "#1a0d00" }) : id === "k8" ? faixa("Sua vez", t, em("k8"), { cor: "#fff", tinta: "#0d1030" }) : faixa(eKai ? "Kai" : "Léo", t, f.t0 - 0.05, { cor: eKai ? COR : AZUL, tinta: eKai ? "#1a0d00" : "#fff" });
-    fora += legenda(t, { cores: { kai: COR, dono: AZUL }, tinta: { kai: "#1a0d00", dono: "#fff" } });
+    fora += efeitos(t, { cor: COR }) + legenda(t, { cores: { kai: COR, dono: AZUL }, tinta: { kai: "#1a0d00", dono: "#fff" } });
     fora += `<div style="position:absolute;left:0;top:0;height:10px;width:${(t / D.dur) * 1080}px;background:${COR}"></div>`;
     return fora;
   };

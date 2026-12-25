@@ -12,3 +12,10 @@ O motor que desenha e grava os vídeos dos canais, quadro a quadro (1080x1920, 3
 Para rodar em outra máquina: `npm install` nesta pasta (fontes), ajuste os caminhos no alto de `som.py` (modelos de voz) e sirva a pasta em `http://127.0.0.1:4777`.
 
 Regras: o Kai é o mesmo em todos os vídeos. Mascote de outra marca não é copiado. Nada é postado sem o sim do dono.
+
+## Mudanças de 25/12 (segunda versão)
+
+- Voz: cada fala é gerada por `gera-voz.py` (Chatterbox Multilingual, em ambiente Python 3.11 próprio) e guardada em `cb/`; `som.py` só apara, mede as palavras e confere o que se ouve. O campo `fala` do roteiro guarda como a frase é dita quando difere da legenda.
+- Legenda: uma palavra por vez, minúscula, em etiqueta de papel colorido; título em tira de papel claro. Fonte Nunito 900.
+- Efeitos ligados aos sons (`efeitos`, `tremor`), cartões que flutuam, fundo com raios.
+- Personagens próprios novos: Léo redesenhado, Lara (laranja, em blocos) e Blu (robô azul). `v4.js` é o vídeo de debate.
