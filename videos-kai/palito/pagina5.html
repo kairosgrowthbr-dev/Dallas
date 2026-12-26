@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Outfit';font-weight:300;src:url(node_modules/@fontsource/outfit/files/outfit-latin-300-normal.woff2)}
+@font-face{font-family:'Outfit';font-weight:400;src:url(node_modules/@fontsource/outfit/files/outfit-latin-400-normal.woff2)}
+@font-face{font-family:'Outfit';font-weight:600;src:url(node_modules/@fontsource/outfit/files/outfit-latin-600-normal.woff2)}
+@font-face{font-family:'Outfit';font-weight:800;src:url(node_modules/@fontsource/outfit/files/outfit-latin-800-normal.woff2)}
+@font-face{font-family:'Outfit';font-weight:900;src:url(node_modules/@fontsource/outfit/files/outfit-latin-900-normal.woff2)}
+html,body{margin:0;background:#000}#p{position:relative;overflow:hidden;font-family:'Outfit',sans-serif;background:#050506}
+#p *{box-sizing:border-box}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="canalR" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+<filter id="canalG" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+<filter id="canalB" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+</defs></svg>
+<div id="p"></div><script src="palito.js"></script><script>
+const q=new URLSearchParams(location.search), V=q.get("v")||"v5"; W=+(q.get("w")||1080); H=+(q.get("h")||1920);
+const P=document.getElementById("p"); P.style.width=W+"px"; P.style.height=H+"px";
+window.pronto=(async()=>{const d=await (await fetch(V+".json")).json(); preparar(d); await new Promise(r=>{const s=document.createElement("script");s.src=V+".js";s.onload=r;document.body.appendChild(s)}); for (const w of [300,400,600,800,900]) await document.fonts.load(w+" 60px 'Outfit'"); await document.fonts.ready; return d.dur})();
+window.quadro=(t)=>{T=t;P.innerHTML=window.cena(t)};
+</script></body></html>
