@@ -69,3 +69,24 @@ Outro formato, com motor próprio: boneco de palito brilhando no escuro, barras 
 - `grava5.mjs v5 1080 1920 saida.mp4` grava; `foto5.mjs`, `folha5.py` e `confere.mjs` conferem.
 - A narração (`voz5.mp3`, voz de biblioteca do ElevenLabs "Lilson", modelo `eleven_v4`) não vai para o repositório.
 - Sirva a pasta em `http://127.0.0.1:4778` antes de gravar.
+
+## Vídeo "Olha pro chão" (pasta `chao/`, 26/12)
+
+História própria, feita a partir da estrutura de um TikTok que o dono mandou (figura branca, cidade à noite, narração grave). O chão onde as pessoas andam é o dinheiro da família; no fim a câmera se afasta e ele aparece como gráfico. A única cor da cena é o dourado do chão, a partir do dia em que se guarda.
+
+- `roteiro.json`: falas, instante de cada uma e o que ganha caixinha (entre asteriscos). `|` separa os grupos da legenda.
+- `voz.py`: corta a narração, põe cada fala no seu instante e mede as palavras (`tempo.json`).
+- `motor.js`: a conta (R$ 500 por mês, 6% ao ano acima da inflação), a câmera, as pessoas e a legenda. `cenas.js`: quem anda, o cenário, o gráfico e a montagem do quadro.
+- `ev.mjs` tira do desenho o instante de cada passo e de cada batida; `som6.py` faz os efeitos em cima disso e mistura (com e sem trilha).
+- `grava.sh nome largura altura`: grava em quatro partes ao mesmo tempo. Serve em pé (1080x1920) e deitado (1920x1080).
+- `confere-fala.py`: transcreve o som final e compara com o roteiro.
+- A pasta não traz a narração nem a trilha. A música comercial usada na referência não entra em arquivo nenhum: o vídeo só foi montado no andamento dela (76,9 batidas por minuto, virada em 81,17 s), para usar o som oficial dentro do aplicativo.
+
+Legenda padrão, medida na referência do dono (valores para 1080 de largura):
+
+- Inter 700, 86 px, uma linha, até 3 palavras; espaço entre palavras de 0,34 do tamanho da letra.
+- A palavra chega borrada, de baixo, em cerca de 5 quadros. Dita, fica cinza (47% de branco) quando a próxima chega.
+- A linha é centrada a cada palavra nova: desliza para a esquerda em cerca de 8 quadros.
+- Palavra-chave: caixinha azul `#5b7cfa` com linha de 3 px e quadradinhos brancos nos cantos. Chega maior e fecha em 5 quadros. A palavra continua branca. Duas palavras-chave juntas dividem a borda.
+- Troca de grupo seca, sem desaparecer aos poucos.
+- Valores em dinheiro: "R$" em branco, número na cor forte, Inter 800 bem junta. Texto pequeno de apoio em JetBrains Mono.
