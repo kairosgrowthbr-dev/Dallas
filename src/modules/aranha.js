@@ -16,7 +16,9 @@ import {
 const OURO = 0xf1d48c;
 const AZUL = 0x7caaff;
 const VERDE = 0x2dff7e; // neon
-const CORES = [OURO, AZUL, OURO, VERDE, AZUL];
+// uma cor por coluna, na ordem do site; se entrar coluna nova sem cor, ela repete as do começo
+const CORES = [OURO, AZUL, OURO, VERDE, AZUL, OURO];
+const corDa = (k) => CORES[k % CORES.length];
 const INCLINA = 0.6; // o quanto a câmera olha de cima, em radianos
 
 function textura(tam, pinta) {
@@ -418,7 +420,7 @@ export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceM
   const aura = new Sprite(new SpriteMaterial({ map: luz, color: AZUL, opacity: 0.5, ...soma }));
   aura.scale.setScalar(3.4);
   cena.add(aura);
-  const qualCor = (k) => [AZUL, OURO, VERDE].indexOf(CORES[k]);
+  const qualCor = (k) => [AZUL, OURO, VERDE].indexOf(corDa(k));
 
   /* ---------- medidas: o mundo 3D é encaixado nas colunas da página ---------- */
   let W = 1;
@@ -528,7 +530,7 @@ export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceM
       const mesma = Math.abs(a[1] - b[1]) < 30;
       [[26, 2.2], [46, 1.3]].forEach(([cai, larg]) => {
         const c = curva(a, b, mesma ? cai : 10);
-        fios.add(fita(c, larg, -0.9, tintaFio(CORES[k + 1], aceso, 0.85)));
+        fios.add(fita(c, larg, -0.9, tintaFio(corDa(k + 1), aceso, 0.85)));
         for (let i = 0; i < 3; i += 1) gotas.push(c[2 + Math.floor(Math.random() * 18)]);
       });
       return aceso;
@@ -682,7 +684,7 @@ export async function criaAranha({ caixa, tela, colunas, chao, aoPassar, reduceM
     sol.position.set(x - 2.2, 5, z + 1.2);
     sol.target.position.set(x, 0, z);
     clarao.position.set(x, -0.01, z);
-    clarao.material.color.lerp(v5.set(CORES[k]), Math.min(1, dt * 6));
+    clarao.material.color.lerp(v5.set(corDa(k)), Math.min(1, dt * 6));
     clarao.material.opacity = 0.3 + 0.08 * Math.sin(t * 3);
     aura.position.set(x, 0.5, z - 0.9);
     aura.material.color.copy(clarao.material.color);
