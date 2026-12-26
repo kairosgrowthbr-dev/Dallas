@@ -95,6 +95,8 @@ Legenda padrão, medida na referência do dono (valores para 1080 de largura):
 
 Formato pedido pelo dono: bonecos 3D com cabeça de fruta, feitos em gerador de vídeo por IA, cena por cena, em série de 5 partes.
 
+- `SERIE-3D.md`: a regra atual (tudo pelo Claude, ElevenLabs só para voz), as 4 partes e como fazer.
+- `3d/`: motor 3D em Blender com personagens, cenários e animação.
 - `ESTUDO-DA-REFERENCIA.md`: estudo quadro a quadro do vídeo de referência.
 - `ROTEIRO.md`: a série inteira dividida em partes e cenas, o modo de gerar, o que aprendi gerando e o custo real.
 - `edita.py`: editor (zoom, impacto nas palavras, suspense, transições, tela dividida, cartões, legenda, efeitos e música).

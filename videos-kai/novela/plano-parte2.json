@@ -1,0 +1,1011 @@
+{
+ "fps": 24,
+ "crf": 19,
+ "lufs": -16,
+ "selos": [
+  [
+   0,
+   2.84,
+   "parte 2 · a fofoca"
+  ]
+ ],
+ "musica": "trilha-parte2.wav",
+ "musica_inicio": 0,
+ "musica_ganho": -7,
+ "musica_abaixa": -6,
+ "musica_trechos": [
+  [
+   18.65,
+   20.75,
+   3
+  ],
+  [
+   29.65,
+   32.4,
+   3
+  ],
+  [
+   37.9,
+   44.25,
+   -7
+  ]
+ ],
+ "cenas": [
+  {
+   "arquivo": "p2_01.mp4",
+   "v": [
+    0,
+    4.75
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.33,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "socos": [
+    [
+     3.35,
+     1.12
+    ]
+   ],
+   "flash": [
+    3.35
+   ],
+   "sai": "chicote",
+   "palavras": [
+    [
+     0.23,
+     0.47,
+     "ficou"
+    ],
+    [
+     0.51,
+     1.23,
+     "sabendo"
+    ],
+    [
+     1.43,
+     1.51,
+     "o"
+    ],
+    [
+     1.59,
+     2.03,
+     "Beto"
+    ],
+    [
+     2.07,
+     2.15,
+     "que"
+    ],
+    [
+     2.18,
+     2.2,
+     "o"
+    ],
+    [
+     2.23,
+     2.55,
+     "patrão"
+    ],
+    [
+     2.63,
+     3.23,
+     "demitiu",
+     1
+    ],
+    [
+     3.35,
+     4.39,
+     "viralizou",
+     3
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/o1.wav",
+     "a": [
+      0,
+      4.4
+     ],
+     "t": 0.15,
+     "ganho": 0
+    },
+    {
+     "arquivo": "../sfx/amb-loja.wav",
+     "a": [
+      0,
+      4.7
+     ],
+     "t": 0,
+     "ganho": -10,
+     "voz": false,
+     "nivelar": false
+    }
+   ],
+   "sfx": [
+    [
+     0.05,
+     "batida",
+     -12
+    ],
+    [
+     3.35,
+     "impacto",
+     -8
+    ]
+   ]
+  },
+  {
+   "arquivo": "p2_02.mp4",
+   "v": [
+    0,
+    4.25
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.35,
+   "zoom": [
+    1.05,
+    1.12
+   ],
+   "entra": "chicote",
+   "socos": [
+    [
+     0.12,
+     1.12
+    ]
+   ],
+   "tremor": [
+    [
+     0.12,
+     0.3,
+     8
+    ]
+   ],
+   "sai": "flash",
+   "palavras": [
+    [
+     0.2,
+     1.16,
+     "mentira",
+     1
+    ],
+    [
+     1.4,
+     1.48,
+     "e"
+    ],
+    [
+     1.52,
+     1.56,
+     "a"
+    ],
+    [
+     1.64,
+     1.8,
+     "loja"
+    ],
+    [
+     1.88,
+     2.6,
+     "aqui"
+    ],
+    [
+     2.64,
+     3.08,
+     "vazia",
+     3
+    ],
+    [
+     3.16,
+     3.4,
+     "desse"
+    ],
+    [
+     3.48,
+     3.96,
+     "jeito"
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/a1.wav",
+     "a": [
+      0,
+      4.0
+     ],
+     "t": 0.12,
+     "ganho": 0
+    },
+    {
+     "arquivo": "../sfx/amb-loja.wav",
+     "a": [
+      0,
+      4.2
+     ],
+     "t": 0,
+     "ganho": -12,
+     "voz": false,
+     "nivelar": false
+    }
+   ]
+  },
+  {
+   "arquivo": "p2_03.mp4",
+   "v": [
+    0,
+    4.3
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.3,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "entra": "flash",
+   "suspense": [
+    [
+     0.1,
+     1.9,
+     0.55
+    ]
+   ],
+   "socos": [
+    [
+     1.95,
+     1.22
+    ]
+   ],
+   "tremor": [
+    [
+     1.95,
+     0.5,
+     12
+    ]
+   ],
+   "flash": [
+    1.95
+   ],
+   "sai": "preto",
+   "palavras": [
+    [
+     2.17,
+     2.27,
+     "cadê"
+    ],
+    [
+     2.35,
+     2.43,
+     "os"
+    ],
+    [
+     2.63,
+     2.83,
+     "clientes",
+     1
+    ],
+    [
+     2.91,
+     3.07,
+     "dessa"
+    ],
+    [
+     3.15,
+     3.71,
+     "loja",
+     3
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/m1.wav",
+     "a": [
+      0,
+      1.95
+     ],
+     "t": 1.95,
+     "ganho": 1
+    }
+   ],
+   "sfx": [
+    [
+     1.95,
+     "impacto",
+     -5
+    ]
+   ]
+  },
+  {
+   "tipo": "cartao",
+   "texto": "enquanto isso...",
+   "dur": 1.45
+  },
+  {
+   "arquivo": "p2_04.mp4",
+   "v": [
+    0,
+    3.9
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.35,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "entra": "flash",
+   "socos": [
+    [
+     1.85,
+     1.12
+    ]
+   ],
+   "sai": "zoom",
+   "palavras": [
+    [
+     0.51,
+     0.67,
+     "dia"
+    ],
+    [
+     0.83,
+     0.95,
+     "dois"
+    ],
+    [
+     0.99,
+     1.15,
+     "sem"
+    ],
+    [
+     1.27,
+     1.75,
+     "patrão",
+     1
+    ],
+    [
+     1.87,
+     2.03,
+     "bora"
+    ],
+    [
+     2.11,
+     2.27,
+     "gravar",
+     3
+    ],
+    [
+     2.35,
+     2.51,
+     "mais"
+    ],
+    [
+     2.59,
+     2.79,
+     "um"
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/b1.wav",
+     "a": [
+      0,
+      2.47
+     ],
+     "t": 0.45,
+     "ganho": 0
+    }
+   ],
+   "sfx": [
+    [
+     3.0,
+     "plim",
+     -10
+    ],
+    [
+     3.3,
+     "plim",
+     -11
+    ]
+   ]
+  },
+  {
+   "tipo": "dividido",
+   "dur": 2.1,
+   "entra": "zoom",
+   "sai": "chicote",
+   "cima": {
+    "arquivo": "p2_06.mp4",
+    "v": [
+     0,
+     2.1
+    ],
+    "zoom": [
+     1.0,
+     1.1
+    ],
+    "cx": 0.5,
+    "cy": 0.36
+   },
+   "baixo": {
+    "arquivo": "p2_07.mp4",
+    "v": [
+     0,
+     2.1
+    ],
+    "zoom": [
+     1.0,
+     1.12
+    ],
+    "cx": 0.5,
+    "cy": 0.36
+   },
+   "sons": [
+    {
+     "arquivo": "../falas/b7.wav",
+     "a": [
+      0,
+      0.8
+     ],
+     "t": 0.05,
+     "ganho": -1
+    },
+    {
+     "arquivo": "../falas/b7.wav",
+     "a": [
+      0,
+      0.8
+     ],
+     "t": 0.95,
+     "ganho": -3
+    }
+   ]
+  },
+  {
+   "arquivo": "p2_08.mp4",
+   "v": [
+    0,
+    4.35
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.3,
+   "zoom": [
+    1.0,
+    1.08
+   ],
+   "entra": "chicote",
+   "suspense": [
+    [
+     0.1,
+     0.95,
+     0.5
+    ]
+   ],
+   "socos": [
+    [
+     0.97,
+     1.15
+    ],
+    [
+     1.75,
+     1.12
+    ]
+   ],
+   "flash": [
+    0.97
+   ],
+   "tremor": [
+    [
+     2.25,
+     0.4,
+     14
+    ]
+   ],
+   "sai": "chicote",
+   "palavras": [
+    [
+     1.82,
+     1.89,
+     "esse"
+    ],
+    [
+     1.93,
+     2.41,
+     "abacate",
+     3
+    ],
+    [
+     2.49,
+     2.57,
+     "tá"
+    ],
+    [
+     2.62,
+     2.97,
+     "ganhando"
+    ],
+    [
+     3.05,
+     3.21,
+     "mais"
+    ],
+    [
+     3.29,
+     3.37,
+     "do"
+    ],
+    [
+     3.45,
+     3.53,
+     "que"
+    ],
+    [
+     3.61,
+     3.89,
+     "eu?!",
+     1
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/m2.wav",
+     "a": [
+      0,
+      2.32
+     ],
+     "t": 1.75,
+     "ganho": 1
+    },
+    {
+     "arquivo": "../sfx/amb-escritorio.wav",
+     "a": [
+      0,
+      4.3
+     ],
+     "t": 0,
+     "ganho": -12,
+     "voz": false,
+     "nivelar": false
+    }
+   ],
+   "sfx": [
+    [
+     0.97,
+     "impacto",
+     -6
+    ],
+    [
+     2.25,
+     "batida",
+     -6
+    ]
+   ]
+  },
+  {
+   "arquivo": "p2_09.mp4",
+   "v": [
+    0,
+    4.55
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.33,
+   "zoom": [
+    1.0,
+    1.1
+   ],
+   "entra": "chicote",
+   "socos": [
+    [
+     1.6,
+     1.12
+    ]
+   ],
+   "flash": [
+    1.6
+   ],
+   "sai": "zoom",
+   "palavras": [
+    [
+     0.79,
+     1.21,
+     "patrão"
+    ],
+    [
+     1.37,
+     1.45,
+     "eu"
+    ],
+    [
+     1.49,
+     1.53,
+     "me"
+    ],
+    [
+     1.61,
+     2.25,
+     "demito",
+     1
+    ],
+    [
+     2.41,
+     2.49,
+     "vou"
+    ],
+    [
+     2.57,
+     2.89,
+     "trabalhar"
+    ],
+    [
+     2.97,
+     3.05,
+     "com"
+    ],
+    [
+     3.13,
+     3.18,
+     "o"
+    ],
+    [
+     3.24,
+     3.57,
+     "Beto",
+     3
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/o2.wav",
+     "a": [
+      0,
+      3.4
+     ],
+     "t": 0.35,
+     "ganho": 0
+    },
+    {
+     "arquivo": "../sfx/amb-loja.wav",
+     "a": [
+      0,
+      4.5
+     ],
+     "t": 0,
+     "ganho": -12,
+     "voz": false,
+     "nivelar": false
+    }
+   ],
+   "sfx": [
+    [
+     1.6,
+     "impacto",
+     -7
+    ]
+   ]
+  },
+  {
+   "arquivo": "p2_10.mp4",
+   "v": [
+    0,
+    2.75
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.35,
+   "zoom": [
+    1.0,
+    1.12
+   ],
+   "entra": "zoom",
+   "sai": "flash",
+   "sons": [
+    {
+     "arquivo": "../falas/b7.wav",
+     "a": [
+      0,
+      0.8
+     ],
+     "t": 0.3,
+     "ganho": -2
+    },
+    {
+     "arquivo": "../falas/b7.wav",
+     "a": [
+      0,
+      0.8
+     ],
+     "t": 1.3,
+     "ganho": -3
+    }
+   ],
+   "sfx": [
+    [
+     0.4,
+     "plim",
+     -9
+    ],
+    [
+     0.7,
+     "plim",
+     -10
+    ]
+   ]
+  },
+  {
+   "arquivo": "p2_11.mp4",
+   "v": [
+    0,
+    3.95
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.33,
+   "zoom": [
+    1.0,
+    1.2
+   ],
+   "entra": "flash",
+   "sai": "preto",
+   "palavras": [
+    [
+     0.96,
+     1.24,
+     "até"
+    ],
+    [
+     1.28,
+     1.36,
+     "a"
+    ],
+    [
+     1.44,
+     1.6,
+     "Mô"
+    ],
+    [
+     1.68,
+     1.76,
+     "me"
+    ],
+    [
+     1.92,
+     2.36,
+     "largou",
+     1
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/m3.wav",
+     "a": [
+      0,
+      1.64
+     ],
+     "t": 0.9,
+     "ganho": 0
+    }
+   ],
+   "sfx": [
+    [
+     2.5,
+     "grave",
+     -9
+    ]
+   ]
+  },
+  {
+   "tipo": "cartao",
+   "texto": "três meses depois...",
+   "dur": 1.55,
+   "sfx": [
+    [
+     0.3,
+     "trovao",
+     -9
+    ]
+   ]
+  },
+  {
+   "arquivo": "p2_12.mp4",
+   "v": [
+    0,
+    4.35
+   ],
+   "mudo": true,
+   "cx": 0.5,
+   "cy": 0.33,
+   "zoom": [
+    1.0,
+    1.14
+   ],
+   "entra": "preto",
+   "suspense": [
+    [
+     2.4,
+     4.35,
+     0.5
+    ]
+   ],
+   "sai": "corte",
+   "sons": [
+    {
+     "arquivo": "../sfx/chuva.wav",
+     "a": [
+      0,
+      4.3
+     ],
+     "t": 0,
+     "ganho": -8,
+     "voz": false,
+     "nivelar": false
+    }
+   ],
+   "sfx": [
+    [
+     3.45,
+     "plim",
+     -3
+    ],
+    [
+     3.7,
+     "plim",
+     -5
+    ]
+   ]
+  },
+  {
+   "arquivo": "p2_12.mp4",
+   "v": [
+    4.35,
+    5.35
+   ],
+   "mudo": true,
+   "cx": 0.33,
+   "cy": 0.33,
+   "zoom": [
+    1.9,
+    2.1
+   ],
+   "vel": 0.5,
+   "entra": "corte",
+   "sai": "flash",
+   "suspense": [
+    [
+     4.35,
+     5.3,
+     0.8
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../sfx/chuva.wav",
+     "a": [
+      0,
+      2.0
+     ],
+     "t": 0,
+     "ganho": -8,
+     "voz": false,
+     "nivelar": false
+    }
+   ],
+   "sfx": [
+    [
+     4.4,
+     "subida",
+     -8
+    ]
+   ]
+  },
+  {
+   "arquivo": "p2_13.mp4",
+   "v": [
+    0,
+    2.65
+   ],
+   "mudo": true,
+   "cx": 0.62,
+   "cy": 0.33,
+   "zoom": [
+    1.0,
+    1.06
+   ],
+   "entra": "flash",
+   "socos": [
+    [
+     0.84,
+     1.25
+    ]
+   ],
+   "tremor": [
+    [
+     0.84,
+     0.4,
+     14
+    ]
+   ],
+   "flash": [
+    0.84
+   ],
+   "sai": "preto",
+   "palavras": [
+    [
+     0.84,
+     1.31,
+     "patrão?!",
+     2
+    ]
+   ],
+   "sons": [
+    {
+     "arquivo": "../falas/b2.wav",
+     "a": [
+      0,
+      1.0
+     ],
+     "t": 0.45,
+     "ganho": 1
+    },
+    {
+     "arquivo": "../sfx/chuva.wav",
+     "a": [
+      0,
+      2.6
+     ],
+     "t": 0,
+     "ganho": -9,
+     "voz": false,
+     "nivelar": false
+    }
+   ],
+   "sfx": [
+    [
+     0.84,
+     "impacto",
+     -4
+    ]
+   ]
+  },
+  {
+   "tipo": "final",
+   "dur": 3.5,
+   "fundo": {
+    "arquivo": "p2_13.mp4",
+    "t": 2.2
+   },
+   "sfx": [
+    [
+     0.02,
+     "batida",
+     -9
+    ]
+   ],
+   "linhas": [
+    {
+     "texto": "continua...",
+     "tam": 96,
+     "y": 0.45,
+     "t": 0.15
+    },
+    {
+     "texto": "comente PARTE 3",
+     "tam": 76,
+     "y": 0.535,
+     "t": 0.7,
+     "cor": [
+      255,
+      222,
+      40
+     ],
+     "forte": true
+    }
+   ]
+  }
+ ]
+}

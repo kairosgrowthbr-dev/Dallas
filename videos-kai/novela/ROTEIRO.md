@@ -1,5 +1,7 @@
 # Novela de frutas: "O patrão riu do vídeo dele"
 
+> Atenção: desde 26/12 vale o `SERIE-3D.md`. A chamada "Chame Ryan Dalatea" foi cancelada, a série tem 4 partes e as cenas são feitas só pelo Claude, em 3D. O texto abaixo fica como registro.
+
 Série em 5 partes. O formato foi estudado em `ESTUDO-DA-REFERENCIA.md`. História, personagens, vozes e trilha são próprios.
 
 ## Regras da série
