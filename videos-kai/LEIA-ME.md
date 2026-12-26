@@ -58,6 +58,8 @@ O dono mandou uma gravação de tela como referência e pediu a legenda e as let
 
 A versão anterior (letra gorda em 3D) está no commit a25386e.
 
+Este visual é o padrão aprovado pelo dono em 25/12/2026. No painel, o padrão e a parte de cada agente ficam em `lib/estudio/padrao.ts` (repositório kairos-growth). Mudou aqui, mude lá também.
+
 ## Pasta `palito/`: vídeo de boneco de palito
 
 Outro formato, com motor próprio: boneco de palito brilhando no escuro, barras douradas e legenda palavra por palavra. Grava em pé (1080x1920) e deitado (1920x1080).
