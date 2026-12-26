@@ -93,4 +93,13 @@ Legenda padrão, medida na referência do dono (valores para 1080 de largura):
 
 ## Novela de frutas (pasta `novela/`, 26/12)
 
-Formato novo pedido pelo dono: bonecos 3D com cabeça de fruta, feitos em gerador de vídeo por IA, cena por cena. `ESTUDO-DA-REFERENCIA.md` guarda o estudo quadro a quadro do vídeo de referência. `ROTEIRO.md` guarda a história própria, as cenas, o modo de gerar e o custo. Nada é gerado em vídeo sem o sim do dono.
+Formato pedido pelo dono: bonecos 3D com cabeça de fruta, feitos em gerador de vídeo por IA, cena por cena, em série de 5 partes.
+
+- `ESTUDO-DA-REFERENCIA.md`: estudo quadro a quadro do vídeo de referência.
+- `ROTEIRO.md`: a série inteira dividida em partes e cenas, o modo de gerar, o que aprendi gerando e o custo real.
+- `edita.py`: editor (zoom, impacto nas palavras, suspense, transições, tela dividida, cartões, legenda, efeitos e música).
+- `sfx.py` e `ambiente.py`: criam os efeitos e os sons de fundo.
+- `ouve.py`: tempo de cada palavra de um clipe.
+- `plano-parte1.json`: o corte da Parte 1, pronta em 26/12 com 42 s.
+
+Os clipes, a trilha e os vídeos prontos não ficam no repositório. Cada parte só é gerada com o sim do dono.
