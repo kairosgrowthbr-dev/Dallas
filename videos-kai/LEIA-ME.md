@@ -90,3 +90,7 @@ Legenda padrão, medida na referência do dono (valores para 1080 de largura):
 - Palavra-chave: caixinha azul `#5b7cfa` com linha de 3 px e quadradinhos brancos nos cantos. Chega maior e fecha em 5 quadros. A palavra continua branca. Duas palavras-chave juntas dividem a borda.
 - Troca de grupo seca, sem desaparecer aos poucos.
 - Valores em dinheiro: "R$" em branco, número na cor forte, Inter 800 bem junta. Texto pequeno de apoio em JetBrains Mono.
+
+## Novela de frutas (pasta `novela/`, 26/12)
+
+Formato novo pedido pelo dono: bonecos 3D com cabeça de fruta, feitos em gerador de vídeo por IA, cena por cena. `ESTUDO-DA-REFERENCIA.md` guarda o estudo quadro a quadro do vídeo de referência. `ROTEIRO.md` guarda a história própria, as cenas, o modo de gerar e o custo. Nada é gerado em vídeo sem o sim do dono.
