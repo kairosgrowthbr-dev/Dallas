@@ -1,5 +1,7 @@
 # Novela de frutas: série em 3D feita pelo Claude
 
+> **Descartado pelo dono em 27/12/2026** ("ficou horrível"). A série segue o visual da Parte 1. Veja `../SERIE.md`. Isto fica só de histórico.
+
 Este arquivo vale mais que o `ROTEIRO.md` antigo onde os dois discordarem.
 
 ## Regra do dono (26/12/2026)

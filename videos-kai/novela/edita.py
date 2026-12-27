@@ -13,8 +13,8 @@ F7=os.path.join(AQUI,'fontes','Montserrat_700Bold.ttf'); F8=os.path.join(AQUI,'f
 PRETO=Image.new('RGB',(W,H),(0,0,0)); BRANCO=Image.new('RGB',(W,H),(255,255,255))
 def suave(x): x=min(1.0,max(0.0,x)); return x*x*(3-2*x)
 def limpa(p,nome=False):
-    if nome: return p.strip()
-    return ''.join(c for c in p.lower() if c.isalnum() or c in "-'$%").strip()
+    if nome: return p.strip().strip('.,;!?')
+    return p.strip().strip('.,;!?')
 def caminho(a): return a if os.path.isabs(a) else os.path.join(CL,a)
 
 # ---------- quadros ----------
@@ -43,10 +43,10 @@ def enquadra(im,z,cx,cy,dx=0,dy=0,tam=(W,H)):
     return im.transform(tam,Image.AFFINE,(ww/w,0,x0,0,wh/h,y0),resample=Image.BICUBIC)
 def zoom_em(c,t,d):
     z=c.get('zoom',1.0)
-    if isinstance(z,list): z=z[0]+(z[1]-z[0])*(t/d if d else 0)
+    if isinstance(z,list): z=z[0]+(z[1]-z[0])*(0.55*t/d+0.45*suave(t/d) if d else 0)
     for s in c.get('_socos',[]):
         fim=s[2] if len(s)>2 else 1e9
-        if s[0]<=t<fim: z*=1+(s[1]-1)*min(1.0,(t-s[0])/0.07)
+        if s[0]<=t<fim: z*=1+(s[1]-1)*(1-(1-min(1.0,(t-s[0])/0.42))**3)
     return z
 _VIN=None
 def vinheta(im,f):
@@ -79,13 +79,37 @@ def cola(im,camada,pivo_y,esc,cx,cy,alfa=1.0):
     r=_R[chave]; m=r.getchannel('A')
     if alfa<0.999: m=m.point(lambda v:int(v*alfa))
     im.paste(r,(int(cx-r.width/2),int(cy-pivo_y*k)),m)
-def legenda(im,tg,pal):
-    for a,b,txt,forte,fim in pal:
-        if a<=tg<fim:
-            u=tg-a; camada,pv=img_palavra(txt,forte)
-            if forte:
-                e=1+(0.30 if forte==3 else 0.55)*math.exp(-u/0.06); dx=0 if forte==3 else 7*math.exp(-u/0.12)*math.sin(2*math.pi*19*u); cola(im,camada,pv,e*(0.86 if forte==3 else 1)*(min(1.0,960/(camada.width/ESC)) ),W/2+dx,CY-18)
-            else: cola(im,camada,pv,1+0.10*math.exp(-u/0.04),W/2,CY)
+AMAR=(255,214,10); LY=1484; LT=84
+def grupos(pal): return [[w] for w in pal]
+_G={}
+def img_grupo(ts,at,fo):
+    k=(ts,at,fo)
+    if k in _G: return _G[k]
+    S=2; f=ImageFont.truetype(F8,LT*S); esp=f.getlength(' ')*0.92; larg=[f.getlength(t) for t in ts]; tot=sum(larg)+esp*(len(ts)-1)
+    esc=min(1.0,(W-150)*S/tot); 
+    if esc<1: f=ImageFont.truetype(F8,int(LT*S*esc)); esp=f.getlength(' ')*0.92; larg=[f.getlength(t) for t in ts]; tot=sum(larg)+esp*(len(ts)-1)
+    pad=70*S; w=int(tot)+2*pad; h=LT*S+2*pad; by=pad+int(LT*S*0.80)
+    pos=[]; x=pad
+    for l in larg: pos.append(x); x+=l+esp
+    som=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(som)
+    for t,x in zip(ts,pos): d.text((x,by+7*S),t,font=f,anchor='ls',fill=(0,0,0,255),stroke_width=6*S,stroke_fill=(0,0,0,255))
+    som=som.filter(ImageFilter.GaussianBlur(7*S)); im=Image.alpha_composite(som,som)
+    if False:
+        gl=Image.new('RGBA',(w,h),(255,170,0,0)); ImageDraw.Draw(gl).text((pos[at],by),ts[at],font=f,anchor='ls',fill=(255,170,0,190),stroke_width=8*S,stroke_fill=(255,170,0,190)); im=Image.alpha_composite(im,gl.filter(ImageFilter.GaussianBlur(16*S)))
+    d=ImageDraw.Draw(im)
+    for t,x in zip(ts,pos): d.text((x,by),t,font=f,anchor='ls',fill=(10,10,12,255),stroke_width=2*S,stroke_fill=(10,10,12,255))
+    for i,(t,x) in enumerate(zip(ts,pos)): d.text((x,by),t,font=f,anchor='ls',fill=(255,255,255,255))
+    _G[k]=(im,S); return _G[k]
+def legenda(im,tg,gr,ly=None):
+    ly=ly or LY
+    for g in gr:
+        if g[0][0]-0.03<=tg<g[-1][4]:
+            at=max([i for i,w in enumerate(g) if w[0]-0.03<=tg] or [0]); u=tg-g[0][0]+0.03; v=tg-g[at][0]+0.03
+            fo=bool(g[at][3]); camada,S=img_grupo(tuple(w[2] for w in g),at,fo)
+            e=(1.12 if fo else 1)*(1-0.10*math.exp(-u/0.04))
+            r=camada.resize((int(camada.width*e/S),int(camada.height*e/S)),Image.LANCZOS); m=r.getchannel('A'); al=1
+            if al<0.999: m=m.point(lambda q:int(q*al))
+            im.paste(r,(int(W/2-r.width/2),int(ly-r.height/2)),m)
 def texto_img(txt,tam,cor=(255,255,255,255),fonte=F7,sombra=True,esp=0):
     f=ImageFont.truetype(fonte,tam); asc,desc=f.getmetrics(); pad=40
     w=int(f.getlength(txt)+esp*len(txt))+2*pad; h=asc+desc+2*pad; im=Image.new('RGBA',(w,h),(0,0,0,0))
@@ -122,9 +146,10 @@ def fonte(c,n,fps):
                 im.paste(enquadra(src,z,q.get('cx',0.5),q.get('cy',0.3),tam=(W,H//2-5)),(0,y0))
             yield im
     elif tp=='cartao':
-        txt=texto_img(c['texto'],c.get('tam',62),esp=c.get('esp',3))
+        txt=texto_img(c['texto'],c.get('tam',84),fonte=F8); fd=None
+        if c.get('fundo'): fd=Image.blend(um_quadro(c['fundo']['arquivo'],c['fundo']['t']).filter(ImageFilter.GaussianBlur(20)),PRETO,0.5)
         for k in range(n):
-            t=k/fps; im=PRETO.copy(); a=min(1,t/0.22)*min(1,(d-t)/0.2)
+            t=k/fps; im=(enquadra(fd,1.08+0.05*t/d,0.5,0.4).copy() if fd else PRETO.copy()); a=min(1,t/0.22)*min(1,(d-t)/0.15)
             cola_simples(im,txt,W/2,H*0.47,a,1+0.05*t/d); yield im
     elif tp=='final':
         fundo=PRETO.copy()
@@ -135,37 +160,47 @@ def fonte(c,n,fps):
             for camada,y,t0 in linhas:
                 if t>=t0: u=t-t0; cola_simples(im,camada,W/2,H*y,min(1,u/0.12),1+0.18*math.exp(-u/0.06))
             yield im
+_GR=[]
+_LUT=[int(max(0,min(255,255*((x/255)+0.055*math.sin(2*math.pi*(x/255-0.5))*0.9)))) for x in range(256)]
+_GRAO=None
+def acaba(im,sem):
+    global _GRAO
+    if _GRAO is None: _GRAO=np.random.default_rng(7).normal(0,2.1,(H+64,W+64)).astype('int16')
+    im=im.filter(ImageFilter.UnsharpMask(1.6,45,2)).point(_LUT*3); a=np.asarray(im).astype('int16'); y=(sem*37)%64; x=(sem*53)%64
+    return Image.fromarray(np.clip(a+_GRAO[y:y+H,x:x+W,None],0,255).astype('uint8'))
 def render(job):
+    global _GR
+    _GR=grupos(job[5])
     i,c,T,n,fps,pal,selos,tmp,crf=job; d=n/fps; out=os.path.join(tmp,f'_e{i:02d}.mp4')
     enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(fps),'-i','-','-c:v','libx264','-preset','medium',
         '-crf',str(crf),'-pix_fmt','yuv420p','-threads','2','-g',str(fps*2),'-bf','2',out],stdin=subprocess.PIPE)
-    fortes=[a-T for a,b,txt,forte,fim in pal if forte in (1,2) and -0.6<a-T<d]
+    fortes=[a-T for a,b,txt,forte,fim,_c in pal if forte in (1,2) and -0.6<a-T<d]
     tp=c.get('tipo','clipe'); ent=c.get('entra','corte'); sai=c.get('sai','corte'); selo_img={}
     for k,im in enumerate(fonte(c,n,fps)):
         t=k/fps; z=1.0; dx=dy=0.0; flash=0.0; esc=0.0; borr=0.0; lado=0.0; rola=0
         if tp in ('clipe','foto'): z=zoom_em(c,t,d)
         for tf in fortes:                       # palavra forte: tremor, soco de zoom e clarão
             u=t-tf
-            if 0<=u<0.5: z*=1+0.07*math.exp(-u/0.16); dx+=13*math.exp(-u/0.09)*math.sin(2*math.pi*17*u); dy+=9*math.exp(-u/0.09)*math.cos(2*math.pi*13*u); flash=max(flash,0.20*math.exp(-u/0.045))
+            if 0<=u<0.9: z*=1+0.014*math.sin(math.pi*min(1,u/0.9))
         for tr in c.get('_tremor',[]):
             u=t-tr[0]
             if 0<=u<tr[1]: g=tr[2]*(1-u/tr[1]); dx+=g*math.sin(2*math.pi*15*u); dy+=g*0.7*math.cos(2*math.pi*11*u)
         for tf in c.get('_flash',[]):
             u=t-tf
-            if 0<=u<0.3: flash=max(flash,0.6*math.exp(-u/0.06))
+            if 0<=u<0.3: flash=max(flash,0.45*math.exp(-u/0.09))
         sus=0.0
         for s in c.get('_suspense',[]):
             if s[0]<=t: sus=max(sus,s[2]*suave((t-s[0])/0.6)*(1 if t<s[1] else max(0,1-(t-s[1])/0.15)))
         if k<NT:
             p=1-k/NT
             if ent=='zoom': z*=1+0.5*p*p; borr=11*p
-            elif ent=='chicote': lado=1+60*p*p; rola=int(W*0.45*p*p)
+            elif ent=='chicote': lado=1+26*p; rola=int(W*0.30*p*p)
             elif ent=='flash': flash=max(flash,0.9*p)
         if k<7 and ent=='preto': esc=max(esc,1-k/7)
         if k>=n-NT:
             p=(k-(n-NT)+1)/NT
             if sai=='zoom': z*=1+0.6*p*p; borr=11*p
-            elif sai=='chicote': lado=1+60*p*p; rola=-int(W*0.45*p*p)
+            elif sai=='chicote': lado=1+26*p; rola=-int(W*0.30*p*p)
             elif sai=='flash': flash=max(flash,0.55*p*p)
         if k>=n-7 and sai=='preto': esc=max(esc,(k-(n-7)+1)/7)
         if tp in ('clipe','foto'):
@@ -178,14 +213,20 @@ def render(job):
         if lado>1.5:
             im=borra_lado(im,lado)
             if rola: im=Image.fromarray(np.roll(np.asarray(im),rola,axis=1))
-        if tp not in ('cartao','final'): legenda(im,T+t,pal)
+        if tp not in ('cartao','final') and lado<=1.5 and borr<=0.5: im=acaba(im,i*997+k)
+        if tp not in ('cartao','final'): legenda(im,T+t,_GR,930 if tp=="dividido" else None)
         for s0,s1,txt in selos:
             tg=T+t
             if s0<=tg<s1:
                 if txt not in selo_img:
-                    tx=texto_img(txt,46,sombra=False,esp=2); cx=Image.new('RGBA',(tx.width-20,tx.height-44),(0,0,0,0))
-                    ImageDraw.Draw(cx).rounded_rectangle((0,0,cx.width-1,cx.height-1),radius=cx.height//2,fill=(0,0,0,150)); cx.alpha_composite(tx,(-10,-22)); selo_img[txt]=cx
-                cola_simples(im,selo_img[txt],W/2,236,min(1,(tg-s0)/0.2)*min(1,(s1-tg)/0.3))
+                    l1,l2=txt.split('|'); f1=ImageFont.truetype(F8,46); f2=ImageFont.truetype(F8,60); w=int(max(f1.getlength(l1)+56,f2.getlength(l2.split(' por ')[0]),f2.getlength('por '+l2.split(' por ')[1]))+80)
+                    cx=Image.new('RGBA',(w,300),(0,0,0,0)); so=Image.new('RGBA',(w,300),(0,0,0,0))
+                    for alvo,cor,st in ((so,(0,0,0,255),8),(cx,(255,255,255,255),5)):
+                        d2=ImageDraw.Draw(alvo)
+                        d2.text((w/2,158),l2.split(' por ')[0],font=f2,anchor='ms',fill=cor,stroke_width=st,stroke_fill=(10,10,12,255)); d2.text((w/2,228),'por '+l2.split(' por ')[1],font=f2,anchor='ms',fill=cor,stroke_width=st,stroke_fill=(10,10,12,255))
+                    d2=ImageDraw.Draw(cx); lw=f1.getlength(l1); d2.rounded_rectangle((w/2-lw/2-26,16,w/2+lw/2+26,84),radius=18,fill=AMAR+(255,)); d2.text((w/2,66),l1,font=f1,anchor='ms',fill=(15,12,0,255))
+                    selo_img[txt]=Image.alpha_composite(so.filter(ImageFilter.GaussianBlur(10)),cx)
+                cola_simples(im,selo_img[txt],W/2,300,min(1,(tg-s0)/0.2)*min(1,(s1-tg)/0.3))
         if flash>0.02: im=Image.blend(im,BRANCO,min(0.95,flash))
         if esc>0.01: im=Image.blend(im,PRETO,min(1.0,esc))
         enc.stdin.write(im.tobytes())
@@ -217,7 +258,7 @@ def efeito(nome):
 
 def main():
     plano=json.load(open(sys.argv[1])); saida=sys.argv[2]; fps=plano.get('fps',24)
-    tmp=os.path.join(AQUI,'_tmp'); os.makedirs(tmp,exist_ok=True)
+    tmp=os.path.join(AQUI,os.environ.get('PASTA','_tmp')); os.makedirs(tmp,exist_ok=True)
     cenas=plano['cenas']; ns=[]; Ts=[]; T=0.0
     for c in cenas:
         tp=c.get('tipo','clipe'); vel=c.get('vel',1.0)
@@ -234,9 +275,10 @@ def main():
         v0=c['v'][0] if c.get('tipo','clipe')=='clipe' else 0.0
         for w in c.get('palavras',[]):
             m=w[3] if len(w)>3 else 0
-            if limpa(w[2]): pal.append([T0+w[0]-v0,T0+w[1]-v0,limpa(w[2],m==2),m])
+            if limpa(w[2]): pal.append([T0+(w[0]-v0)/c.get('vel',1.0),T0+(w[1]-v0)/c.get('vel',1.0),limpa(w[2],m==2),m,None,cenas.index(c)])
     pal.sort()
-    for i,w in enumerate(pal): w.append(pal[i+1][0] if i+1<len(pal) and pal[i+1][0]-w[1]<0.35 else w[1]+0.12)
+    for i,w in enumerate(pal): w[4]=min(pal[i+1][0]-0.03 if i+1<len(pal) and pal[i+1][0]-w[1]<0.35 else w[1]+0.22,Ts[w[5]]+ns[w[5]]/fps)
+    grp=grupos(pal)
     selos=plano.get('selos',[])
     with Pool(4) as pool: partes=pool.map(render,[(i,c,Ts[i],ns[i],fps,pal,selos,tmp,plano.get('crf',19)) for i,c in enumerate(cenas)])
     lst=os.path.join(tmp,'_lista.txt'); open(lst,'w').write(''.join(f"file '{p}'\n" for p in partes)); mudo=os.path.join(tmp,'_mudo.mp4')
@@ -258,8 +300,8 @@ def main():
                 k=0
                 while s[0]+3*k<s[1]: poe(fx,efeito('grave')[:int(max(0.2,min(3.0,s[1]-s[0]-3*k))*SR)],T0+s[0]+3*k,-12,0.3,0.3); k+=1
     if auto:
-        for a,b,txt,forte,fim in pal:
-            if forte in (1,2): poe(fx,efeito('impacto'),a-0.03,-7)
+        for a,b,txt,forte,fim,_c in pal:
+            if forte in (1,2): None
     def fecha(mix,destino):
         w=os.path.join(tmp,'_mix.wav'); sf.write(w,np.clip(mix,-1.5,1.5).astype('float32'),SR)
         r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',w,'-af','ebur128','-f','null','-'],stderr=subprocess.PIPE,text=True).stderr
@@ -284,7 +326,7 @@ def main():
     fecha(base+(mus if mus is not None else 0),saida)
     if mus is not None and '--sem-musica-tambem' in sys.argv: fecha(base,os.path.splitext(saida)[0]+'-sem-musica.mp4')
     json.dump({'total':round(total,3),'cenas':[{'entra':round(t,3),'dura':round(n/fps,3),'tipo':c.get('tipo','clipe'),'arquivo':c.get('arquivo','')} for c,t,n in zip(cenas,Ts,ns)],
-        'palavras':[[round(a,3),round(f,3),t,fo] for a,b,t,fo,f in pal]},open(os.path.splitext(saida)[0]+'.linha.json','w'),ensure_ascii=False,indent=1)
+        'palavras':[[round(a,3),round(f,3),t,fo] for a,b,t,fo,f,_c in pal]},open(os.path.splitext(saida)[0]+'.linha.json','w'),ensure_ascii=False,indent=1)
     for c,t,n in zip(cenas,Ts,ns): print(f"{t:6.2f}s  {n/fps:5.2f}s  {c.get('tipo','clipe'):9s} {c.get('arquivo',c.get('texto',''))}")
     print('total %.2f s; %d palavras; %d fortes'%(total,len(pal),sum(1 for w in pal if w[3] in (1,2))))
 if __name__=='__main__': main()
