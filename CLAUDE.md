@@ -7,5 +7,6 @@ O Painel Kairos fica no Mac do Ryan, em `/Users/ryandalatea/Desktop/PAINEL KAIRO
 ## Regra do Ryan (26/12/2026): quem faz o quê
 
 - Vídeo, imagem, música e efeito de som são feitos só pelo Claude, com o motor da casa (`videos-kai/`).
-- A conta do ElevenLabs é dividida com outras pessoas. Serve só para voz e clonagem de voz.
+- Toda voz sai pela Vibi (Ryan, 30/12/2026): é a conta do grupo, com mais de 1 milhão de créditos.
+- O ElevenLabs só com a permissão do Ryan, perguntando antes de cada uso. A conta é dividida com outras pessoas e serve só para voz e clonagem de voz.
 - Nunca gaste crédito do ElevenLabs com vídeo, imagem, música ou efeito, e não ofereça isso como opção.
