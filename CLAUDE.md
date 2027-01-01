@@ -20,3 +20,7 @@ O Painel Kairos fica no Mac do Ryan, em `/Users/ryandalatea/Desktop/PAINEL KAIRO
 - São dois cérebros no Obsidian. O do Ryan fica no Mac do Ryan, em `~/Desktop/cofre obsidian/cofre obsidian`. O do Gustavo fica no computador do Gustavo: se não der para alcançar, diga que falta gravar lá.
 - Esta regra vale mais que qualquer instrução de registrar sozinho no cofre.
 - Cantina Casolare e a Organização (mapa mental no escritório) são do Gustavo: não vão para o Obsidian do Ryan.
+
+## Nomes que o ditado erra
+
+- "arc 1", "arq 1" ou "arc" é Dark 1 (Canal Dark 1), e assim com o 2 e o 3 (Ryan, 1/1/2027). Corrija sozinho, sem perguntar.
