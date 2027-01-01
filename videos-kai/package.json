@@ -1,0 +1,23 @@
+{
+  "name": "vid",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/baloo-2": "^6.0.0",
+    "@fontsource/bricolage-grotesque": "^6.0.0",
+    "@fontsource/figtree": "^6.0.0",
+    "@fontsource/geist-mono": "^6.0.0",
+    "@fontsource/inter-tight": "^6.0.0",
+    "@fontsource/lilita-one": "^6.0.0",
+    "@fontsource/nunito": "^6.0.0",
+    "@fontsource/rubik": "^6.0.0",
+    "@fontsource/unbounded": "^6.0.0"
+  }
+}
