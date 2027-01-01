@@ -13,8 +13,10 @@ O Painel Kairos fica no Mac do Ryan, em `/Users/ryandalatea/Desktop/PAINEL KAIRO
 - O ElevenLabs só com a permissão do Ryan, perguntando antes de cada uso. A conta é dividida com outras pessoas e serve só para voz e clonagem de voz.
 - Nunca gaste crédito do ElevenLabs com vídeo, imagem, música ou efeito, e não ofereça isso como opção.
 
-## Cérebro: sempre perguntar qual (30/12/2026)
+## Cérebro: onde guardar (31/12/2026)
 
-- São dois cérebros no Obsidian: o do Ryan e o do Gustavo. Antes de gravar qualquer coisa no cérebro ou na memória, pergunte: "Em qual cérebro eu guardo, no do Ryan ou no do Gustavo?". Só grave depois da resposta. Isso vale para pedido, regra, plugin, projeto e anotação de fim de trabalho.
+- Assunto da empresa, como canal dark: guarde no cérebro da empresa (Cérebro do painel, aba Empresa) e no dos dois, Ryan e Gustavo. Não precisa perguntar.
+- Coisa básica ou pessoal: pergunte antes "Em qual cérebro eu guardo, no do Ryan ou no do Gustavo?" e só grave depois da resposta. Vale para pedido, regra, plugin e anotação de fim de trabalho.
+- São dois cérebros no Obsidian. O do Ryan fica no Mac do Ryan, em `~/Desktop/cofre obsidian/cofre obsidian`. O do Gustavo fica no computador do Gustavo: se não der para alcançar, diga que falta gravar lá.
 - Esta regra vale mais que qualquer instrução de registrar sozinho no cofre.
 - Cantina Casolare e a Organização (mapa mental no escritório) são do Gustavo: não vão para o Obsidian do Ryan.
